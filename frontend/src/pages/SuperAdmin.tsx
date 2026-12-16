@@ -1,0 +1,420 @@
+import { useCallback, useEffect, useState } from "react";
+import { api, errorMessage } from "../api";
+import { useAuth } from "../auth";
+import { LogoMark, LogoutIcon } from "../components/icons";
+import { formatDateFull, formatDateTime } from "../time";
+import type { UsersOverview } from "../types";
+
+export default function SuperAdmin() {
+  const { user, logout } = useAuth();
+  const [data, setData] = useState<UsersOverview | null>(null);
+  const [notice, setNotice] = useState<{ ok: boolean; text: string } | null>(null);
+  const [newUser, setNewUser] = useState({ login: "", password: "" });
+  const [pw, setPw] = useState({ current: "", next: "", again: "" });
+
+  const load = useCallback(async () => {
+    try {
+      setData(await api<UsersOverview>("/auth/users"));
+    } catch (err) {
+      setNotice({ ok: false, text: errorMessage(err) });
+    }
+  }, []);
+
+  useEffect(() => {
+    void load();
+  }, [load]);
+
+  const fail = (text: string) => setNotice({ ok: false, text });
+
+  async function run(action: () => Promise<void>, okText: string) {
+    setNotice(null);
+    try {
+      await action();
+      setNotice({ ok: true, text: okText });
+      await load();
+    } catch (err) {
+      setNotice({ ok: false, text: errorMessage(err) });
+    }
+  }
+
+  return (
+    <div className="min-h-screen">
+      <header className="sticky top-3 z-30 mx-auto mt-3 max-w-4xl px-3">
+        <div className="glass flex items-center justify-between gap-3 rounded-2xl px-4 py-2.5">
+          <div className="flex items-center gap-2.5">
+            <LogoMark className="size-8" />
+            <div>
+              <div className="font-display text-lg font-bold leading-none tracking-tight">
+                Studiya
+              </div>
+              <div className="mt-0.5 text-xs font-semibold text-accent">Superadmin nazorati</div>
+            </div>
+          </div>
+          <div className="flex items-center gap-2 sm:gap-3">
+            <button onClick={() => void load()} className="btn btn-quiet h-9 px-3 text-sm">
+              Yangilash
+            </button>
+            <span className="hidden text-sm text-ink-soft sm:inline">{user?.login}</span>
+            <button onClick={logout} className="btn btn-quiet h-9 px-3 text-sm">
+              <LogoutIcon className="size-4 sm:hidden" />
+              <span className="hidden sm:inline">Chiqish</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main className="mx-auto max-w-4xl px-4 pb-16 pt-6">
+        <div className="mb-5">
+          <p className="text-sm text-ink-soft">
+            Ro'yxatdan o'tgan barcha foydalanuvchilar, kirishlar va muammolar nazorati
+          </p>
+          <h1 className="font-display text-3xl font-bold leading-tight tracking-tight sm:text-4xl">
+            Foydalanuvchilar nazorati
+          </h1>
+        </div>
+
+        {notice && (
+          <div
+            className={`mb-4 rounded-xl p-3 text-sm ${
+              notice.ok ? "bg-ok-wash text-ok-ink" : "bg-miss-wash text-miss-ink"
+            }`}
+          >
+            {notice.text}
+          </div>
+        )}
+
+        {data && (
+          <div className="mb-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            <div className="glass rounded-2xl p-4">
+              <div className="text-xs text-ink-soft">Foydalanuvchilar</div>
+              <div className="mt-1 font-display text-3xl font-bold">
+                {data.summary.totalAdmins}
+              </div>
+              <div className="mt-0.5 text-xs text-ink-soft">
+                Faol: {data.summary.activeAdmins}
+                {data.summary.blockedAdmins > 0 ? `, blok: ${data.summary.blockedAdmins}` : ""}
+              </div>
+            </div>
+            <div className="glass rounded-2xl p-4">
+              <div className="text-xs text-ink-soft">Bugun kirganlar</div>
+              <div className="mt-1 font-display text-3xl font-bold text-accent">
+                {data.summary.activeToday}
+              </div>
+              <div className="mt-0.5 text-xs text-ink-soft">
+                Jami kirish: {data.summary.totalLogins}
+              </div>
+            </div>
+            <div className="glass rounded-2xl p-4">
+              <div className="text-xs text-ink-soft">Tizimga kirgan admin</div>
+              <div className="mt-1 font-display text-3xl font-bold text-ok-ink">
+                {data.summary.loggedInAdmins}
+                <span className="text-base font-normal text-ink-soft">
+                  {" "}
+                  / {data.summary.totalAdmins}
+                </span>
+              </div>
+            </div>
+            <div className="glass rounded-2xl p-4">
+              <div className="text-xs text-ink-soft">Ochiq muammolar</div>
+              <div
+                className={`mt-1 font-display text-3xl font-bold ${
+                  data.summary.unresolvedErrors > 0 ? "text-rec" : "text-ok-ink"
+                }`}
+              >
+                {data.summary.unresolvedErrors}
+              </div>
+              <div className="mt-0.5 text-xs text-ink-soft">Xatoliklar jurnali</div>
+            </div>
+          </div>
+        )}
+
+        <section className="glass mb-5 rounded-2xl px-5 py-4">
+          <h2 className="font-display text-lg font-semibold tracking-tight">
+            Yangi foydalanuvchi (admin) qo'shish
+          </h2>
+          <p className="mb-3 text-sm text-ink-soft">
+            Yangi foydalanuvchiga login va parol bering — yoki foydalanuvchi kirish oynasidan o'zi
+            ro'yxatdan o'tishi ham mumkin.
+          </p>
+          <div className="flex flex-wrap items-center gap-2">
+            <input
+              value={newUser.login}
+              onChange={(e) => setNewUser({ ...newUser, login: e.target.value })}
+              placeholder="Login (masalan: ali)"
+              autoCapitalize="none"
+              autoCorrect="off"
+              className="field min-w-40 flex-1"
+            />
+            <input
+              type="password"
+              value={newUser.password}
+              onChange={(e) => setNewUser({ ...newUser, password: e.target.value })}
+              placeholder="Parol (kamida 8 belgi)"
+              className="field w-full sm:w-52"
+            />
+            <button
+              className="btn btn-primary h-10 w-full sm:w-auto"
+              onClick={() => {
+                const loginTrim = newUser.login.trim();
+                if (loginTrim.length < 3) return fail("Login kamida 3 belgidan iborat bo'lsin");
+                if (newUser.password.length < 8) {
+                  return fail("Parol kamida 8 belgidan iborat bo'lsin");
+                }
+                void run(async () => {
+                  await api("/auth/users", {
+                    method: "POST",
+                    body: { login: loginTrim, password: newUser.password },
+                  });
+                  setNewUser({ login: "", password: "" });
+                }, "Yangi foydalanuvchi qo'shildi");
+              }}
+            >
+              Qo'shish
+            </button>
+          </div>
+        </section>
+
+        <section className="glass mb-5 rounded-2xl px-5 py-4">
+          <h2 className="mb-2 font-display text-lg font-semibold tracking-tight">
+            Barcha foydalanuvchilar
+          </h2>
+          {!data ? (
+            <p className="py-4 text-sm text-ink-soft">Yuklanmoqda...</p>
+          ) : (
+            <ul className="divide-y divide-line">
+              {data.users.map((u) => (
+                <li
+                  key={u.id}
+                  className={`flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:justify-between ${
+                    !u.isActive ? "opacity-70" : ""
+                  }`}
+                >
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-2 font-medium">
+                      <span className="truncate">{u.login}</span>
+                      <span
+                        className={`rounded-full px-2 py-0.5 text-xs font-medium ${
+                          u.role === "SUPERADMIN"
+                            ? "bg-accent/15 text-accent"
+                            : "bg-console text-ink-soft"
+                        }`}
+                      >
+                        {u.role === "SUPERADMIN" ? "Superadmin" : "Admin"}
+                      </span>
+                      {!u.isActive && (
+                        <span className="rounded-full bg-miss-wash px-2 py-0.5 text-xs font-medium text-miss-ink">
+                          Bloklangan
+                        </span>
+                      )}
+                      {u.errorCount > 0 && (
+                        <span className="rounded-full bg-miss-wash px-2 py-0.5 text-xs font-medium text-rec">
+                          {u.errorCount} ta xato
+                        </span>
+                      )}
+                      {u.id === user?.id && (
+                        <span className="rounded-full bg-ok-wash px-2 py-0.5 text-xs font-medium text-ok-ink">
+                          siz
+                        </span>
+                      )}
+                    </div>
+                    <div className="mt-1 text-xs leading-relaxed text-ink-soft">
+                      {u.loginCount > 0
+                        ? `${u.loginCount} marta kirgan · oxirgi kirish: ${formatDateTime(u.lastLoginAt as string)}`
+                        : "Hali tizimga kirmagan"}
+                      {u.lastSeenAt && ` · faollik: ${formatDateTime(u.lastSeenAt)}`}
+                      {" · "}qo'shilgan: {formatDateFull(u.createdAt)}
+                    </div>
+                  </div>
+                  <div className="grid grid-cols-2 gap-2 sm:flex sm:shrink-0">
+                    {u.id !== user?.id && (
+                      <button
+                        className={`btn h-9 px-3 text-xs sm:text-sm ${
+                          u.isActive ? "btn-quiet" : "btn-primary"
+                        }`}
+                        onClick={() => {
+                          const next = !u.isActive;
+                          void run(async () => {
+                            await api(`/auth/users/${u.id}/status`, {
+                              method: "PATCH",
+                              body: { isActive: next },
+                            });
+                          }, next ? `${u.login} faollashtirildi` : `${u.login} bloklandi`);
+                        }}
+                      >
+                        {u.isActive ? "Bloklash" : "Faollashtirish"}
+                      </button>
+                    )}
+                    <button
+                      className="btn btn-quiet h-9 px-3 text-xs sm:text-sm"
+                      onClick={() => {
+                        const next = window.prompt(
+                          `${u.login} uchun yangi parol (kamida 8 belgi):`,
+                        );
+                        if (next === null) return;
+                        if (next.length < 8) {
+                          return fail("Parol kamida 8 belgidan iborat bo'lsin");
+                        }
+                        void run(async () => {
+                          await api(`/auth/users/${u.id}/password`, {
+                            method: "PATCH",
+                            body: { newPassword: next },
+                          });
+                        }, `${u.login} paroli yangilandi`);
+                      }}
+                    >
+                      Parolni yangilash
+                    </button>
+                    {u.id !== user?.id && (
+                      <button
+                        className="btn btn-danger col-span-2 h-9 px-3 text-xs sm:col-span-1 sm:text-sm"
+                        onClick={() => {
+                          if (!window.confirm(`${u.login} hisobini o'chirasizmi?`)) return;
+                          void run(async () => {
+                            await api(`/auth/users/${u.id}`, { method: "DELETE" });
+                          }, `${u.login} o'chirildi`);
+                        }}
+                      >
+                        O'chirish
+                      </button>
+                    )}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+
+        {/* Foydalanuvchilarda chiqqan muammolar */}
+        <section className="glass mb-5 rounded-2xl px-5 py-4">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 className="font-display text-lg font-semibold tracking-tight">
+                Foydalanuvchilardagi muammolar va xatolar
+              </h2>
+              <p className="text-xs text-ink-soft">
+                Foydalanuvchilar ishlash jarayonida yuzaga kelgan server va ilova xatolari shu
+                yerda ko'rinadi.
+              </p>
+            </div>
+            {data && data.errors.some((e) => e.resolved) && (
+              <button
+                className="btn btn-quiet h-9 px-3 text-xs"
+                onClick={() => {
+                  void run(async () => {
+                    await api("/auth/errors", { method: "DELETE" });
+                  }, "Hal qilingan xatolar tozalandi");
+                }}
+              >
+                Hal qilinganlarni tozalash
+              </button>
+            )}
+          </div>
+
+          {!data || data.errors.length === 0 ? (
+            <p className="py-4 text-sm text-ink-soft">Hozircha hech qanday xatolik qayd etilmagan.</p>
+          ) : (
+            <ul className="divide-y divide-line">
+              {data.errors.map((err) => (
+                <li
+                  key={err.id}
+                  className={`flex flex-wrap items-start justify-between gap-3 py-3 ${
+                    err.resolved ? "opacity-60" : ""
+                  }`}
+                >
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center gap-2 text-sm">
+                      <span
+                        className={`rounded-full px-2 py-0.5 text-xs font-medium ${
+                          err.resolved
+                            ? "bg-ok-wash text-ok-ink"
+                            : "bg-miss-wash text-miss-ink"
+                        }`}
+                      >
+                        {err.resolved ? "Hal qilingan" : `Xato${err.status ? ` (${err.status})` : ""}`}
+                      </span>
+                      <span className="font-medium">{err.login ?? "Noma'lum foydalanuvchi"}</span>
+                      <span className="text-xs text-ink-soft">{formatDateTime(err.createdAt)}</span>
+                    </div>
+                    <p className="mt-1 text-sm font-medium text-ink">{err.message}</p>
+                    {(err.method || err.path) && (
+                      <p className="mt-0.5 text-xs text-ink-soft">
+                        {err.method} {err.path}
+                      </p>
+                    )}
+                    {err.details && (
+                      <p className="mt-1 break-all rounded-lg bg-panel px-2.5 py-1.5 text-xs text-ink-soft">
+                        {err.details}
+                      </p>
+                    )}
+                  </div>
+                  <button
+                    className="btn btn-quiet h-8 shrink-0 px-2.5 text-xs"
+                    onClick={() => {
+                      void run(async () => {
+                        await api(`/auth/errors/${err.id}/resolve`, {
+                          method: "PATCH",
+                          body: { resolved: !err.resolved },
+                        });
+                      }, err.resolved ? "Xato qayta ochildi" : "Hal qilindi deb belgilandi");
+                    }}
+                  >
+                    {err.resolved ? "Qayta ochish" : "Hal qilindi"}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+
+        <section className="glass rounded-2xl px-5 py-4">
+          <h2 className="mb-3 font-display text-lg font-semibold tracking-tight">
+            O'z parolimni almashtirish
+          </h2>
+          <div className="grid gap-2 sm:grid-cols-3">
+            <input
+              type="password"
+              value={pw.current}
+              onChange={(e) => setPw({ ...pw, current: e.target.value })}
+              placeholder="Joriy parol"
+              autoComplete="current-password"
+              className="field"
+            />
+            <input
+              type="password"
+              value={pw.next}
+              onChange={(e) => setPw({ ...pw, next: e.target.value })}
+              placeholder="Yangi parol (kamida 8 belgi)"
+              autoComplete="new-password"
+              className="field"
+            />
+            <input
+              type="password"
+              value={pw.again}
+              onChange={(e) => setPw({ ...pw, again: e.target.value })}
+              placeholder="Yangi parolni takrorlang"
+              autoComplete="new-password"
+              className="field"
+            />
+          </div>
+          <button
+            className="btn btn-primary mt-3 h-10 w-full sm:w-auto"
+            onClick={() => {
+              if (!pw.current || !pw.next) return fail("Joriy va yangi parolni kiriting");
+              if (pw.next.length < 8) return fail("Yangi parol kamida 8 belgidan iborat bo'lsin");
+              if (pw.next !== pw.again) return fail("Yangi parollar bir xil emas");
+              void run(async () => {
+                await api("/auth/password", {
+                  method: "POST",
+                  body: { currentPassword: pw.current, newPassword: pw.next },
+                });
+                setPw({ current: "", next: "", again: "" });
+              }, "Parol almashtirildi");
+            }}
+          >
+            Parolni saqlash
+          </button>
+        </section>
+      </main>
+    </div>
+  );
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Studiya CRM",
+  "short_name": "Studiya",
+  "description": "Ovoz yozish studiyasi uchun bronlar, to'lovlar va kassa",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#e3e8f7",
+  "theme_color": "#3346c7",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

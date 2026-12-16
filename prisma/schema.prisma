@@ -1,0 +1,291 @@
+// Ovoz yozish studiyasi CRM — Prisma sxemasi (PostgreSQL)
+// Faqat bitta rol: Admin (admin = ovoz muhandisi). Narxlar so'mda, butun son.
+
+// Prisma 7: ulanish manzili schema'da emas, prisma.config.ts ichida turadi.
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ---------- Adminlar (Superadmin va Admin) ----------
+
+enum AdminRole {
+  SUPERADMIN
+  ADMIN
+}
+
+model Admin {
+  id           Int            @id @default(autoincrement())
+  login        String         @unique
+  passwordHash String
+  role         AdminRole      @default(ADMIN)
+  isActive     Boolean        @default(true)
+  loginCount   Int            @default(0)
+  lastLoginAt  DateTime?
+  lastSeenAt   DateTime?
+  createdAt    DateTime       @default(now())
+
+  errorLogs UserErrorLog[]
+}
+
+model UserErrorLog {
+  id        Int      @id @default(autoincrement())
+  adminId   Int?
+  login     String?
+  path      String?
+  method    String?
+  status    Int?
+  message   String
+  details   String?
+  resolved  Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  admin Admin? @relation(fields: [adminId], references: [id], onDelete: SetNull)
+
+  @@index([createdAt])
+  @@index([resolved])
+  @@index([adminId])
+}
+
+// ---------- Mijozlar ----------
+
+enum ClientSource {
+  INSTAGRAM
+  TELEGRAM
+  REFERRAL   // tanish orqali
+  WALK_IN    // o'zi kirib keldi
+  OTHER
+}
+
+model Client {
+  id        Int           @id @default(autoincrement())
+  firstName String
+  lastName  String
+  phone     String        @unique // +998901234567 ko'rinishida saqlang
+  source    ClientSource?
+  note      String?
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+
+  bookings Booking[]
+  smsLogs  SmsLog[]
+
+  @@index([lastName, firstName])
+}
+
+// ---------- Xizmatlar ----------
+
+enum PricingType {
+  HOURLY // soatiga
+  FIXED  // dona / bir martalik
+}
+
+model Service {
+  id          Int         @id @default(autoincrement())
+  name        String      @unique // Yozish, Miksing, Mastering, Dublyaj...
+  pricingType PricingType
+  price       Int         // so'm (HOURLY bo'lsa 1 soat narxi)
+  isActive    Boolean     @default(true)
+
+  items BookingItem[]
+}
+
+// ---------- Bronlar ----------
+
+enum BookingStatus {
+  PENDING   // kutilmoqda
+  CONFIRMED // tasdiqlandi
+  COMPLETED // bajarildi
+  NO_SHOW   // kelmadi
+  CANCELLED // bekor qilindi
+}
+
+enum PaymentStatus {
+  UNPAID
+  PARTIAL
+  PAID
+}
+
+model Booking {
+  id        Int           @id @default(autoincrement())
+  clientId  Int
+  startAt   DateTime
+  endAt     DateTime
+  status    BookingStatus @default(PENDING)
+
+  // Admin "bir vaqtga 2-mijoz" ruxsatini bersa true bo'ladi.
+  // Oddiy holatda false: to'qnashuv tekshiruvi ishlaydi.
+  allowOverlap Boolean @default(false)
+
+  subtotal      Int           @default(0) // xizmatlar yig'indisi
+  discount      Int           @default(0) // chegirma (so'm)
+  total         Int           @default(0) // subtotal - discount
+  paidAmount    Int           @default(0) // to'langan jami (Payment'lardan hisoblanadi)
+  paymentStatus PaymentStatus @default(UNPAID)
+
+  note      String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  client   Client        @relation(fields: [clientId], references: [id])
+  items    BookingItem[]
+  payments Payment[]
+  smsLogs  SmsLog[]
+
+  // To'qnashuvni tekshirish va kalendar so'rovlari uchun
+  @@index([startAt, endAt])
+  @@index([status])
+  @@index([clientId])
+}
+
+// Bronga biriktirilgan xizmatlar (narx o'sha paytdagi holatda saqlanadi)
+model BookingItem {
+  id        Int   @id @default(autoincrement())
+  bookingId Int
+  serviceId Int
+  quantity  Int   @default(1) // HOURLY bo'lsa soat, FIXED bo'lsa dona
+  unitPrice Int   // bron paytidagi narx (tarif keyin o'zgarsa ham buzilmaydi)
+  lineTotal Int   // quantity * unitPrice
+
+  booking Booking @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  service Service @relation(fields: [serviceId], references: [id])
+
+  @@index([bookingId])
+}
+
+// ---------- To'lovlar ----------
+
+enum PaymentMethod {
+  CASH
+  CARD
+  TRANSFER
+}
+
+model Payment {
+  id        Int           @id @default(autoincrement())
+  bookingId Int
+  amount    Int           // so'm
+  method    PaymentMethod
+  isAdvance Boolean       @default(false) // avans
+  paidAt    DateTime      @default(now())
+  note      String?
+
+  voidedAt   DateTime? // xato kiritilgan to'lov bekor qilinganda
+  voidReason String?
+
+  booking     Booking      @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  transaction Transaction?
+
+  @@index([bookingId])
+  @@index([paidAt])
+}
+
+// ---------- SMS ----------
+
+enum SmsType {
+  CONFIRMATION  // bron tasdiqlandi
+  REMINDER_DAY  // 1 kun oldin
+  REMINDER_HOUR // 2 soat oldin
+  RESCHEDULED   // vaqt ko'chirildi
+  CANCELLATION  // bekor qilindi
+}
+
+enum SmsStatus {
+  PENDING
+  SENT
+  FAILED
+}
+
+model SmsLog {
+  id          Int       @id @default(autoincrement())
+  clientId    Int
+  bookingId   Int?
+  type        SmsType
+  phone       String
+  text        String
+  status      SmsStatus @default(PENDING)
+  error       String?
+  attempts    Int       @default(0)
+  scheduledAt DateTime  // qachon yuborilishi kerak
+  sentAt      DateTime?
+  createdAt   DateTime  @default(now())
+
+  client  Client   @relation(fields: [clientId], references: [id])
+  booking Booking? @relation(fields: [bookingId], references: [id], onDelete: SetNull)
+
+  // Rejalashtirilgan SMS'larni tez topish uchun (cron shu bo'yicha ishlaydi)
+  @@index([status, scheduledAt])
+}
+
+// ---------- Buxgalteriya ----------
+
+enum AccountType {
+  CASH
+  CARD
+  BANK
+}
+
+enum CategoryKind {
+  INCOME
+  EXPENSE
+}
+
+enum TransactionType {
+  INCOME
+  EXPENSE
+  TRANSFER
+}
+
+model Account {
+  id             Int            @id @default(autoincrement())
+  name           String         @unique
+  type           AccountType
+  // Shu usulda kelgan mijoz to'lovlari avtomatik shu hisobga tushadi
+  paymentMethod  PaymentMethod? @unique
+  openingBalance Int            @default(0) // boshlang'ich qoldiq, so'm
+  isActive       Boolean        @default(true)
+
+  transactions      Transaction[] @relation("AccountTx")
+  incomingTransfers Transaction[] @relation("TransferTo")
+}
+
+model Category {
+  id       Int          @id @default(autoincrement())
+  name     String
+  kind     CategoryKind
+  isActive Boolean      @default(true)
+
+  transactions Transaction[]
+
+  @@unique([name, kind])
+}
+
+// Kirim-chiqim daftari. Yozuvlar o'chirilmaydi, voidedAt bilan bekor qilinadi.
+model Transaction {
+  id           Int             @id @default(autoincrement())
+  type         TransactionType
+  amount       Int             // doim musbat, so'm
+  occurredAt   DateTime        @default(now())
+  accountId    Int             // INCOME: tushgan, EXPENSE: chiqqan, TRANSFER: qaysi hisobdan
+  toAccountId  Int?            // faqat TRANSFER: qaysi hisobga
+  categoryId   Int?
+  paymentId    Int?            @unique // mijoz to'lovidan yaratilgan bo'lsa
+  bookingId    Int?
+  counterparty String?
+  note         String?
+  voidedAt     DateTime?
+  voidReason   String?
+  createdAt    DateTime        @default(now())
+
+  account   Account   @relation("AccountTx", fields: [accountId], references: [id])
+  toAccount Account?  @relation("TransferTo", fields: [toAccountId], references: [id])
+  category  Category? @relation(fields: [categoryId], references: [id])
+  payment   Payment?  @relation(fields: [paymentId], references: [id])
+
+  @@index([occurredAt])
+  @@index([accountId])
+}

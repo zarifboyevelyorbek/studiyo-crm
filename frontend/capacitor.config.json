@@ -1,0 +1,12 @@
+{
+  "appId": "uz.studiya.crm",
+  "appName": "Studiya CRM",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "http",
+    "cleartext": true
+  },
+  "android": {
+    "allowMixedContent": true
+  }
+}

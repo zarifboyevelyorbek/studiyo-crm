@@ -1,0 +1,33 @@
+services:
+  - type: web
+    name: studio-crm
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm run start:prod
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: studio-crm-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ADMIN_LOGIN
+        value: admin
+      - key: ADMIN_PASSWORD
+        value: zar1fboyev
+      - key: SMS_PROVIDER
+        value: eskiz
+      - key: ESKIZ_EMAIL
+        sync: false
+      - key: ESKIZ_PASSWORD
+        sync: false
+      - key: ESKIZ_FROM
+        value: "4546"
+
+databases:
+  - name: studio-crm-db
+    plan: free
+    databaseName: studio_crm
+    user: postgres
