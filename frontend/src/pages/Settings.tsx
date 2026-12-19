@@ -346,20 +346,30 @@ export default function Settings() {
               <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-panel px-3.5 py-2.5 text-sm">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="font-medium">
-                    Provayder: {smsStatus.provider === "eskiz" ? "Eskiz.uz" : "Sinov rejimi (console)"}
+                    Provayder:{" "}
+                    {smsStatus.provider === "gateway"
+                      ? "Telefon SIM-karta (Gateway)"
+                      : smsStatus.provider === "eskiz"
+                        ? "Eskiz.uz"
+                        : "Sinov rejimi (console)"}
                   </span>
                   <span
                     className={`rounded-full px-2 py-0.5 text-xs font-medium ${
-                      smsStatus.provider === "eskiz" && smsStatus.configured
+                      (smsStatus.provider === "eskiz" || smsStatus.provider === "gateway") &&
+                      smsStatus.configured
                         ? "bg-ok-wash text-ok-ink"
                         : "bg-pending-wash text-pending-ink"
                     }`}
                   >
-                    {smsStatus.provider === "eskiz"
+                    {smsStatus.provider === "gateway"
                       ? smsStatus.configured
-                        ? `Sozlangan (${smsStatus.from})`
-                        : "Login/parol kiritilmagan"
-                      : "Haqiqiy SMS yuborilmaydi"}
+                        ? "SIM-karta ulangan"
+                        : "Gateway manzili kiritilmagan"
+                      : smsStatus.provider === "eskiz"
+                        ? smsStatus.configured
+                          ? `Sozlangan (${smsStatus.from})`
+                          : "Login/parol kiritilmagan"
+                        : "Haqiqiy SMS yuborilmaydi"}
                   </span>
                 </div>
                 <div className="text-xs text-ink-soft">
@@ -370,7 +380,7 @@ export default function Settings() {
                 </div>
               </div>
 
-              {(smsStatus.provider !== "eskiz" || !smsStatus.configured) && (
+              {(smsStatus.provider === "console" || !smsStatus.configured) && (
                 <div className="rounded-xl border border-pending bg-pending-wash p-3 text-xs leading-relaxed text-pending-ink">
                   {smsStatus.provider !== "eskiz" ? (
                     <>

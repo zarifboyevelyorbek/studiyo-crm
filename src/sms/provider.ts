@@ -77,13 +77,54 @@ const eskizProvider: SmsProvider = {
   send: (phone, text) => eskizSend(phone, text),
 };
 
+async function gatewaySend(phone: string, text: string): Promise<void> {
+  const url = env.SMS_GATEWAY_URL?.trim();
+  const user = env.SMS_GATEWAY_USER?.trim();
+  const pass = env.SMS_GATEWAY_PASSWORD?.trim();
+  if (!url) {
+    throw new Error("SMS Gateway sozlanmagan: SMS_GATEWAY_URL kerak");
+  }
+
+  const headers: Record<string, string> = { "Content-Type": "application/json" };
+  if (user && pass) {
+    headers.Authorization = `Basic ${Buffer.from(`${user}:${pass}`).toString("base64")}`;
+  }
+
+  const res = await fetch(url, {
+    method: "POST",
+    headers,
+    body: JSON.stringify({
+      textMessage: { text },
+      phoneNumbers: [phone],
+    }),
+    signal: AbortSignal.timeout(15_000),
+  });
+
+  if (!res.ok) {
+    const body = await res.text().catch(() => "");
+    throw new Error(`SMS Gateway xatosi (${res.status}): ${body.slice(0, 200)}`);
+  }
+}
+
+const gatewayProvider: SmsProvider = {
+  send: (phone, text) => gatewaySend(phone, text),
+};
+
+export function activeSmsProviderName(): "console" | "eskiz" | "gateway" {
+  if (env.SMS_PROVIDER === "gateway" || env.SMS_GATEWAY_URL?.trim()) return "gateway";
+  if (env.SMS_PROVIDER === "eskiz" || Boolean(env.ESKIZ_EMAIL?.trim() && env.ESKIZ_PASSWORD?.trim())) {
+    return "eskiz";
+  }
+  return "console";
+}
+
 export function isEskizActive(): boolean {
-  return (
-    env.SMS_PROVIDER === "eskiz" ||
-    Boolean(env.ESKIZ_EMAIL?.trim() && env.ESKIZ_PASSWORD?.trim())
-  );
+  return activeSmsProviderName() === "eskiz";
 }
 
 export function getSmsProvider(): SmsProvider {
-  return isEskizActive() ? eskizProvider : consoleProvider;
+  const mode = activeSmsProviderName();
+  if (mode === "gateway") return gatewayProvider;
+  if (mode === "eskiz") return eskizProvider;
+  return consoleProvider;
 }

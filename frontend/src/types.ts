@@ -347,7 +347,7 @@ export const smsStatusLabel: Record<SmsStatus, string> = {
 };
 
 export interface SmsStatusInfo {
-  provider: "console" | "eskiz";
+  provider: "console" | "eskiz" | "gateway";
   configured: boolean;
   from: string;
   counts: { pending: number; sent: number; failed: number };

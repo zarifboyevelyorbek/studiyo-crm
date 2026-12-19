@@ -8,11 +8,16 @@ const schema = z.object({
   ADMIN_LOGIN: z.string().min(3).default("admin"),
   ADMIN_PASSWORD: z.string().min(8).optional(),
 
-  // SMS: "console" = faqat server oynasiga yozadi, "eskiz" = haqiqiy yuboradi
-  SMS_PROVIDER: z.enum(["console", "eskiz"]).default("console"),
+  // SMS: "console" = faqat server oynasiga yozadi, "eskiz" = Eskiz.uz, "gateway" = Android telefon SIM kartasi orqali
+  SMS_PROVIDER: z.enum(["console", "eskiz", "gateway"]).default("console"),
   ESKIZ_EMAIL: z.string().optional(),
   ESKIZ_PASSWORD: z.string().optional(),
   ESKIZ_FROM: z.string().default("4546"),
+
+  // Android SMS Gateway (masalan, sms-gate.app)
+  SMS_GATEWAY_URL: z.string().optional(),
+  SMS_GATEWAY_USER: z.string().optional(),
+  SMS_GATEWAY_PASSWORD: z.string().optional(),
 });
 
 export const env = schema.parse(process.env);

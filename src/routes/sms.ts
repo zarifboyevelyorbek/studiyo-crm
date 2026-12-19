@@ -4,7 +4,7 @@ import { env } from "../env";
 import { HttpError } from "../lib/httpError";
 import { normalizePhone } from "../lib/phone";
 import { prisma } from "../lib/prisma";
-import { getSmsProvider, isEskizActive } from "../sms/provider";
+import { activeSmsProviderName, getSmsProvider } from "../sms/provider";
 import { processDueSms } from "../sms/smsService";
 
 export const smsRouter = Router();
@@ -14,16 +14,22 @@ const idSchema = z.coerce.number().int().positive();
 // GET /api/v1/sms/status
 smsRouter.get("/status", async (_req, res) => {
   const adminId = res.locals.adminId as number;
-  const eskiz = isEskizActive();
+  const provider = activeSmsProviderName();
+  const configured =
+    provider === "gateway"
+      ? Boolean(env.SMS_GATEWAY_URL?.trim())
+      : provider === "eskiz"
+        ? Boolean(env.ESKIZ_EMAIL?.trim() && env.ESKIZ_PASSWORD?.trim())
+        : true;
   const [pending, sent, failed] = await Promise.all([
     prisma.smsLog.count({ where: { adminId, status: "PENDING" } }),
     prisma.smsLog.count({ where: { adminId, status: "SENT" } }),
     prisma.smsLog.count({ where: { adminId, status: "FAILED" } }),
   ]);
   res.json({
-    provider: eskiz ? "eskiz" : "console",
-    configured: !eskiz || Boolean(env.ESKIZ_EMAIL?.trim() && env.ESKIZ_PASSWORD?.trim()),
-    from: env.ESKIZ_FROM?.trim() || "4546",
+    provider,
+    configured,
+    from: provider === "gateway" ? "SIM-karta" : env.ESKIZ_FROM?.trim() || "4546",
     counts: { pending, sent, failed },
   });
 });
@@ -84,5 +90,5 @@ smsRouter.post("/test", async (req, res) => {
   } catch (err) {
     throw new HttpError(502, err instanceof Error ? err.message : "SMS yuborilmadi");
   }
-  res.json({ ok: true, provider: isEskizActive() ? "eskiz" : "console" });
+  res.json({ ok: true, provider: activeSmsProviderName() });
 });
