@@ -1,5 +1,11 @@
 import { useState, type FormEvent } from "react";
-import { errorMessage, getServerUrl, setServerUrl } from "../api";
+import {
+  errorMessage,
+  getServerUrl,
+  isApk,
+  normalizeServerUrl,
+  setServerUrl,
+} from "../api";
 import { useAuth } from "../auth";
 import { LogoMark } from "../components/icons";
 import Waveform from "../components/Waveform";
@@ -11,13 +17,47 @@ export default function Login() {
   const [password, setPassword] = useState("");
   const [passwordAgain, setPasswordAgain] = useState("");
   const [server, setServer] = useState(() => getServerUrl());
-  const [showServer, setShowServer] = useState(() => Boolean(getServerUrl()));
+  const [showServer, setShowServer] = useState(() => Boolean(getServerUrl()) || isApk());
+  const [serverCheck, setServerCheck] = useState<{ ok: boolean; text: string } | null>(null);
+  const [checkingServer, setCheckingServer] = useState(false);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+
+  async function checkServer() {
+    const clean = setServerUrl(server);
+    setServer(clean);
+    if (!clean) {
+      setServerCheck({ ok: false, text: "Server manzilini kiriting (masalan: http://192.168.9.73:3000)" });
+      return;
+    }
+    setCheckingServer(true);
+    setServerCheck(null);
+    try {
+      const res = await fetch(`${clean}/api/v1/health`);
+      const data = (await res.json().catch(() => null)) as { status?: string } | null;
+      if (res.ok && data?.status === "ok") {
+        setServerCheck({ ok: true, text: "Serverga ulandi" });
+      } else {
+        setServerCheck({ ok: false, text: `Server javob berdi (${res.status}), lekin CRM topilmadi` });
+      }
+    } catch {
+      setServerCheck({
+        ok: false,
+        text: "Ulanib bo'lmadi. Telefon va kompyuter bitta Wi-Fi da ekanini hamda server yoqilganini tekshiring.",
+      });
+    } finally {
+      setCheckingServer(false);
+    }
+  }
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
     setError("");
+    if (isApk() && !normalizeServerUrl(server)) {
+      setShowServer(true);
+      setError("APK uchun avval server manzilini kiriting");
+      return;
+    }
     if (mode === "register") {
       if (loginName.trim().length < 3) {
         setError("Login kamida 3 belgidan iborat bo'lsin");
@@ -32,7 +72,8 @@ export default function Login() {
         return;
       }
     }
-    setServerUrl(server);
+    const cleanServer = setServerUrl(server);
+    setServer(cleanServer);
     setBusy(true);
     try {
       if (mode === "login") await login(loginName.trim(), password);
@@ -162,17 +203,36 @@ export default function Login() {
           </button>
           {showServer && (
             <div className="mt-2">
-              <input
-                value={server}
-                onChange={(e) => setServer(e.target.value)}
-                placeholder="http://192.168.1.10:3000"
-                inputMode="url"
-                autoCapitalize="none"
-                autoCorrect="off"
-                className="field text-sm"
-              />
+              <div className="flex gap-2">
+                <input
+                  value={server}
+                  onChange={(e) => {
+                    setServer(e.target.value);
+                    setServerCheck(null);
+                  }}
+                  placeholder="http://192.168.9.73:3000"
+                  inputMode="url"
+                  autoCapitalize="none"
+                  autoCorrect="off"
+                  className="field min-w-0 flex-1 text-sm"
+                />
+                <button
+                  type="button"
+                  disabled={checkingServer}
+                  onClick={() => void checkServer()}
+                  className="btn btn-quiet h-10 shrink-0 px-3 text-xs"
+                >
+                  {checkingServer ? "..." : "Tekshirish"}
+                </button>
+              </div>
+              {serverCheck && (
+                <p className={`mt-1.5 text-xs ${serverCheck.ok ? "text-ok-ink" : "text-miss-ink"}`}>
+                  {serverCheck.text}
+                </p>
+              )}
               <p className="mt-1 text-[11px] text-ink-soft">
-                APK ilovadan kirishda CRM server manzilini yozing. Brauzerda bo'sh qoldiring.
+                APK ilovadan kirishda CRM server manzilini yozing (masalan: http://192.168.9.73:3000
+                yoki Render manzili). Brauzerda bo&apos;sh qoldiring.
               </p>
             </div>
           )}

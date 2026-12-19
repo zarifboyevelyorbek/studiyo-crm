@@ -7,7 +7,7 @@ import { startSmsWorker } from "./sms/smsService";
 async function main() {
   await ensureBootstrap();
 
-  const server = app.listen(env.PORT, () => {
+  const server = app.listen(env.PORT, "0.0.0.0", () => {
     console.log(`Server ishga tushdi: http://localhost:${env.PORT}/api/v1/health`);
     startSmsWorker();
   });

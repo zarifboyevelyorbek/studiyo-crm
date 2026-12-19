@@ -10,10 +10,28 @@ export function setToken(token: string | null) {
 
 export const getServerUrl = () => localStorage.getItem(SERVER_KEY) ?? "";
 
-export function setServerUrl(url: string) {
-  const clean = url.trim().replace(/\/+$/, "");
+export function isApk(): boolean {
+  const cap = (window as { Capacitor?: { isNativePlatform?: () => boolean } }).Capacitor;
+  if (cap?.isNativePlatform?.()) return true;
+  return window.location.hostname === "localhost" && window.location.port === "";
+}
+
+export function normalizeServerUrl(url: string): string {
+  let clean = url.trim().replace(/\/+$/, "");
+  if (!clean) return "";
+  if (!/^https?:\/\//i.test(clean)) {
+    const isLocalOrIp =
+      /^(localhost|\d{1,3}(\.\d{1,3}){3})(:\d+)?$/i.test(clean) || /:\d+$/.test(clean);
+    clean = `${isLocalOrIp ? "http" : "https"}://${clean}`;
+  }
+  return clean;
+}
+
+export function setServerUrl(url: string): string {
+  const clean = normalizeServerUrl(url);
   if (clean) localStorage.setItem(SERVER_KEY, clean);
   else localStorage.removeItem(SERVER_KEY);
+  return clean;
 }
 
 export class ApiError extends Error {
@@ -94,5 +112,8 @@ export function errorMessage(err: unknown): string {
     }
     return err.message;
   }
-  return "Serverga ulanib bo'lmadi";
+  if (isApk() && !getServerUrl()) {
+    return "APK uchun pastdagi 'Server manzilini sozlash' ga server manzilini kiriting";
+  }
+  return "Serverga ulanib bo'lmadi. Server ishlayotganini va manzil to'g'riligini tekshiring.";
 }
