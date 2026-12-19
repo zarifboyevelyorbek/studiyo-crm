@@ -25,7 +25,10 @@ export default function BookingForm({ defaultDate, onClose, onCreated }: Props) 
   const [end, setEnd] = useState("11:00");
 
   const [services, setServices] = useState<Service[]>([]);
+  const [servicesLoaded, setServicesLoaded] = useState(false);
   const [selected, setSelected] = useState<Record<number, number>>({});
+  const [quickSvc, setQuickSvc] = useState({ name: "", pricingType: "HOURLY", price: "" });
+  const [addingSvc, setAddingSvc] = useState(false);
   const [discount, setDiscount] = useState("");
   const [note, setNote] = useState("");
 
@@ -36,8 +39,36 @@ export default function BookingForm({ defaultDate, onClose, onCreated }: Props) 
   useEffect(() => {
     api<Service[]>("/services")
       .then((list) => setServices(list.filter((s) => s.isActive)))
-      .catch((e) => setError(errorMessage(e)));
+      .catch((e) => setError(errorMessage(e)))
+      .finally(() => setServicesLoaded(true));
   }, []);
+
+  async function createQuickService() {
+    setError("");
+    const price = Math.floor(Number(quickSvc.price));
+    if (!quickSvc.name.trim() || quickSvc.price === "" || Number.isNaN(price) || price < 0) {
+      setError("Xizmat nomi va narxini to'g'ri kiriting");
+      return;
+    }
+    setAddingSvc(true);
+    try {
+      const created = await api<Service>("/services", {
+        method: "POST",
+        body: {
+          name: quickSvc.name.trim(),
+          pricingType: quickSvc.pricingType,
+          price,
+        },
+      });
+      setServices((cur) => [...cur, created]);
+      setSelected((cur) => ({ ...cur, [created.id]: 1 }));
+      setQuickSvc({ name: "", pricingType: "HOURLY", price: "" });
+    } catch (e) {
+      setError(errorMessage(e));
+    } finally {
+      setAddingSvc(false);
+    }
+  }
 
   // Mijozni qidirish (yozishni to'xtatgandan keyin)
   useEffect(() => {
@@ -306,7 +337,48 @@ export default function BookingForm({ defaultDate, onClose, onCreated }: Props) 
       {/* Xizmatlar */}
       <section className="mb-5">
         <h3 className={heading}>Xizmatlar</h3>
-        <div className="space-y-2">
+        {!servicesLoaded ? (
+          <p className="text-sm text-ink-soft">Xizmatlar yuklanmoqda...</p>
+        ) : services.length === 0 ? (
+          <div className="rounded-xl border border-line bg-white/70 p-3">
+            <p className="mb-2.5 text-sm text-ink-soft">
+              Hali faol xizmat yo&apos;q. Shu yerning o&apos;zida qo&apos;shing:
+            </p>
+            <div className="grid grid-cols-2 gap-2">
+              <input
+                value={quickSvc.name}
+                onChange={(e) => setQuickSvc({ ...quickSvc, name: e.target.value })}
+                placeholder="Xizmat nomi (masalan: Ovoz yozish)"
+                className="field col-span-2"
+              />
+              <select
+                value={quickSvc.pricingType}
+                onChange={(e) => setQuickSvc({ ...quickSvc, pricingType: e.target.value })}
+                className="field"
+              >
+                <option value="HOURLY">Soatiga</option>
+                <option value="FIXED">Bir martalik</option>
+              </select>
+              <input
+                type="number"
+                min={0}
+                value={quickSvc.price}
+                onChange={(e) => setQuickSvc({ ...quickSvc, price: e.target.value })}
+                placeholder="Narxi (so'm)"
+                className="field"
+              />
+              <button
+                type="button"
+                disabled={addingSvc}
+                onClick={() => void createQuickService()}
+                className="btn btn-quiet col-span-2 h-10"
+              >
+                {addingSvc ? "Qo'shilmoqda..." : "+ Xizmat qo'shish"}
+              </button>
+            </div>
+          </div>
+        ) : (
+          <div className="space-y-2">
           {services.map((s) => {
             const checked = selected[s.id] !== undefined;
             return (
@@ -342,7 +414,8 @@ export default function BookingForm({ defaultDate, onClose, onCreated }: Props) 
               </label>
             );
           })}
-        </div>
+          </div>
+        )}
       </section>
 
       {/* Chegirma va izoh */}

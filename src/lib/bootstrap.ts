@@ -2,9 +2,9 @@ import bcrypt from "bcryptjs";
 import { env } from "../env";
 import { prisma } from "./prisma";
 
-type SeedDb = Pick<typeof prisma, "account" | "category">;
+type SeedDb = Pick<typeof prisma, "account" | "category" | "service">;
 
-// Har bir yangi foydalanuvchi uchun toza boshlang'ich hisoblar va kategoriyalarni yaratadi
+// Har bir yangi foydalanuvchi uchun toza boshlang'ich hisoblar, kategoriyalar va asosiy xizmatlarni yaratadi
 export async function seedAdminDefaults(db: SeedDb, adminId: number) {
   await db.account.createMany({
     data: [
@@ -26,6 +26,16 @@ export async function seedAdminDefaults(db: SeedDb, adminId: number) {
       { adminId, name: "Soliq", kind: "EXPENSE" },
       { adminId, name: "Egasi uchun", kind: "EXPENSE" },
       { adminId, name: "Boshqa chiqim", kind: "EXPENSE" },
+    ],
+    skipDuplicates: true,
+  });
+
+  await db.service.createMany({
+    data: [
+      { adminId, name: "Ovoz yozish", pricingType: "HOURLY", price: 100000 },
+      { adminId, name: "Miksing", pricingType: "FIXED", price: 200000 },
+      { adminId, name: "Mastering", pricingType: "FIXED", price: 150000 },
+      { adminId, name: "Dublyaj", pricingType: "HOURLY", price: 120000 },
     ],
     skipDuplicates: true,
   });
