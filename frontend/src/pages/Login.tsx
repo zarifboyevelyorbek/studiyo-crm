@@ -2,8 +2,6 @@ import { useState, type FormEvent } from "react";
 import {
   errorMessage,
   getServerUrl,
-  isApk,
-  normalizeServerUrl,
   setServerUrl,
 } from "../api";
 import { useAuth } from "../auth";
@@ -17,7 +15,7 @@ export default function Login() {
   const [password, setPassword] = useState("");
   const [passwordAgain, setPasswordAgain] = useState("");
   const [server, setServer] = useState(() => getServerUrl());
-  const [showServer, setShowServer] = useState(() => Boolean(getServerUrl()) || isApk());
+  const [showServer, setShowServer] = useState(false);
   const [serverCheck, setServerCheck] = useState<{ ok: boolean; text: string } | null>(null);
   const [checkingServer, setCheckingServer] = useState(false);
   const [error, setError] = useState("");
@@ -25,7 +23,7 @@ export default function Login() {
 
   async function checkServer() {
     const clean = setServerUrl(server);
-    setServer(clean);
+    setServer(clean || getServerUrl());
     if (!clean) {
       setServerCheck({ ok: false, text: "Server manzilini kiriting (masalan: http://192.168.9.73:3000)" });
       return;
@@ -53,11 +51,6 @@ export default function Login() {
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
     setError("");
-    if (isApk() && !normalizeServerUrl(server)) {
-      setShowServer(true);
-      setError("APK uchun avval server manzilini kiriting");
-      return;
-    }
     if (mode === "register") {
       if (loginName.trim().length < 3) {
         setError("Login kamida 3 belgidan iborat bo'lsin");

@@ -1,5 +1,6 @@
 const TOKEN_KEY = "crm_token";
 const SERVER_KEY = "crm_server_url";
+export const DEFAULT_APK_SERVER = "https://studio-crm-37hd.onrender.com";
 
 export const getToken = () => localStorage.getItem(TOKEN_KEY);
 
@@ -8,13 +9,17 @@ export function setToken(token: string | null) {
   else localStorage.removeItem(TOKEN_KEY);
 }
 
-export const getServerUrl = () => localStorage.getItem(SERVER_KEY) ?? "";
-
 export function isApk(): boolean {
   const cap = (window as { Capacitor?: { isNativePlatform?: () => boolean } }).Capacitor;
   if (cap?.isNativePlatform?.()) return true;
   return window.location.hostname === "localhost" && window.location.port === "";
 }
+
+export const getServerUrl = () => {
+  const saved = localStorage.getItem(SERVER_KEY);
+  if (saved) return saved;
+  return isApk() ? DEFAULT_APK_SERVER : "";
+};
 
 export function normalizeServerUrl(url: string): string {
   let clean = url.trim().replace(/\/+$/, "");
