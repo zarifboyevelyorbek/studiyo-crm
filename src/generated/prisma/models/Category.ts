@@ -28,14 +28,17 @@ export type AggregateCategory = {
 
 export type CategoryAvgAggregateOutputType = {
   id: number | null
+  adminId: number | null
 }
 
 export type CategorySumAggregateOutputType = {
   id: number | null
+  adminId: number | null
 }
 
 export type CategoryMinAggregateOutputType = {
   id: number | null
+  adminId: number | null
   name: string | null
   kind: $Enums.CategoryKind | null
   isActive: boolean | null
@@ -43,6 +46,7 @@ export type CategoryMinAggregateOutputType = {
 
 export type CategoryMaxAggregateOutputType = {
   id: number | null
+  adminId: number | null
   name: string | null
   kind: $Enums.CategoryKind | null
   isActive: boolean | null
@@ -50,6 +54,7 @@ export type CategoryMaxAggregateOutputType = {
 
 export type CategoryCountAggregateOutputType = {
   id: number
+  adminId: number
   name: number
   kind: number
   isActive: number
@@ -59,14 +64,17 @@ export type CategoryCountAggregateOutputType = {
 
 export type CategoryAvgAggregateInputType = {
   id?: true
+  adminId?: true
 }
 
 export type CategorySumAggregateInputType = {
   id?: true
+  adminId?: true
 }
 
 export type CategoryMinAggregateInputType = {
   id?: true
+  adminId?: true
   name?: true
   kind?: true
   isActive?: true
@@ -74,6 +82,7 @@ export type CategoryMinAggregateInputType = {
 
 export type CategoryMaxAggregateInputType = {
   id?: true
+  adminId?: true
   name?: true
   kind?: true
   isActive?: true
@@ -81,6 +90,7 @@ export type CategoryMaxAggregateInputType = {
 
 export type CategoryCountAggregateInputType = {
   id?: true
+  adminId?: true
   name?: true
   kind?: true
   isActive?: true
@@ -175,6 +185,7 @@ export type CategoryGroupByArgs<ExtArgs extends runtime.Types.Extensions.Interna
 
 export type CategoryGroupByOutputType = {
   id: number
+  adminId: number
   name: string
   kind: $Enums.CategoryKind
   isActive: boolean
@@ -205,34 +216,41 @@ export type CategoryWhereInput = {
   OR?: Prisma.CategoryWhereInput[]
   NOT?: Prisma.CategoryWhereInput | Prisma.CategoryWhereInput[]
   id?: Prisma.IntFilter<"Category"> | number
+  adminId?: Prisma.IntFilter<"Category"> | number
   name?: Prisma.StringFilter<"Category"> | string
   kind?: Prisma.EnumCategoryKindFilter<"Category"> | $Enums.CategoryKind
   isActive?: Prisma.BoolFilter<"Category"> | boolean
+  admin?: Prisma.XOR<Prisma.AdminScalarRelationFilter, Prisma.AdminWhereInput>
   transactions?: Prisma.TransactionListRelationFilter
 }
 
 export type CategoryOrderByWithRelationInput = {
   id?: Prisma.SortOrder
+  adminId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   kind?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
+  admin?: Prisma.AdminOrderByWithRelationInput
   transactions?: Prisma.TransactionOrderByRelationAggregateInput
 }
 
 export type CategoryWhereUniqueInput = Prisma.AtLeast<{
   id?: number
-  name_kind?: Prisma.CategoryNameKindCompoundUniqueInput
+  adminId_name_kind?: Prisma.CategoryAdminIdNameKindCompoundUniqueInput
   AND?: Prisma.CategoryWhereInput | Prisma.CategoryWhereInput[]
   OR?: Prisma.CategoryWhereInput[]
   NOT?: Prisma.CategoryWhereInput | Prisma.CategoryWhereInput[]
+  adminId?: Prisma.IntFilter<"Category"> | number
   name?: Prisma.StringFilter<"Category"> | string
   kind?: Prisma.EnumCategoryKindFilter<"Category"> | $Enums.CategoryKind
   isActive?: Prisma.BoolFilter<"Category"> | boolean
+  admin?: Prisma.XOR<Prisma.AdminScalarRelationFilter, Prisma.AdminWhereInput>
   transactions?: Prisma.TransactionListRelationFilter
-}, "id" | "name_kind">
+}, "id" | "adminId_name_kind">
 
 export type CategoryOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
+  adminId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   kind?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
@@ -248,6 +266,7 @@ export type CategoryScalarWhereWithAggregatesInput = {
   OR?: Prisma.CategoryScalarWhereWithAggregatesInput[]
   NOT?: Prisma.CategoryScalarWhereWithAggregatesInput | Prisma.CategoryScalarWhereWithAggregatesInput[]
   id?: Prisma.IntWithAggregatesFilter<"Category"> | number
+  adminId?: Prisma.IntWithAggregatesFilter<"Category"> | number
   name?: Prisma.StringWithAggregatesFilter<"Category"> | string
   kind?: Prisma.EnumCategoryKindWithAggregatesFilter<"Category"> | $Enums.CategoryKind
   isActive?: Prisma.BoolWithAggregatesFilter<"Category"> | boolean
@@ -257,11 +276,13 @@ export type CategoryCreateInput = {
   name: string
   kind: $Enums.CategoryKind
   isActive?: boolean
+  admin: Prisma.AdminCreateNestedOneWithoutCategoriesInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutCategoryInput
 }
 
 export type CategoryUncheckedCreateInput = {
   id?: number
+  adminId: number
   name: string
   kind: $Enums.CategoryKind
   isActive?: boolean
@@ -272,11 +293,13 @@ export type CategoryUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   kind?: Prisma.EnumCategoryKindFieldUpdateOperationsInput | $Enums.CategoryKind
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  admin?: Prisma.AdminUpdateOneRequiredWithoutCategoriesNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutCategoryNestedInput
 }
 
 export type CategoryUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
+  adminId?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
   kind?: Prisma.EnumCategoryKindFieldUpdateOperationsInput | $Enums.CategoryKind
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -285,6 +308,7 @@ export type CategoryUncheckedUpdateInput = {
 
 export type CategoryCreateManyInput = {
   id?: number
+  adminId: number
   name: string
   kind: $Enums.CategoryKind
   isActive?: boolean
@@ -298,18 +322,31 @@ export type CategoryUpdateManyMutationInput = {
 
 export type CategoryUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
+  adminId?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
   kind?: Prisma.EnumCategoryKindFieldUpdateOperationsInput | $Enums.CategoryKind
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
-export type CategoryNameKindCompoundUniqueInput = {
+export type CategoryListRelationFilter = {
+  every?: Prisma.CategoryWhereInput
+  some?: Prisma.CategoryWhereInput
+  none?: Prisma.CategoryWhereInput
+}
+
+export type CategoryOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
+}
+
+export type CategoryAdminIdNameKindCompoundUniqueInput = {
+  adminId: number
   name: string
   kind: $Enums.CategoryKind
 }
 
 export type CategoryCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  adminId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   kind?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
@@ -317,10 +354,12 @@ export type CategoryCountOrderByAggregateInput = {
 
 export type CategoryAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  adminId?: Prisma.SortOrder
 }
 
 export type CategoryMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  adminId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   kind?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
@@ -328,6 +367,7 @@ export type CategoryMaxOrderByAggregateInput = {
 
 export type CategoryMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  adminId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   kind?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
@@ -335,11 +375,54 @@ export type CategoryMinOrderByAggregateInput = {
 
 export type CategorySumOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  adminId?: Prisma.SortOrder
 }
 
 export type CategoryNullableScalarRelationFilter = {
   is?: Prisma.CategoryWhereInput | null
   isNot?: Prisma.CategoryWhereInput | null
+}
+
+export type CategoryCreateNestedManyWithoutAdminInput = {
+  create?: Prisma.XOR<Prisma.CategoryCreateWithoutAdminInput, Prisma.CategoryUncheckedCreateWithoutAdminInput> | Prisma.CategoryCreateWithoutAdminInput[] | Prisma.CategoryUncheckedCreateWithoutAdminInput[]
+  connectOrCreate?: Prisma.CategoryCreateOrConnectWithoutAdminInput | Prisma.CategoryCreateOrConnectWithoutAdminInput[]
+  createMany?: Prisma.CategoryCreateManyAdminInputEnvelope
+  connect?: Prisma.CategoryWhereUniqueInput | Prisma.CategoryWhereUniqueInput[]
+}
+
+export type CategoryUncheckedCreateNestedManyWithoutAdminInput = {
+  create?: Prisma.XOR<Prisma.CategoryCreateWithoutAdminInput, Prisma.CategoryUncheckedCreateWithoutAdminInput> | Prisma.CategoryCreateWithoutAdminInput[] | Prisma.CategoryUncheckedCreateWithoutAdminInput[]
+  connectOrCreate?: Prisma.CategoryCreateOrConnectWithoutAdminInput | Prisma.CategoryCreateOrConnectWithoutAdminInput[]
+  createMany?: Prisma.CategoryCreateManyAdminInputEnvelope
+  connect?: Prisma.CategoryWhereUniqueInput | Prisma.CategoryWhereUniqueInput[]
+}
+
+export type CategoryUpdateManyWithoutAdminNestedInput = {
+  create?: Prisma.XOR<Prisma.CategoryCreateWithoutAdminInput, Prisma.CategoryUncheckedCreateWithoutAdminInput> | Prisma.CategoryCreateWithoutAdminInput[] | Prisma.CategoryUncheckedCreateWithoutAdminInput[]
+  connectOrCreate?: Prisma.CategoryCreateOrConnectWithoutAdminInput | Prisma.CategoryCreateOrConnectWithoutAdminInput[]
+  upsert?: Prisma.CategoryUpsertWithWhereUniqueWithoutAdminInput | Prisma.CategoryUpsertWithWhereUniqueWithoutAdminInput[]
+  createMany?: Prisma.CategoryCreateManyAdminInputEnvelope
+  set?: Prisma.CategoryWhereUniqueInput | Prisma.CategoryWhereUniqueInput[]
+  disconnect?: Prisma.CategoryWhereUniqueInput | Prisma.CategoryWhereUniqueInput[]
+  delete?: Prisma.CategoryWhereUniqueInput | Prisma.CategoryWhereUniqueInput[]
+  connect?: Prisma.CategoryWhereUniqueInput | Prisma.CategoryWhereUniqueInput[]
+  update?: Prisma.CategoryUpdateWithWhereUniqueWithoutAdminInput | Prisma.CategoryUpdateWithWhereUniqueWithoutAdminInput[]
+  updateMany?: Prisma.CategoryUpdateManyWithWhereWithoutAdminInput | Prisma.CategoryUpdateManyWithWhereWithoutAdminInput[]
+  deleteMany?: Prisma.CategoryScalarWhereInput | Prisma.CategoryScalarWhereInput[]
+}
+
+export type CategoryUncheckedUpdateManyWithoutAdminNestedInput = {
+  create?: Prisma.XOR<Prisma.CategoryCreateWithoutAdminInput, Prisma.CategoryUncheckedCreateWithoutAdminInput> | Prisma.CategoryCreateWithoutAdminInput[] | Prisma.CategoryUncheckedCreateWithoutAdminInput[]
+  connectOrCreate?: Prisma.CategoryCreateOrConnectWithoutAdminInput | Prisma.CategoryCreateOrConnectWithoutAdminInput[]
+  upsert?: Prisma.CategoryUpsertWithWhereUniqueWithoutAdminInput | Prisma.CategoryUpsertWithWhereUniqueWithoutAdminInput[]
+  createMany?: Prisma.CategoryCreateManyAdminInputEnvelope
+  set?: Prisma.CategoryWhereUniqueInput | Prisma.CategoryWhereUniqueInput[]
+  disconnect?: Prisma.CategoryWhereUniqueInput | Prisma.CategoryWhereUniqueInput[]
+  delete?: Prisma.CategoryWhereUniqueInput | Prisma.CategoryWhereUniqueInput[]
+  connect?: Prisma.CategoryWhereUniqueInput | Prisma.CategoryWhereUniqueInput[]
+  update?: Prisma.CategoryUpdateWithWhereUniqueWithoutAdminInput | Prisma.CategoryUpdateWithWhereUniqueWithoutAdminInput[]
+  updateMany?: Prisma.CategoryUpdateManyWithWhereWithoutAdminInput | Prisma.CategoryUpdateManyWithWhereWithoutAdminInput[]
+  deleteMany?: Prisma.CategoryScalarWhereInput | Prisma.CategoryScalarWhereInput[]
 }
 
 export type EnumCategoryKindFieldUpdateOperationsInput = {
@@ -362,14 +445,68 @@ export type CategoryUpdateOneWithoutTransactionsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.CategoryUpdateToOneWithWhereWithoutTransactionsInput, Prisma.CategoryUpdateWithoutTransactionsInput>, Prisma.CategoryUncheckedUpdateWithoutTransactionsInput>
 }
 
+export type CategoryCreateWithoutAdminInput = {
+  name: string
+  kind: $Enums.CategoryKind
+  isActive?: boolean
+  transactions?: Prisma.TransactionCreateNestedManyWithoutCategoryInput
+}
+
+export type CategoryUncheckedCreateWithoutAdminInput = {
+  id?: number
+  name: string
+  kind: $Enums.CategoryKind
+  isActive?: boolean
+  transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutCategoryInput
+}
+
+export type CategoryCreateOrConnectWithoutAdminInput = {
+  where: Prisma.CategoryWhereUniqueInput
+  create: Prisma.XOR<Prisma.CategoryCreateWithoutAdminInput, Prisma.CategoryUncheckedCreateWithoutAdminInput>
+}
+
+export type CategoryCreateManyAdminInputEnvelope = {
+  data: Prisma.CategoryCreateManyAdminInput | Prisma.CategoryCreateManyAdminInput[]
+  skipDuplicates?: boolean
+}
+
+export type CategoryUpsertWithWhereUniqueWithoutAdminInput = {
+  where: Prisma.CategoryWhereUniqueInput
+  update: Prisma.XOR<Prisma.CategoryUpdateWithoutAdminInput, Prisma.CategoryUncheckedUpdateWithoutAdminInput>
+  create: Prisma.XOR<Prisma.CategoryCreateWithoutAdminInput, Prisma.CategoryUncheckedCreateWithoutAdminInput>
+}
+
+export type CategoryUpdateWithWhereUniqueWithoutAdminInput = {
+  where: Prisma.CategoryWhereUniqueInput
+  data: Prisma.XOR<Prisma.CategoryUpdateWithoutAdminInput, Prisma.CategoryUncheckedUpdateWithoutAdminInput>
+}
+
+export type CategoryUpdateManyWithWhereWithoutAdminInput = {
+  where: Prisma.CategoryScalarWhereInput
+  data: Prisma.XOR<Prisma.CategoryUpdateManyMutationInput, Prisma.CategoryUncheckedUpdateManyWithoutAdminInput>
+}
+
+export type CategoryScalarWhereInput = {
+  AND?: Prisma.CategoryScalarWhereInput | Prisma.CategoryScalarWhereInput[]
+  OR?: Prisma.CategoryScalarWhereInput[]
+  NOT?: Prisma.CategoryScalarWhereInput | Prisma.CategoryScalarWhereInput[]
+  id?: Prisma.IntFilter<"Category"> | number
+  adminId?: Prisma.IntFilter<"Category"> | number
+  name?: Prisma.StringFilter<"Category"> | string
+  kind?: Prisma.EnumCategoryKindFilter<"Category"> | $Enums.CategoryKind
+  isActive?: Prisma.BoolFilter<"Category"> | boolean
+}
+
 export type CategoryCreateWithoutTransactionsInput = {
   name: string
   kind: $Enums.CategoryKind
   isActive?: boolean
+  admin: Prisma.AdminCreateNestedOneWithoutCategoriesInput
 }
 
 export type CategoryUncheckedCreateWithoutTransactionsInput = {
   id?: number
+  adminId: number
   name: string
   kind: $Enums.CategoryKind
   isActive?: boolean
@@ -395,9 +532,40 @@ export type CategoryUpdateWithoutTransactionsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   kind?: Prisma.EnumCategoryKindFieldUpdateOperationsInput | $Enums.CategoryKind
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  admin?: Prisma.AdminUpdateOneRequiredWithoutCategoriesNestedInput
 }
 
 export type CategoryUncheckedUpdateWithoutTransactionsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  adminId?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  kind?: Prisma.EnumCategoryKindFieldUpdateOperationsInput | $Enums.CategoryKind
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+}
+
+export type CategoryCreateManyAdminInput = {
+  id?: number
+  name: string
+  kind: $Enums.CategoryKind
+  isActive?: boolean
+}
+
+export type CategoryUpdateWithoutAdminInput = {
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  kind?: Prisma.EnumCategoryKindFieldUpdateOperationsInput | $Enums.CategoryKind
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  transactions?: Prisma.TransactionUpdateManyWithoutCategoryNestedInput
+}
+
+export type CategoryUncheckedUpdateWithoutAdminInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  kind?: Prisma.EnumCategoryKindFieldUpdateOperationsInput | $Enums.CategoryKind
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  transactions?: Prisma.TransactionUncheckedUpdateManyWithoutCategoryNestedInput
+}
+
+export type CategoryUncheckedUpdateManyWithoutAdminInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
   kind?: Prisma.EnumCategoryKindFieldUpdateOperationsInput | $Enums.CategoryKind
@@ -437,49 +605,63 @@ export type CategoryCountOutputTypeCountTransactionsArgs<ExtArgs extends runtime
 
 export type CategorySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  adminId?: boolean
   name?: boolean
   kind?: boolean
   isActive?: boolean
+  admin?: boolean | Prisma.AdminDefaultArgs<ExtArgs>
   transactions?: boolean | Prisma.Category$transactionsArgs<ExtArgs>
   _count?: boolean | Prisma.CategoryCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["category"]>
 
 export type CategorySelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  adminId?: boolean
   name?: boolean
   kind?: boolean
   isActive?: boolean
+  admin?: boolean | Prisma.AdminDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["category"]>
 
 export type CategorySelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  adminId?: boolean
   name?: boolean
   kind?: boolean
   isActive?: boolean
+  admin?: boolean | Prisma.AdminDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["category"]>
 
 export type CategorySelectScalar = {
   id?: boolean
+  adminId?: boolean
   name?: boolean
   kind?: boolean
   isActive?: boolean
 }
 
-export type CategoryOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "kind" | "isActive", ExtArgs["result"]["category"]>
+export type CategoryOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "adminId" | "name" | "kind" | "isActive", ExtArgs["result"]["category"]>
 export type CategoryInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  admin?: boolean | Prisma.AdminDefaultArgs<ExtArgs>
   transactions?: boolean | Prisma.Category$transactionsArgs<ExtArgs>
   _count?: boolean | Prisma.CategoryCountOutputTypeDefaultArgs<ExtArgs>
 }
-export type CategoryIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
-export type CategoryIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
+export type CategoryIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  admin?: boolean | Prisma.AdminDefaultArgs<ExtArgs>
+}
+export type CategoryIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  admin?: boolean | Prisma.AdminDefaultArgs<ExtArgs>
+}
 
 export type $CategoryPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Category"
   objects: {
+    admin: Prisma.$AdminPayload<ExtArgs>
     transactions: Prisma.$TransactionPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
+    adminId: number
     name: string
     kind: $Enums.CategoryKind
     isActive: boolean
@@ -877,6 +1059,7 @@ readonly fields: CategoryFieldRefs;
  */
 export interface Prisma__CategoryClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  admin<T extends Prisma.AdminDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AdminDefaultArgs<ExtArgs>>): Prisma.Prisma__AdminClient<runtime.Types.Result.GetResult<Prisma.$AdminPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   transactions<T extends Prisma.Category$transactionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Category$transactionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TransactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -908,6 +1091,7 @@ export interface Prisma__CategoryClient<T, Null = never, ExtArgs extends runtime
  */
 export interface CategoryFieldRefs {
   readonly id: Prisma.FieldRef<"Category", 'Int'>
+  readonly adminId: Prisma.FieldRef<"Category", 'Int'>
   readonly name: Prisma.FieldRef<"Category", 'String'>
   readonly kind: Prisma.FieldRef<"Category", 'CategoryKind'>
   readonly isActive: Prisma.FieldRef<"Category", 'Boolean'>
@@ -1165,6 +1349,10 @@ export type CategoryCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extens
    */
   data: Prisma.CategoryCreateManyInput | Prisma.CategoryCreateManyInput[]
   skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CategoryIncludeCreateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1235,6 +1423,10 @@ export type CategoryUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extens
    * Limit how many Categories to update.
    */
   limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CategoryIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**

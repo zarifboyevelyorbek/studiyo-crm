@@ -28,14 +28,17 @@ export type AggregateClient = {
 
 export type ClientAvgAggregateOutputType = {
   id: number | null
+  adminId: number | null
 }
 
 export type ClientSumAggregateOutputType = {
   id: number | null
+  adminId: number | null
 }
 
 export type ClientMinAggregateOutputType = {
   id: number | null
+  adminId: number | null
   firstName: string | null
   lastName: string | null
   phone: string | null
@@ -47,6 +50,7 @@ export type ClientMinAggregateOutputType = {
 
 export type ClientMaxAggregateOutputType = {
   id: number | null
+  adminId: number | null
   firstName: string | null
   lastName: string | null
   phone: string | null
@@ -58,6 +62,7 @@ export type ClientMaxAggregateOutputType = {
 
 export type ClientCountAggregateOutputType = {
   id: number
+  adminId: number
   firstName: number
   lastName: number
   phone: number
@@ -71,14 +76,17 @@ export type ClientCountAggregateOutputType = {
 
 export type ClientAvgAggregateInputType = {
   id?: true
+  adminId?: true
 }
 
 export type ClientSumAggregateInputType = {
   id?: true
+  adminId?: true
 }
 
 export type ClientMinAggregateInputType = {
   id?: true
+  adminId?: true
   firstName?: true
   lastName?: true
   phone?: true
@@ -90,6 +98,7 @@ export type ClientMinAggregateInputType = {
 
 export type ClientMaxAggregateInputType = {
   id?: true
+  adminId?: true
   firstName?: true
   lastName?: true
   phone?: true
@@ -101,6 +110,7 @@ export type ClientMaxAggregateInputType = {
 
 export type ClientCountAggregateInputType = {
   id?: true
+  adminId?: true
   firstName?: true
   lastName?: true
   phone?: true
@@ -199,6 +209,7 @@ export type ClientGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalA
 
 export type ClientGroupByOutputType = {
   id: number
+  adminId: number
   firstName: string
   lastName: string
   phone: string
@@ -233,6 +244,7 @@ export type ClientWhereInput = {
   OR?: Prisma.ClientWhereInput[]
   NOT?: Prisma.ClientWhereInput | Prisma.ClientWhereInput[]
   id?: Prisma.IntFilter<"Client"> | number
+  adminId?: Prisma.IntFilter<"Client"> | number
   firstName?: Prisma.StringFilter<"Client"> | string
   lastName?: Prisma.StringFilter<"Client"> | string
   phone?: Prisma.StringFilter<"Client"> | string
@@ -240,12 +252,14 @@ export type ClientWhereInput = {
   note?: Prisma.StringNullableFilter<"Client"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Client"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Client"> | Date | string
+  admin?: Prisma.XOR<Prisma.AdminScalarRelationFilter, Prisma.AdminWhereInput>
   bookings?: Prisma.BookingListRelationFilter
   smsLogs?: Prisma.SmsLogListRelationFilter
 }
 
 export type ClientOrderByWithRelationInput = {
   id?: Prisma.SortOrder
+  adminId?: Prisma.SortOrder
   firstName?: Prisma.SortOrder
   lastName?: Prisma.SortOrder
   phone?: Prisma.SortOrder
@@ -253,28 +267,33 @@ export type ClientOrderByWithRelationInput = {
   note?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  admin?: Prisma.AdminOrderByWithRelationInput
   bookings?: Prisma.BookingOrderByRelationAggregateInput
   smsLogs?: Prisma.SmsLogOrderByRelationAggregateInput
 }
 
 export type ClientWhereUniqueInput = Prisma.AtLeast<{
   id?: number
-  phone?: string
+  adminId_phone?: Prisma.ClientAdminIdPhoneCompoundUniqueInput
   AND?: Prisma.ClientWhereInput | Prisma.ClientWhereInput[]
   OR?: Prisma.ClientWhereInput[]
   NOT?: Prisma.ClientWhereInput | Prisma.ClientWhereInput[]
+  adminId?: Prisma.IntFilter<"Client"> | number
   firstName?: Prisma.StringFilter<"Client"> | string
   lastName?: Prisma.StringFilter<"Client"> | string
+  phone?: Prisma.StringFilter<"Client"> | string
   source?: Prisma.EnumClientSourceNullableFilter<"Client"> | $Enums.ClientSource | null
   note?: Prisma.StringNullableFilter<"Client"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Client"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Client"> | Date | string
+  admin?: Prisma.XOR<Prisma.AdminScalarRelationFilter, Prisma.AdminWhereInput>
   bookings?: Prisma.BookingListRelationFilter
   smsLogs?: Prisma.SmsLogListRelationFilter
-}, "id" | "phone">
+}, "id" | "adminId_phone">
 
 export type ClientOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
+  adminId?: Prisma.SortOrder
   firstName?: Prisma.SortOrder
   lastName?: Prisma.SortOrder
   phone?: Prisma.SortOrder
@@ -294,6 +313,7 @@ export type ClientScalarWhereWithAggregatesInput = {
   OR?: Prisma.ClientScalarWhereWithAggregatesInput[]
   NOT?: Prisma.ClientScalarWhereWithAggregatesInput | Prisma.ClientScalarWhereWithAggregatesInput[]
   id?: Prisma.IntWithAggregatesFilter<"Client"> | number
+  adminId?: Prisma.IntWithAggregatesFilter<"Client"> | number
   firstName?: Prisma.StringWithAggregatesFilter<"Client"> | string
   lastName?: Prisma.StringWithAggregatesFilter<"Client"> | string
   phone?: Prisma.StringWithAggregatesFilter<"Client"> | string
@@ -311,12 +331,14 @@ export type ClientCreateInput = {
   note?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  admin: Prisma.AdminCreateNestedOneWithoutClientsInput
   bookings?: Prisma.BookingCreateNestedManyWithoutClientInput
   smsLogs?: Prisma.SmsLogCreateNestedManyWithoutClientInput
 }
 
 export type ClientUncheckedCreateInput = {
   id?: number
+  adminId: number
   firstName: string
   lastName: string
   phone: string
@@ -336,12 +358,14 @@ export type ClientUpdateInput = {
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  admin?: Prisma.AdminUpdateOneRequiredWithoutClientsNestedInput
   bookings?: Prisma.BookingUpdateManyWithoutClientNestedInput
   smsLogs?: Prisma.SmsLogUpdateManyWithoutClientNestedInput
 }
 
 export type ClientUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
+  adminId?: Prisma.IntFieldUpdateOperationsInput | number
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
@@ -355,6 +379,7 @@ export type ClientUncheckedUpdateInput = {
 
 export type ClientCreateManyInput = {
   id?: number
+  adminId: number
   firstName: string
   lastName: string
   phone: string
@@ -376,6 +401,7 @@ export type ClientUpdateManyMutationInput = {
 
 export type ClientUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
+  adminId?: Prisma.IntFieldUpdateOperationsInput | number
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
@@ -385,8 +411,24 @@ export type ClientUncheckedUpdateManyInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
+export type ClientListRelationFilter = {
+  every?: Prisma.ClientWhereInput
+  some?: Prisma.ClientWhereInput
+  none?: Prisma.ClientWhereInput
+}
+
+export type ClientOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
+}
+
+export type ClientAdminIdPhoneCompoundUniqueInput = {
+  adminId: number
+  phone: string
+}
+
 export type ClientCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  adminId?: Prisma.SortOrder
   firstName?: Prisma.SortOrder
   lastName?: Prisma.SortOrder
   phone?: Prisma.SortOrder
@@ -398,10 +440,12 @@ export type ClientCountOrderByAggregateInput = {
 
 export type ClientAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  adminId?: Prisma.SortOrder
 }
 
 export type ClientMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  adminId?: Prisma.SortOrder
   firstName?: Prisma.SortOrder
   lastName?: Prisma.SortOrder
   phone?: Prisma.SortOrder
@@ -413,6 +457,7 @@ export type ClientMaxOrderByAggregateInput = {
 
 export type ClientMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  adminId?: Prisma.SortOrder
   firstName?: Prisma.SortOrder
   lastName?: Prisma.SortOrder
   phone?: Prisma.SortOrder
@@ -424,11 +469,54 @@ export type ClientMinOrderByAggregateInput = {
 
 export type ClientSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  adminId?: Prisma.SortOrder
 }
 
 export type ClientScalarRelationFilter = {
   is?: Prisma.ClientWhereInput
   isNot?: Prisma.ClientWhereInput
+}
+
+export type ClientCreateNestedManyWithoutAdminInput = {
+  create?: Prisma.XOR<Prisma.ClientCreateWithoutAdminInput, Prisma.ClientUncheckedCreateWithoutAdminInput> | Prisma.ClientCreateWithoutAdminInput[] | Prisma.ClientUncheckedCreateWithoutAdminInput[]
+  connectOrCreate?: Prisma.ClientCreateOrConnectWithoutAdminInput | Prisma.ClientCreateOrConnectWithoutAdminInput[]
+  createMany?: Prisma.ClientCreateManyAdminInputEnvelope
+  connect?: Prisma.ClientWhereUniqueInput | Prisma.ClientWhereUniqueInput[]
+}
+
+export type ClientUncheckedCreateNestedManyWithoutAdminInput = {
+  create?: Prisma.XOR<Prisma.ClientCreateWithoutAdminInput, Prisma.ClientUncheckedCreateWithoutAdminInput> | Prisma.ClientCreateWithoutAdminInput[] | Prisma.ClientUncheckedCreateWithoutAdminInput[]
+  connectOrCreate?: Prisma.ClientCreateOrConnectWithoutAdminInput | Prisma.ClientCreateOrConnectWithoutAdminInput[]
+  createMany?: Prisma.ClientCreateManyAdminInputEnvelope
+  connect?: Prisma.ClientWhereUniqueInput | Prisma.ClientWhereUniqueInput[]
+}
+
+export type ClientUpdateManyWithoutAdminNestedInput = {
+  create?: Prisma.XOR<Prisma.ClientCreateWithoutAdminInput, Prisma.ClientUncheckedCreateWithoutAdminInput> | Prisma.ClientCreateWithoutAdminInput[] | Prisma.ClientUncheckedCreateWithoutAdminInput[]
+  connectOrCreate?: Prisma.ClientCreateOrConnectWithoutAdminInput | Prisma.ClientCreateOrConnectWithoutAdminInput[]
+  upsert?: Prisma.ClientUpsertWithWhereUniqueWithoutAdminInput | Prisma.ClientUpsertWithWhereUniqueWithoutAdminInput[]
+  createMany?: Prisma.ClientCreateManyAdminInputEnvelope
+  set?: Prisma.ClientWhereUniqueInput | Prisma.ClientWhereUniqueInput[]
+  disconnect?: Prisma.ClientWhereUniqueInput | Prisma.ClientWhereUniqueInput[]
+  delete?: Prisma.ClientWhereUniqueInput | Prisma.ClientWhereUniqueInput[]
+  connect?: Prisma.ClientWhereUniqueInput | Prisma.ClientWhereUniqueInput[]
+  update?: Prisma.ClientUpdateWithWhereUniqueWithoutAdminInput | Prisma.ClientUpdateWithWhereUniqueWithoutAdminInput[]
+  updateMany?: Prisma.ClientUpdateManyWithWhereWithoutAdminInput | Prisma.ClientUpdateManyWithWhereWithoutAdminInput[]
+  deleteMany?: Prisma.ClientScalarWhereInput | Prisma.ClientScalarWhereInput[]
+}
+
+export type ClientUncheckedUpdateManyWithoutAdminNestedInput = {
+  create?: Prisma.XOR<Prisma.ClientCreateWithoutAdminInput, Prisma.ClientUncheckedCreateWithoutAdminInput> | Prisma.ClientCreateWithoutAdminInput[] | Prisma.ClientUncheckedCreateWithoutAdminInput[]
+  connectOrCreate?: Prisma.ClientCreateOrConnectWithoutAdminInput | Prisma.ClientCreateOrConnectWithoutAdminInput[]
+  upsert?: Prisma.ClientUpsertWithWhereUniqueWithoutAdminInput | Prisma.ClientUpsertWithWhereUniqueWithoutAdminInput[]
+  createMany?: Prisma.ClientCreateManyAdminInputEnvelope
+  set?: Prisma.ClientWhereUniqueInput | Prisma.ClientWhereUniqueInput[]
+  disconnect?: Prisma.ClientWhereUniqueInput | Prisma.ClientWhereUniqueInput[]
+  delete?: Prisma.ClientWhereUniqueInput | Prisma.ClientWhereUniqueInput[]
+  connect?: Prisma.ClientWhereUniqueInput | Prisma.ClientWhereUniqueInput[]
+  update?: Prisma.ClientUpdateWithWhereUniqueWithoutAdminInput | Prisma.ClientUpdateWithWhereUniqueWithoutAdminInput[]
+  updateMany?: Prisma.ClientUpdateManyWithWhereWithoutAdminInput | Prisma.ClientUpdateManyWithWhereWithoutAdminInput[]
+  deleteMany?: Prisma.ClientScalarWhereInput | Prisma.ClientScalarWhereInput[]
 }
 
 export type NullableEnumClientSourceFieldUpdateOperationsInput = {
@@ -463,6 +551,72 @@ export type ClientUpdateOneRequiredWithoutSmsLogsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ClientUpdateToOneWithWhereWithoutSmsLogsInput, Prisma.ClientUpdateWithoutSmsLogsInput>, Prisma.ClientUncheckedUpdateWithoutSmsLogsInput>
 }
 
+export type ClientCreateWithoutAdminInput = {
+  firstName: string
+  lastName: string
+  phone: string
+  source?: $Enums.ClientSource | null
+  note?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  bookings?: Prisma.BookingCreateNestedManyWithoutClientInput
+  smsLogs?: Prisma.SmsLogCreateNestedManyWithoutClientInput
+}
+
+export type ClientUncheckedCreateWithoutAdminInput = {
+  id?: number
+  firstName: string
+  lastName: string
+  phone: string
+  source?: $Enums.ClientSource | null
+  note?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  bookings?: Prisma.BookingUncheckedCreateNestedManyWithoutClientInput
+  smsLogs?: Prisma.SmsLogUncheckedCreateNestedManyWithoutClientInput
+}
+
+export type ClientCreateOrConnectWithoutAdminInput = {
+  where: Prisma.ClientWhereUniqueInput
+  create: Prisma.XOR<Prisma.ClientCreateWithoutAdminInput, Prisma.ClientUncheckedCreateWithoutAdminInput>
+}
+
+export type ClientCreateManyAdminInputEnvelope = {
+  data: Prisma.ClientCreateManyAdminInput | Prisma.ClientCreateManyAdminInput[]
+  skipDuplicates?: boolean
+}
+
+export type ClientUpsertWithWhereUniqueWithoutAdminInput = {
+  where: Prisma.ClientWhereUniqueInput
+  update: Prisma.XOR<Prisma.ClientUpdateWithoutAdminInput, Prisma.ClientUncheckedUpdateWithoutAdminInput>
+  create: Prisma.XOR<Prisma.ClientCreateWithoutAdminInput, Prisma.ClientUncheckedCreateWithoutAdminInput>
+}
+
+export type ClientUpdateWithWhereUniqueWithoutAdminInput = {
+  where: Prisma.ClientWhereUniqueInput
+  data: Prisma.XOR<Prisma.ClientUpdateWithoutAdminInput, Prisma.ClientUncheckedUpdateWithoutAdminInput>
+}
+
+export type ClientUpdateManyWithWhereWithoutAdminInput = {
+  where: Prisma.ClientScalarWhereInput
+  data: Prisma.XOR<Prisma.ClientUpdateManyMutationInput, Prisma.ClientUncheckedUpdateManyWithoutAdminInput>
+}
+
+export type ClientScalarWhereInput = {
+  AND?: Prisma.ClientScalarWhereInput | Prisma.ClientScalarWhereInput[]
+  OR?: Prisma.ClientScalarWhereInput[]
+  NOT?: Prisma.ClientScalarWhereInput | Prisma.ClientScalarWhereInput[]
+  id?: Prisma.IntFilter<"Client"> | number
+  adminId?: Prisma.IntFilter<"Client"> | number
+  firstName?: Prisma.StringFilter<"Client"> | string
+  lastName?: Prisma.StringFilter<"Client"> | string
+  phone?: Prisma.StringFilter<"Client"> | string
+  source?: Prisma.EnumClientSourceNullableFilter<"Client"> | $Enums.ClientSource | null
+  note?: Prisma.StringNullableFilter<"Client"> | string | null
+  createdAt?: Prisma.DateTimeFilter<"Client"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"Client"> | Date | string
+}
+
 export type ClientCreateWithoutBookingsInput = {
   firstName: string
   lastName: string
@@ -471,11 +625,13 @@ export type ClientCreateWithoutBookingsInput = {
   note?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  admin: Prisma.AdminCreateNestedOneWithoutClientsInput
   smsLogs?: Prisma.SmsLogCreateNestedManyWithoutClientInput
 }
 
 export type ClientUncheckedCreateWithoutBookingsInput = {
   id?: number
+  adminId: number
   firstName: string
   lastName: string
   phone: string
@@ -510,11 +666,13 @@ export type ClientUpdateWithoutBookingsInput = {
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  admin?: Prisma.AdminUpdateOneRequiredWithoutClientsNestedInput
   smsLogs?: Prisma.SmsLogUpdateManyWithoutClientNestedInput
 }
 
 export type ClientUncheckedUpdateWithoutBookingsInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
+  adminId?: Prisma.IntFieldUpdateOperationsInput | number
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
@@ -533,11 +691,13 @@ export type ClientCreateWithoutSmsLogsInput = {
   note?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  admin: Prisma.AdminCreateNestedOneWithoutClientsInput
   bookings?: Prisma.BookingCreateNestedManyWithoutClientInput
 }
 
 export type ClientUncheckedCreateWithoutSmsLogsInput = {
   id?: number
+  adminId: number
   firstName: string
   lastName: string
   phone: string
@@ -572,10 +732,47 @@ export type ClientUpdateWithoutSmsLogsInput = {
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  admin?: Prisma.AdminUpdateOneRequiredWithoutClientsNestedInput
   bookings?: Prisma.BookingUpdateManyWithoutClientNestedInput
 }
 
 export type ClientUncheckedUpdateWithoutSmsLogsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  adminId?: Prisma.IntFieldUpdateOperationsInput | number
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  source?: Prisma.NullableEnumClientSourceFieldUpdateOperationsInput | $Enums.ClientSource | null
+  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  bookings?: Prisma.BookingUncheckedUpdateManyWithoutClientNestedInput
+}
+
+export type ClientCreateManyAdminInput = {
+  id?: number
+  firstName: string
+  lastName: string
+  phone: string
+  source?: $Enums.ClientSource | null
+  note?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type ClientUpdateWithoutAdminInput = {
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  source?: Prisma.NullableEnumClientSourceFieldUpdateOperationsInput | $Enums.ClientSource | null
+  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  bookings?: Prisma.BookingUpdateManyWithoutClientNestedInput
+  smsLogs?: Prisma.SmsLogUpdateManyWithoutClientNestedInput
+}
+
+export type ClientUncheckedUpdateWithoutAdminInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -585,6 +782,18 @@ export type ClientUncheckedUpdateWithoutSmsLogsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   bookings?: Prisma.BookingUncheckedUpdateManyWithoutClientNestedInput
+  smsLogs?: Prisma.SmsLogUncheckedUpdateManyWithoutClientNestedInput
+}
+
+export type ClientUncheckedUpdateManyWithoutAdminInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  source?: Prisma.NullableEnumClientSourceFieldUpdateOperationsInput | $Enums.ClientSource | null
+  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 
@@ -629,6 +838,7 @@ export type ClientCountOutputTypeCountSmsLogsArgs<ExtArgs extends runtime.Types.
 
 export type ClientSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  adminId?: boolean
   firstName?: boolean
   lastName?: boolean
   phone?: boolean
@@ -636,6 +846,7 @@ export type ClientSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   note?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  admin?: boolean | Prisma.AdminDefaultArgs<ExtArgs>
   bookings?: boolean | Prisma.Client$bookingsArgs<ExtArgs>
   smsLogs?: boolean | Prisma.Client$smsLogsArgs<ExtArgs>
   _count?: boolean | Prisma.ClientCountOutputTypeDefaultArgs<ExtArgs>
@@ -643,6 +854,7 @@ export type ClientSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
 
 export type ClientSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  adminId?: boolean
   firstName?: boolean
   lastName?: boolean
   phone?: boolean
@@ -650,10 +862,12 @@ export type ClientSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extens
   note?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  admin?: boolean | Prisma.AdminDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["client"]>
 
 export type ClientSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  adminId?: boolean
   firstName?: boolean
   lastName?: boolean
   phone?: boolean
@@ -661,10 +875,12 @@ export type ClientSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extens
   note?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  admin?: boolean | Prisma.AdminDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["client"]>
 
 export type ClientSelectScalar = {
   id?: boolean
+  adminId?: boolean
   firstName?: boolean
   lastName?: boolean
   phone?: boolean
@@ -674,23 +890,30 @@ export type ClientSelectScalar = {
   updatedAt?: boolean
 }
 
-export type ClientOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "firstName" | "lastName" | "phone" | "source" | "note" | "createdAt" | "updatedAt", ExtArgs["result"]["client"]>
+export type ClientOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "adminId" | "firstName" | "lastName" | "phone" | "source" | "note" | "createdAt" | "updatedAt", ExtArgs["result"]["client"]>
 export type ClientInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  admin?: boolean | Prisma.AdminDefaultArgs<ExtArgs>
   bookings?: boolean | Prisma.Client$bookingsArgs<ExtArgs>
   smsLogs?: boolean | Prisma.Client$smsLogsArgs<ExtArgs>
   _count?: boolean | Prisma.ClientCountOutputTypeDefaultArgs<ExtArgs>
 }
-export type ClientIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
-export type ClientIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
+export type ClientIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  admin?: boolean | Prisma.AdminDefaultArgs<ExtArgs>
+}
+export type ClientIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  admin?: boolean | Prisma.AdminDefaultArgs<ExtArgs>
+}
 
 export type $ClientPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Client"
   objects: {
+    admin: Prisma.$AdminPayload<ExtArgs>
     bookings: Prisma.$BookingPayload<ExtArgs>[]
     smsLogs: Prisma.$SmsLogPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
+    adminId: number
     firstName: string
     lastName: string
     phone: string
@@ -1092,6 +1315,7 @@ readonly fields: ClientFieldRefs;
  */
 export interface Prisma__ClientClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  admin<T extends Prisma.AdminDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AdminDefaultArgs<ExtArgs>>): Prisma.Prisma__AdminClient<runtime.Types.Result.GetResult<Prisma.$AdminPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   bookings<T extends Prisma.Client$bookingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Client$bookingsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BookingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   smsLogs<T extends Prisma.Client$smsLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Client$smsLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SmsLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
@@ -1124,6 +1348,7 @@ export interface Prisma__ClientClient<T, Null = never, ExtArgs extends runtime.T
  */
 export interface ClientFieldRefs {
   readonly id: Prisma.FieldRef<"Client", 'Int'>
+  readonly adminId: Prisma.FieldRef<"Client", 'Int'>
   readonly firstName: Prisma.FieldRef<"Client", 'String'>
   readonly lastName: Prisma.FieldRef<"Client", 'String'>
   readonly phone: Prisma.FieldRef<"Client", 'String'>
@@ -1385,6 +1610,10 @@ export type ClientCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensio
    */
   data: Prisma.ClientCreateManyInput | Prisma.ClientCreateManyInput[]
   skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ClientIncludeCreateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1455,6 +1684,10 @@ export type ClientUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensio
    * Limit how many Clients to update.
    */
   limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ClientIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**

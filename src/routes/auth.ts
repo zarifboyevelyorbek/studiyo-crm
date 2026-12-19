@@ -3,6 +3,7 @@ import { Router } from "express";
 import jwt from "jsonwebtoken";
 import { z } from "zod";
 import { env } from "../env";
+import { seedAdminDefaults } from "../lib/bootstrap";
 import { prisma } from "../lib/prisma";
 import { requireAuth, requireSuperAdmin } from "../middleware/auth";
 
@@ -80,17 +81,21 @@ authRouter.post("/register", async (req, res) => {
   }
   const now = new Date();
   const passwordHash = await bcrypt.hash(password, 10);
-  const created = await prisma.admin.create({
-    data: {
-      login,
-      passwordHash,
-      role: "ADMIN",
-      isActive: true,
-      loginCount: 1,
-      lastLoginAt: now,
-      lastSeenAt: now,
-    },
-    select: { id: true, login: true, role: true },
+  const created = await prisma.$transaction(async (tx) => {
+    const admin = await tx.admin.create({
+      data: {
+        login,
+        passwordHash,
+        role: "ADMIN",
+        isActive: true,
+        loginCount: 1,
+        lastLoginAt: now,
+        lastSeenAt: now,
+      },
+      select: { id: true, login: true, role: true },
+    });
+    await seedAdminDefaults(tx, admin.id);
+    return admin;
   });
   const token = jwt.sign({ sub: String(created.id) }, env.JWT_SECRET, {
     expiresIn: "7d",
@@ -227,18 +232,22 @@ authRouter.get("/users", requireAuth, requireSuperAdmin, async (_req, res) => {
 authRouter.post("/users", requireAuth, requireSuperAdmin, async (req, res) => {
   const { login, password } = createUserSchema.parse(req.body);
   const passwordHash = await bcrypt.hash(password, 10);
-  const user = await prisma.admin.create({
-    data: { login, passwordHash, role: "ADMIN", isActive: true },
-    select: {
-      id: true,
-      login: true,
-      role: true,
-      isActive: true,
-      loginCount: true,
-      lastLoginAt: true,
-      lastSeenAt: true,
-      createdAt: true,
-    },
+  const user = await prisma.$transaction(async (tx) => {
+    const created = await tx.admin.create({
+      data: { login, passwordHash, role: "ADMIN", isActive: true },
+      select: {
+        id: true,
+        login: true,
+        role: true,
+        isActive: true,
+        loginCount: true,
+        lastLoginAt: true,
+        lastSeenAt: true,
+        createdAt: true,
+      },
+    });
+    await seedAdminDefaults(tx, created.id);
+    return created;
   });
   res.status(201).json({ ...user, errorCount: 0 });
 });

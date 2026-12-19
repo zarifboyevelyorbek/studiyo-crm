@@ -28,6 +28,7 @@ export type AggregateTransaction = {
 
 export type TransactionAvgAggregateOutputType = {
   id: number | null
+  adminId: number | null
   amount: number | null
   accountId: number | null
   toAccountId: number | null
@@ -38,6 +39,7 @@ export type TransactionAvgAggregateOutputType = {
 
 export type TransactionSumAggregateOutputType = {
   id: number | null
+  adminId: number | null
   amount: number | null
   accountId: number | null
   toAccountId: number | null
@@ -48,6 +50,7 @@ export type TransactionSumAggregateOutputType = {
 
 export type TransactionMinAggregateOutputType = {
   id: number | null
+  adminId: number | null
   type: $Enums.TransactionType | null
   amount: number | null
   occurredAt: Date | null
@@ -65,6 +68,7 @@ export type TransactionMinAggregateOutputType = {
 
 export type TransactionMaxAggregateOutputType = {
   id: number | null
+  adminId: number | null
   type: $Enums.TransactionType | null
   amount: number | null
   occurredAt: Date | null
@@ -82,6 +86,7 @@ export type TransactionMaxAggregateOutputType = {
 
 export type TransactionCountAggregateOutputType = {
   id: number
+  adminId: number
   type: number
   amount: number
   occurredAt: number
@@ -101,6 +106,7 @@ export type TransactionCountAggregateOutputType = {
 
 export type TransactionAvgAggregateInputType = {
   id?: true
+  adminId?: true
   amount?: true
   accountId?: true
   toAccountId?: true
@@ -111,6 +117,7 @@ export type TransactionAvgAggregateInputType = {
 
 export type TransactionSumAggregateInputType = {
   id?: true
+  adminId?: true
   amount?: true
   accountId?: true
   toAccountId?: true
@@ -121,6 +128,7 @@ export type TransactionSumAggregateInputType = {
 
 export type TransactionMinAggregateInputType = {
   id?: true
+  adminId?: true
   type?: true
   amount?: true
   occurredAt?: true
@@ -138,6 +146,7 @@ export type TransactionMinAggregateInputType = {
 
 export type TransactionMaxAggregateInputType = {
   id?: true
+  adminId?: true
   type?: true
   amount?: true
   occurredAt?: true
@@ -155,6 +164,7 @@ export type TransactionMaxAggregateInputType = {
 
 export type TransactionCountAggregateInputType = {
   id?: true
+  adminId?: true
   type?: true
   amount?: true
   occurredAt?: true
@@ -259,6 +269,7 @@ export type TransactionGroupByArgs<ExtArgs extends runtime.Types.Extensions.Inte
 
 export type TransactionGroupByOutputType = {
   id: number
+  adminId: number
   type: $Enums.TransactionType
   amount: number
   occurredAt: Date
@@ -299,6 +310,7 @@ export type TransactionWhereInput = {
   OR?: Prisma.TransactionWhereInput[]
   NOT?: Prisma.TransactionWhereInput | Prisma.TransactionWhereInput[]
   id?: Prisma.IntFilter<"Transaction"> | number
+  adminId?: Prisma.IntFilter<"Transaction"> | number
   type?: Prisma.EnumTransactionTypeFilter<"Transaction"> | $Enums.TransactionType
   amount?: Prisma.IntFilter<"Transaction"> | number
   occurredAt?: Prisma.DateTimeFilter<"Transaction"> | Date | string
@@ -312,6 +324,7 @@ export type TransactionWhereInput = {
   voidedAt?: Prisma.DateTimeNullableFilter<"Transaction"> | Date | string | null
   voidReason?: Prisma.StringNullableFilter<"Transaction"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Transaction"> | Date | string
+  admin?: Prisma.XOR<Prisma.AdminScalarRelationFilter, Prisma.AdminWhereInput>
   account?: Prisma.XOR<Prisma.AccountScalarRelationFilter, Prisma.AccountWhereInput>
   toAccount?: Prisma.XOR<Prisma.AccountNullableScalarRelationFilter, Prisma.AccountWhereInput> | null
   category?: Prisma.XOR<Prisma.CategoryNullableScalarRelationFilter, Prisma.CategoryWhereInput> | null
@@ -320,6 +333,7 @@ export type TransactionWhereInput = {
 
 export type TransactionOrderByWithRelationInput = {
   id?: Prisma.SortOrder
+  adminId?: Prisma.SortOrder
   type?: Prisma.SortOrder
   amount?: Prisma.SortOrder
   occurredAt?: Prisma.SortOrder
@@ -333,6 +347,7 @@ export type TransactionOrderByWithRelationInput = {
   voidedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   voidReason?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  admin?: Prisma.AdminOrderByWithRelationInput
   account?: Prisma.AccountOrderByWithRelationInput
   toAccount?: Prisma.AccountOrderByWithRelationInput
   category?: Prisma.CategoryOrderByWithRelationInput
@@ -345,6 +360,7 @@ export type TransactionWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.TransactionWhereInput | Prisma.TransactionWhereInput[]
   OR?: Prisma.TransactionWhereInput[]
   NOT?: Prisma.TransactionWhereInput | Prisma.TransactionWhereInput[]
+  adminId?: Prisma.IntFilter<"Transaction"> | number
   type?: Prisma.EnumTransactionTypeFilter<"Transaction"> | $Enums.TransactionType
   amount?: Prisma.IntFilter<"Transaction"> | number
   occurredAt?: Prisma.DateTimeFilter<"Transaction"> | Date | string
@@ -357,6 +373,7 @@ export type TransactionWhereUniqueInput = Prisma.AtLeast<{
   voidedAt?: Prisma.DateTimeNullableFilter<"Transaction"> | Date | string | null
   voidReason?: Prisma.StringNullableFilter<"Transaction"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Transaction"> | Date | string
+  admin?: Prisma.XOR<Prisma.AdminScalarRelationFilter, Prisma.AdminWhereInput>
   account?: Prisma.XOR<Prisma.AccountScalarRelationFilter, Prisma.AccountWhereInput>
   toAccount?: Prisma.XOR<Prisma.AccountNullableScalarRelationFilter, Prisma.AccountWhereInput> | null
   category?: Prisma.XOR<Prisma.CategoryNullableScalarRelationFilter, Prisma.CategoryWhereInput> | null
@@ -365,6 +382,7 @@ export type TransactionWhereUniqueInput = Prisma.AtLeast<{
 
 export type TransactionOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
+  adminId?: Prisma.SortOrder
   type?: Prisma.SortOrder
   amount?: Prisma.SortOrder
   occurredAt?: Prisma.SortOrder
@@ -390,6 +408,7 @@ export type TransactionScalarWhereWithAggregatesInput = {
   OR?: Prisma.TransactionScalarWhereWithAggregatesInput[]
   NOT?: Prisma.TransactionScalarWhereWithAggregatesInput | Prisma.TransactionScalarWhereWithAggregatesInput[]
   id?: Prisma.IntWithAggregatesFilter<"Transaction"> | number
+  adminId?: Prisma.IntWithAggregatesFilter<"Transaction"> | number
   type?: Prisma.EnumTransactionTypeWithAggregatesFilter<"Transaction"> | $Enums.TransactionType
   amount?: Prisma.IntWithAggregatesFilter<"Transaction"> | number
   occurredAt?: Prisma.DateTimeWithAggregatesFilter<"Transaction"> | Date | string
@@ -415,6 +434,7 @@ export type TransactionCreateInput = {
   voidedAt?: Date | string | null
   voidReason?: string | null
   createdAt?: Date | string
+  admin: Prisma.AdminCreateNestedOneWithoutTransactionsInput
   account: Prisma.AccountCreateNestedOneWithoutTransactionsInput
   toAccount?: Prisma.AccountCreateNestedOneWithoutIncomingTransfersInput
   category?: Prisma.CategoryCreateNestedOneWithoutTransactionsInput
@@ -423,6 +443,7 @@ export type TransactionCreateInput = {
 
 export type TransactionUncheckedCreateInput = {
   id?: number
+  adminId: number
   type: $Enums.TransactionType
   amount: number
   occurredAt?: Date | string
@@ -448,6 +469,7 @@ export type TransactionUpdateInput = {
   voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  admin?: Prisma.AdminUpdateOneRequiredWithoutTransactionsNestedInput
   account?: Prisma.AccountUpdateOneRequiredWithoutTransactionsNestedInput
   toAccount?: Prisma.AccountUpdateOneWithoutIncomingTransfersNestedInput
   category?: Prisma.CategoryUpdateOneWithoutTransactionsNestedInput
@@ -456,6 +478,7 @@ export type TransactionUpdateInput = {
 
 export type TransactionUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
+  adminId?: Prisma.IntFieldUpdateOperationsInput | number
   type?: Prisma.EnumTransactionTypeFieldUpdateOperationsInput | $Enums.TransactionType
   amount?: Prisma.IntFieldUpdateOperationsInput | number
   occurredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -473,6 +496,7 @@ export type TransactionUncheckedUpdateInput = {
 
 export type TransactionCreateManyInput = {
   id?: number
+  adminId: number
   type: $Enums.TransactionType
   amount: number
   occurredAt?: Date | string
@@ -502,6 +526,7 @@ export type TransactionUpdateManyMutationInput = {
 
 export type TransactionUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
+  adminId?: Prisma.IntFieldUpdateOperationsInput | number
   type?: Prisma.EnumTransactionTypeFieldUpdateOperationsInput | $Enums.TransactionType
   amount?: Prisma.IntFieldUpdateOperationsInput | number
   occurredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -517,11 +542,6 @@ export type TransactionUncheckedUpdateManyInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
-export type TransactionNullableScalarRelationFilter = {
-  is?: Prisma.TransactionWhereInput | null
-  isNot?: Prisma.TransactionWhereInput | null
-}
-
 export type TransactionListRelationFilter = {
   every?: Prisma.TransactionWhereInput
   some?: Prisma.TransactionWhereInput
@@ -532,8 +552,14 @@ export type TransactionOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
+export type TransactionNullableScalarRelationFilter = {
+  is?: Prisma.TransactionWhereInput | null
+  isNot?: Prisma.TransactionWhereInput | null
+}
+
 export type TransactionCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  adminId?: Prisma.SortOrder
   type?: Prisma.SortOrder
   amount?: Prisma.SortOrder
   occurredAt?: Prisma.SortOrder
@@ -551,6 +577,7 @@ export type TransactionCountOrderByAggregateInput = {
 
 export type TransactionAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  adminId?: Prisma.SortOrder
   amount?: Prisma.SortOrder
   accountId?: Prisma.SortOrder
   toAccountId?: Prisma.SortOrder
@@ -561,6 +588,7 @@ export type TransactionAvgOrderByAggregateInput = {
 
 export type TransactionMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  adminId?: Prisma.SortOrder
   type?: Prisma.SortOrder
   amount?: Prisma.SortOrder
   occurredAt?: Prisma.SortOrder
@@ -578,6 +606,7 @@ export type TransactionMaxOrderByAggregateInput = {
 
 export type TransactionMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  adminId?: Prisma.SortOrder
   type?: Prisma.SortOrder
   amount?: Prisma.SortOrder
   occurredAt?: Prisma.SortOrder
@@ -595,12 +624,55 @@ export type TransactionMinOrderByAggregateInput = {
 
 export type TransactionSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  adminId?: Prisma.SortOrder
   amount?: Prisma.SortOrder
   accountId?: Prisma.SortOrder
   toAccountId?: Prisma.SortOrder
   categoryId?: Prisma.SortOrder
   paymentId?: Prisma.SortOrder
   bookingId?: Prisma.SortOrder
+}
+
+export type TransactionCreateNestedManyWithoutAdminInput = {
+  create?: Prisma.XOR<Prisma.TransactionCreateWithoutAdminInput, Prisma.TransactionUncheckedCreateWithoutAdminInput> | Prisma.TransactionCreateWithoutAdminInput[] | Prisma.TransactionUncheckedCreateWithoutAdminInput[]
+  connectOrCreate?: Prisma.TransactionCreateOrConnectWithoutAdminInput | Prisma.TransactionCreateOrConnectWithoutAdminInput[]
+  createMany?: Prisma.TransactionCreateManyAdminInputEnvelope
+  connect?: Prisma.TransactionWhereUniqueInput | Prisma.TransactionWhereUniqueInput[]
+}
+
+export type TransactionUncheckedCreateNestedManyWithoutAdminInput = {
+  create?: Prisma.XOR<Prisma.TransactionCreateWithoutAdminInput, Prisma.TransactionUncheckedCreateWithoutAdminInput> | Prisma.TransactionCreateWithoutAdminInput[] | Prisma.TransactionUncheckedCreateWithoutAdminInput[]
+  connectOrCreate?: Prisma.TransactionCreateOrConnectWithoutAdminInput | Prisma.TransactionCreateOrConnectWithoutAdminInput[]
+  createMany?: Prisma.TransactionCreateManyAdminInputEnvelope
+  connect?: Prisma.TransactionWhereUniqueInput | Prisma.TransactionWhereUniqueInput[]
+}
+
+export type TransactionUpdateManyWithoutAdminNestedInput = {
+  create?: Prisma.XOR<Prisma.TransactionCreateWithoutAdminInput, Prisma.TransactionUncheckedCreateWithoutAdminInput> | Prisma.TransactionCreateWithoutAdminInput[] | Prisma.TransactionUncheckedCreateWithoutAdminInput[]
+  connectOrCreate?: Prisma.TransactionCreateOrConnectWithoutAdminInput | Prisma.TransactionCreateOrConnectWithoutAdminInput[]
+  upsert?: Prisma.TransactionUpsertWithWhereUniqueWithoutAdminInput | Prisma.TransactionUpsertWithWhereUniqueWithoutAdminInput[]
+  createMany?: Prisma.TransactionCreateManyAdminInputEnvelope
+  set?: Prisma.TransactionWhereUniqueInput | Prisma.TransactionWhereUniqueInput[]
+  disconnect?: Prisma.TransactionWhereUniqueInput | Prisma.TransactionWhereUniqueInput[]
+  delete?: Prisma.TransactionWhereUniqueInput | Prisma.TransactionWhereUniqueInput[]
+  connect?: Prisma.TransactionWhereUniqueInput | Prisma.TransactionWhereUniqueInput[]
+  update?: Prisma.TransactionUpdateWithWhereUniqueWithoutAdminInput | Prisma.TransactionUpdateWithWhereUniqueWithoutAdminInput[]
+  updateMany?: Prisma.TransactionUpdateManyWithWhereWithoutAdminInput | Prisma.TransactionUpdateManyWithWhereWithoutAdminInput[]
+  deleteMany?: Prisma.TransactionScalarWhereInput | Prisma.TransactionScalarWhereInput[]
+}
+
+export type TransactionUncheckedUpdateManyWithoutAdminNestedInput = {
+  create?: Prisma.XOR<Prisma.TransactionCreateWithoutAdminInput, Prisma.TransactionUncheckedCreateWithoutAdminInput> | Prisma.TransactionCreateWithoutAdminInput[] | Prisma.TransactionUncheckedCreateWithoutAdminInput[]
+  connectOrCreate?: Prisma.TransactionCreateOrConnectWithoutAdminInput | Prisma.TransactionCreateOrConnectWithoutAdminInput[]
+  upsert?: Prisma.TransactionUpsertWithWhereUniqueWithoutAdminInput | Prisma.TransactionUpsertWithWhereUniqueWithoutAdminInput[]
+  createMany?: Prisma.TransactionCreateManyAdminInputEnvelope
+  set?: Prisma.TransactionWhereUniqueInput | Prisma.TransactionWhereUniqueInput[]
+  disconnect?: Prisma.TransactionWhereUniqueInput | Prisma.TransactionWhereUniqueInput[]
+  delete?: Prisma.TransactionWhereUniqueInput | Prisma.TransactionWhereUniqueInput[]
+  connect?: Prisma.TransactionWhereUniqueInput | Prisma.TransactionWhereUniqueInput[]
+  update?: Prisma.TransactionUpdateWithWhereUniqueWithoutAdminInput | Prisma.TransactionUpdateWithWhereUniqueWithoutAdminInput[]
+  updateMany?: Prisma.TransactionUpdateManyWithWhereWithoutAdminInput | Prisma.TransactionUpdateManyWithWhereWithoutAdminInput[]
+  deleteMany?: Prisma.TransactionScalarWhereInput | Prisma.TransactionScalarWhereInput[]
 }
 
 export type TransactionCreateNestedOneWithoutPaymentInput = {
@@ -765,7 +837,7 @@ export type EnumTransactionTypeFieldUpdateOperationsInput = {
   set?: $Enums.TransactionType
 }
 
-export type TransactionCreateWithoutPaymentInput = {
+export type TransactionCreateWithoutAdminInput = {
   type: $Enums.TransactionType
   amount: number
   occurredAt?: Date | string
@@ -778,10 +850,92 @@ export type TransactionCreateWithoutPaymentInput = {
   account: Prisma.AccountCreateNestedOneWithoutTransactionsInput
   toAccount?: Prisma.AccountCreateNestedOneWithoutIncomingTransfersInput
   category?: Prisma.CategoryCreateNestedOneWithoutTransactionsInput
+  payment?: Prisma.PaymentCreateNestedOneWithoutTransactionInput
+}
+
+export type TransactionUncheckedCreateWithoutAdminInput = {
+  id?: number
+  type: $Enums.TransactionType
+  amount: number
+  occurredAt?: Date | string
+  accountId: number
+  toAccountId?: number | null
+  categoryId?: number | null
+  paymentId?: number | null
+  bookingId?: number | null
+  counterparty?: string | null
+  note?: string | null
+  voidedAt?: Date | string | null
+  voidReason?: string | null
+  createdAt?: Date | string
+}
+
+export type TransactionCreateOrConnectWithoutAdminInput = {
+  where: Prisma.TransactionWhereUniqueInput
+  create: Prisma.XOR<Prisma.TransactionCreateWithoutAdminInput, Prisma.TransactionUncheckedCreateWithoutAdminInput>
+}
+
+export type TransactionCreateManyAdminInputEnvelope = {
+  data: Prisma.TransactionCreateManyAdminInput | Prisma.TransactionCreateManyAdminInput[]
+  skipDuplicates?: boolean
+}
+
+export type TransactionUpsertWithWhereUniqueWithoutAdminInput = {
+  where: Prisma.TransactionWhereUniqueInput
+  update: Prisma.XOR<Prisma.TransactionUpdateWithoutAdminInput, Prisma.TransactionUncheckedUpdateWithoutAdminInput>
+  create: Prisma.XOR<Prisma.TransactionCreateWithoutAdminInput, Prisma.TransactionUncheckedCreateWithoutAdminInput>
+}
+
+export type TransactionUpdateWithWhereUniqueWithoutAdminInput = {
+  where: Prisma.TransactionWhereUniqueInput
+  data: Prisma.XOR<Prisma.TransactionUpdateWithoutAdminInput, Prisma.TransactionUncheckedUpdateWithoutAdminInput>
+}
+
+export type TransactionUpdateManyWithWhereWithoutAdminInput = {
+  where: Prisma.TransactionScalarWhereInput
+  data: Prisma.XOR<Prisma.TransactionUpdateManyMutationInput, Prisma.TransactionUncheckedUpdateManyWithoutAdminInput>
+}
+
+export type TransactionScalarWhereInput = {
+  AND?: Prisma.TransactionScalarWhereInput | Prisma.TransactionScalarWhereInput[]
+  OR?: Prisma.TransactionScalarWhereInput[]
+  NOT?: Prisma.TransactionScalarWhereInput | Prisma.TransactionScalarWhereInput[]
+  id?: Prisma.IntFilter<"Transaction"> | number
+  adminId?: Prisma.IntFilter<"Transaction"> | number
+  type?: Prisma.EnumTransactionTypeFilter<"Transaction"> | $Enums.TransactionType
+  amount?: Prisma.IntFilter<"Transaction"> | number
+  occurredAt?: Prisma.DateTimeFilter<"Transaction"> | Date | string
+  accountId?: Prisma.IntFilter<"Transaction"> | number
+  toAccountId?: Prisma.IntNullableFilter<"Transaction"> | number | null
+  categoryId?: Prisma.IntNullableFilter<"Transaction"> | number | null
+  paymentId?: Prisma.IntNullableFilter<"Transaction"> | number | null
+  bookingId?: Prisma.IntNullableFilter<"Transaction"> | number | null
+  counterparty?: Prisma.StringNullableFilter<"Transaction"> | string | null
+  note?: Prisma.StringNullableFilter<"Transaction"> | string | null
+  voidedAt?: Prisma.DateTimeNullableFilter<"Transaction"> | Date | string | null
+  voidReason?: Prisma.StringNullableFilter<"Transaction"> | string | null
+  createdAt?: Prisma.DateTimeFilter<"Transaction"> | Date | string
+}
+
+export type TransactionCreateWithoutPaymentInput = {
+  type: $Enums.TransactionType
+  amount: number
+  occurredAt?: Date | string
+  bookingId?: number | null
+  counterparty?: string | null
+  note?: string | null
+  voidedAt?: Date | string | null
+  voidReason?: string | null
+  createdAt?: Date | string
+  admin: Prisma.AdminCreateNestedOneWithoutTransactionsInput
+  account: Prisma.AccountCreateNestedOneWithoutTransactionsInput
+  toAccount?: Prisma.AccountCreateNestedOneWithoutIncomingTransfersInput
+  category?: Prisma.CategoryCreateNestedOneWithoutTransactionsInput
 }
 
 export type TransactionUncheckedCreateWithoutPaymentInput = {
   id?: number
+  adminId: number
   type: $Enums.TransactionType
   amount: number
   occurredAt?: Date | string
@@ -822,6 +976,7 @@ export type TransactionUpdateWithoutPaymentInput = {
   voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  admin?: Prisma.AdminUpdateOneRequiredWithoutTransactionsNestedInput
   account?: Prisma.AccountUpdateOneRequiredWithoutTransactionsNestedInput
   toAccount?: Prisma.AccountUpdateOneWithoutIncomingTransfersNestedInput
   category?: Prisma.CategoryUpdateOneWithoutTransactionsNestedInput
@@ -829,6 +984,7 @@ export type TransactionUpdateWithoutPaymentInput = {
 
 export type TransactionUncheckedUpdateWithoutPaymentInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
+  adminId?: Prisma.IntFieldUpdateOperationsInput | number
   type?: Prisma.EnumTransactionTypeFieldUpdateOperationsInput | $Enums.TransactionType
   amount?: Prisma.IntFieldUpdateOperationsInput | number
   occurredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -853,6 +1009,7 @@ export type TransactionCreateWithoutAccountInput = {
   voidedAt?: Date | string | null
   voidReason?: string | null
   createdAt?: Date | string
+  admin: Prisma.AdminCreateNestedOneWithoutTransactionsInput
   toAccount?: Prisma.AccountCreateNestedOneWithoutIncomingTransfersInput
   category?: Prisma.CategoryCreateNestedOneWithoutTransactionsInput
   payment?: Prisma.PaymentCreateNestedOneWithoutTransactionInput
@@ -860,6 +1017,7 @@ export type TransactionCreateWithoutAccountInput = {
 
 export type TransactionUncheckedCreateWithoutAccountInput = {
   id?: number
+  adminId: number
   type: $Enums.TransactionType
   amount: number
   occurredAt?: Date | string
@@ -894,6 +1052,7 @@ export type TransactionCreateWithoutToAccountInput = {
   voidedAt?: Date | string | null
   voidReason?: string | null
   createdAt?: Date | string
+  admin: Prisma.AdminCreateNestedOneWithoutTransactionsInput
   account: Prisma.AccountCreateNestedOneWithoutTransactionsInput
   category?: Prisma.CategoryCreateNestedOneWithoutTransactionsInput
   payment?: Prisma.PaymentCreateNestedOneWithoutTransactionInput
@@ -901,6 +1060,7 @@ export type TransactionCreateWithoutToAccountInput = {
 
 export type TransactionUncheckedCreateWithoutToAccountInput = {
   id?: number
+  adminId: number
   type: $Enums.TransactionType
   amount: number
   occurredAt?: Date | string
@@ -941,26 +1101,6 @@ export type TransactionUpdateManyWithWhereWithoutAccountInput = {
   data: Prisma.XOR<Prisma.TransactionUpdateManyMutationInput, Prisma.TransactionUncheckedUpdateManyWithoutAccountInput>
 }
 
-export type TransactionScalarWhereInput = {
-  AND?: Prisma.TransactionScalarWhereInput | Prisma.TransactionScalarWhereInput[]
-  OR?: Prisma.TransactionScalarWhereInput[]
-  NOT?: Prisma.TransactionScalarWhereInput | Prisma.TransactionScalarWhereInput[]
-  id?: Prisma.IntFilter<"Transaction"> | number
-  type?: Prisma.EnumTransactionTypeFilter<"Transaction"> | $Enums.TransactionType
-  amount?: Prisma.IntFilter<"Transaction"> | number
-  occurredAt?: Prisma.DateTimeFilter<"Transaction"> | Date | string
-  accountId?: Prisma.IntFilter<"Transaction"> | number
-  toAccountId?: Prisma.IntNullableFilter<"Transaction"> | number | null
-  categoryId?: Prisma.IntNullableFilter<"Transaction"> | number | null
-  paymentId?: Prisma.IntNullableFilter<"Transaction"> | number | null
-  bookingId?: Prisma.IntNullableFilter<"Transaction"> | number | null
-  counterparty?: Prisma.StringNullableFilter<"Transaction"> | string | null
-  note?: Prisma.StringNullableFilter<"Transaction"> | string | null
-  voidedAt?: Prisma.DateTimeNullableFilter<"Transaction"> | Date | string | null
-  voidReason?: Prisma.StringNullableFilter<"Transaction"> | string | null
-  createdAt?: Prisma.DateTimeFilter<"Transaction"> | Date | string
-}
-
 export type TransactionUpsertWithWhereUniqueWithoutToAccountInput = {
   where: Prisma.TransactionWhereUniqueInput
   update: Prisma.XOR<Prisma.TransactionUpdateWithoutToAccountInput, Prisma.TransactionUncheckedUpdateWithoutToAccountInput>
@@ -987,6 +1127,7 @@ export type TransactionCreateWithoutCategoryInput = {
   voidedAt?: Date | string | null
   voidReason?: string | null
   createdAt?: Date | string
+  admin: Prisma.AdminCreateNestedOneWithoutTransactionsInput
   account: Prisma.AccountCreateNestedOneWithoutTransactionsInput
   toAccount?: Prisma.AccountCreateNestedOneWithoutIncomingTransfersInput
   payment?: Prisma.PaymentCreateNestedOneWithoutTransactionInput
@@ -994,6 +1135,7 @@ export type TransactionCreateWithoutCategoryInput = {
 
 export type TransactionUncheckedCreateWithoutCategoryInput = {
   id?: number
+  adminId: number
   type: $Enums.TransactionType
   amount: number
   occurredAt?: Date | string
@@ -1034,8 +1176,76 @@ export type TransactionUpdateManyWithWhereWithoutCategoryInput = {
   data: Prisma.XOR<Prisma.TransactionUpdateManyMutationInput, Prisma.TransactionUncheckedUpdateManyWithoutCategoryInput>
 }
 
+export type TransactionCreateManyAdminInput = {
+  id?: number
+  type: $Enums.TransactionType
+  amount: number
+  occurredAt?: Date | string
+  accountId: number
+  toAccountId?: number | null
+  categoryId?: number | null
+  paymentId?: number | null
+  bookingId?: number | null
+  counterparty?: string | null
+  note?: string | null
+  voidedAt?: Date | string | null
+  voidReason?: string | null
+  createdAt?: Date | string
+}
+
+export type TransactionUpdateWithoutAdminInput = {
+  type?: Prisma.EnumTransactionTypeFieldUpdateOperationsInput | $Enums.TransactionType
+  amount?: Prisma.IntFieldUpdateOperationsInput | number
+  occurredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  bookingId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  counterparty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  account?: Prisma.AccountUpdateOneRequiredWithoutTransactionsNestedInput
+  toAccount?: Prisma.AccountUpdateOneWithoutIncomingTransfersNestedInput
+  category?: Prisma.CategoryUpdateOneWithoutTransactionsNestedInput
+  payment?: Prisma.PaymentUpdateOneWithoutTransactionNestedInput
+}
+
+export type TransactionUncheckedUpdateWithoutAdminInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  type?: Prisma.EnumTransactionTypeFieldUpdateOperationsInput | $Enums.TransactionType
+  amount?: Prisma.IntFieldUpdateOperationsInput | number
+  occurredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accountId?: Prisma.IntFieldUpdateOperationsInput | number
+  toAccountId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  categoryId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  paymentId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bookingId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  counterparty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type TransactionUncheckedUpdateManyWithoutAdminInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  type?: Prisma.EnumTransactionTypeFieldUpdateOperationsInput | $Enums.TransactionType
+  amount?: Prisma.IntFieldUpdateOperationsInput | number
+  occurredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accountId?: Prisma.IntFieldUpdateOperationsInput | number
+  toAccountId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  categoryId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  paymentId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bookingId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  counterparty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
 export type TransactionCreateManyAccountInput = {
   id?: number
+  adminId: number
   type: $Enums.TransactionType
   amount: number
   occurredAt?: Date | string
@@ -1052,6 +1262,7 @@ export type TransactionCreateManyAccountInput = {
 
 export type TransactionCreateManyToAccountInput = {
   id?: number
+  adminId: number
   type: $Enums.TransactionType
   amount: number
   occurredAt?: Date | string
@@ -1076,6 +1287,7 @@ export type TransactionUpdateWithoutAccountInput = {
   voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  admin?: Prisma.AdminUpdateOneRequiredWithoutTransactionsNestedInput
   toAccount?: Prisma.AccountUpdateOneWithoutIncomingTransfersNestedInput
   category?: Prisma.CategoryUpdateOneWithoutTransactionsNestedInput
   payment?: Prisma.PaymentUpdateOneWithoutTransactionNestedInput
@@ -1083,6 +1295,7 @@ export type TransactionUpdateWithoutAccountInput = {
 
 export type TransactionUncheckedUpdateWithoutAccountInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
+  adminId?: Prisma.IntFieldUpdateOperationsInput | number
   type?: Prisma.EnumTransactionTypeFieldUpdateOperationsInput | $Enums.TransactionType
   amount?: Prisma.IntFieldUpdateOperationsInput | number
   occurredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1099,6 +1312,7 @@ export type TransactionUncheckedUpdateWithoutAccountInput = {
 
 export type TransactionUncheckedUpdateManyWithoutAccountInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
+  adminId?: Prisma.IntFieldUpdateOperationsInput | number
   type?: Prisma.EnumTransactionTypeFieldUpdateOperationsInput | $Enums.TransactionType
   amount?: Prisma.IntFieldUpdateOperationsInput | number
   occurredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1123,6 +1337,7 @@ export type TransactionUpdateWithoutToAccountInput = {
   voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  admin?: Prisma.AdminUpdateOneRequiredWithoutTransactionsNestedInput
   account?: Prisma.AccountUpdateOneRequiredWithoutTransactionsNestedInput
   category?: Prisma.CategoryUpdateOneWithoutTransactionsNestedInput
   payment?: Prisma.PaymentUpdateOneWithoutTransactionNestedInput
@@ -1130,6 +1345,7 @@ export type TransactionUpdateWithoutToAccountInput = {
 
 export type TransactionUncheckedUpdateWithoutToAccountInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
+  adminId?: Prisma.IntFieldUpdateOperationsInput | number
   type?: Prisma.EnumTransactionTypeFieldUpdateOperationsInput | $Enums.TransactionType
   amount?: Prisma.IntFieldUpdateOperationsInput | number
   occurredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1146,6 +1362,7 @@ export type TransactionUncheckedUpdateWithoutToAccountInput = {
 
 export type TransactionUncheckedUpdateManyWithoutToAccountInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
+  adminId?: Prisma.IntFieldUpdateOperationsInput | number
   type?: Prisma.EnumTransactionTypeFieldUpdateOperationsInput | $Enums.TransactionType
   amount?: Prisma.IntFieldUpdateOperationsInput | number
   occurredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1162,6 +1379,7 @@ export type TransactionUncheckedUpdateManyWithoutToAccountInput = {
 
 export type TransactionCreateManyCategoryInput = {
   id?: number
+  adminId: number
   type: $Enums.TransactionType
   amount: number
   occurredAt?: Date | string
@@ -1186,6 +1404,7 @@ export type TransactionUpdateWithoutCategoryInput = {
   voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  admin?: Prisma.AdminUpdateOneRequiredWithoutTransactionsNestedInput
   account?: Prisma.AccountUpdateOneRequiredWithoutTransactionsNestedInput
   toAccount?: Prisma.AccountUpdateOneWithoutIncomingTransfersNestedInput
   payment?: Prisma.PaymentUpdateOneWithoutTransactionNestedInput
@@ -1193,6 +1412,7 @@ export type TransactionUpdateWithoutCategoryInput = {
 
 export type TransactionUncheckedUpdateWithoutCategoryInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
+  adminId?: Prisma.IntFieldUpdateOperationsInput | number
   type?: Prisma.EnumTransactionTypeFieldUpdateOperationsInput | $Enums.TransactionType
   amount?: Prisma.IntFieldUpdateOperationsInput | number
   occurredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1209,6 +1429,7 @@ export type TransactionUncheckedUpdateWithoutCategoryInput = {
 
 export type TransactionUncheckedUpdateManyWithoutCategoryInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
+  adminId?: Prisma.IntFieldUpdateOperationsInput | number
   type?: Prisma.EnumTransactionTypeFieldUpdateOperationsInput | $Enums.TransactionType
   amount?: Prisma.IntFieldUpdateOperationsInput | number
   occurredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1227,6 +1448,7 @@ export type TransactionUncheckedUpdateManyWithoutCategoryInput = {
 
 export type TransactionSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  adminId?: boolean
   type?: boolean
   amount?: boolean
   occurredAt?: boolean
@@ -1240,6 +1462,7 @@ export type TransactionSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   voidedAt?: boolean
   voidReason?: boolean
   createdAt?: boolean
+  admin?: boolean | Prisma.AdminDefaultArgs<ExtArgs>
   account?: boolean | Prisma.AccountDefaultArgs<ExtArgs>
   toAccount?: boolean | Prisma.Transaction$toAccountArgs<ExtArgs>
   category?: boolean | Prisma.Transaction$categoryArgs<ExtArgs>
@@ -1248,6 +1471,7 @@ export type TransactionSelect<ExtArgs extends runtime.Types.Extensions.InternalA
 
 export type TransactionSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  adminId?: boolean
   type?: boolean
   amount?: boolean
   occurredAt?: boolean
@@ -1261,6 +1485,7 @@ export type TransactionSelectCreateManyAndReturn<ExtArgs extends runtime.Types.E
   voidedAt?: boolean
   voidReason?: boolean
   createdAt?: boolean
+  admin?: boolean | Prisma.AdminDefaultArgs<ExtArgs>
   account?: boolean | Prisma.AccountDefaultArgs<ExtArgs>
   toAccount?: boolean | Prisma.Transaction$toAccountArgs<ExtArgs>
   category?: boolean | Prisma.Transaction$categoryArgs<ExtArgs>
@@ -1269,6 +1494,7 @@ export type TransactionSelectCreateManyAndReturn<ExtArgs extends runtime.Types.E
 
 export type TransactionSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  adminId?: boolean
   type?: boolean
   amount?: boolean
   occurredAt?: boolean
@@ -1282,6 +1508,7 @@ export type TransactionSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.E
   voidedAt?: boolean
   voidReason?: boolean
   createdAt?: boolean
+  admin?: boolean | Prisma.AdminDefaultArgs<ExtArgs>
   account?: boolean | Prisma.AccountDefaultArgs<ExtArgs>
   toAccount?: boolean | Prisma.Transaction$toAccountArgs<ExtArgs>
   category?: boolean | Prisma.Transaction$categoryArgs<ExtArgs>
@@ -1290,6 +1517,7 @@ export type TransactionSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.E
 
 export type TransactionSelectScalar = {
   id?: boolean
+  adminId?: boolean
   type?: boolean
   amount?: boolean
   occurredAt?: boolean
@@ -1305,20 +1533,23 @@ export type TransactionSelectScalar = {
   createdAt?: boolean
 }
 
-export type TransactionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "type" | "amount" | "occurredAt" | "accountId" | "toAccountId" | "categoryId" | "paymentId" | "bookingId" | "counterparty" | "note" | "voidedAt" | "voidReason" | "createdAt", ExtArgs["result"]["transaction"]>
+export type TransactionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "adminId" | "type" | "amount" | "occurredAt" | "accountId" | "toAccountId" | "categoryId" | "paymentId" | "bookingId" | "counterparty" | "note" | "voidedAt" | "voidReason" | "createdAt", ExtArgs["result"]["transaction"]>
 export type TransactionInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  admin?: boolean | Prisma.AdminDefaultArgs<ExtArgs>
   account?: boolean | Prisma.AccountDefaultArgs<ExtArgs>
   toAccount?: boolean | Prisma.Transaction$toAccountArgs<ExtArgs>
   category?: boolean | Prisma.Transaction$categoryArgs<ExtArgs>
   payment?: boolean | Prisma.Transaction$paymentArgs<ExtArgs>
 }
 export type TransactionIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  admin?: boolean | Prisma.AdminDefaultArgs<ExtArgs>
   account?: boolean | Prisma.AccountDefaultArgs<ExtArgs>
   toAccount?: boolean | Prisma.Transaction$toAccountArgs<ExtArgs>
   category?: boolean | Prisma.Transaction$categoryArgs<ExtArgs>
   payment?: boolean | Prisma.Transaction$paymentArgs<ExtArgs>
 }
 export type TransactionIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  admin?: boolean | Prisma.AdminDefaultArgs<ExtArgs>
   account?: boolean | Prisma.AccountDefaultArgs<ExtArgs>
   toAccount?: boolean | Prisma.Transaction$toAccountArgs<ExtArgs>
   category?: boolean | Prisma.Transaction$categoryArgs<ExtArgs>
@@ -1328,6 +1559,7 @@ export type TransactionIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.
 export type $TransactionPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Transaction"
   objects: {
+    admin: Prisma.$AdminPayload<ExtArgs>
     account: Prisma.$AccountPayload<ExtArgs>
     toAccount: Prisma.$AccountPayload<ExtArgs> | null
     category: Prisma.$CategoryPayload<ExtArgs> | null
@@ -1335,6 +1567,7 @@ export type $TransactionPayload<ExtArgs extends runtime.Types.Extensions.Interna
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
+    adminId: number
     type: $Enums.TransactionType
     amount: number
     occurredAt: Date
@@ -1742,6 +1975,7 @@ readonly fields: TransactionFieldRefs;
  */
 export interface Prisma__TransactionClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  admin<T extends Prisma.AdminDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AdminDefaultArgs<ExtArgs>>): Prisma.Prisma__AdminClient<runtime.Types.Result.GetResult<Prisma.$AdminPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   account<T extends Prisma.AccountDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AccountDefaultArgs<ExtArgs>>): Prisma.Prisma__AccountClient<runtime.Types.Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   toAccount<T extends Prisma.Transaction$toAccountArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Transaction$toAccountArgs<ExtArgs>>): Prisma.Prisma__AccountClient<runtime.Types.Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   category<T extends Prisma.Transaction$categoryArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Transaction$categoryArgs<ExtArgs>>): Prisma.Prisma__CategoryClient<runtime.Types.Result.GetResult<Prisma.$CategoryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
@@ -1776,6 +2010,7 @@ export interface Prisma__TransactionClient<T, Null = never, ExtArgs extends runt
  */
 export interface TransactionFieldRefs {
   readonly id: Prisma.FieldRef<"Transaction", 'Int'>
+  readonly adminId: Prisma.FieldRef<"Transaction", 'Int'>
   readonly type: Prisma.FieldRef<"Transaction", 'TransactionType'>
   readonly amount: Prisma.FieldRef<"Transaction", 'Int'>
   readonly occurredAt: Prisma.FieldRef<"Transaction", 'DateTime'>

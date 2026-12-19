@@ -3,11 +3,11 @@ import { prisma } from "../lib/prisma";
 
 // ---------- Hisoblar va qoldiqlar ----------
 
-export async function getAccountsWithBalances() {
+export async function getAccountsWithBalances(adminId: number) {
   const [accounts, txs] = await Promise.all([
-    prisma.account.findMany({ orderBy: { id: "asc" } }),
+    prisma.account.findMany({ where: { adminId }, orderBy: { id: "asc" } }),
     prisma.transaction.findMany({
-      where: { voidedAt: null },
+      where: { adminId, voidedAt: null },
       select: { type: true, amount: true, accountId: true, toAccountId: true },
     }),
   ]);
@@ -45,8 +45,8 @@ export interface TransactionInput {
   note?: string;
 }
 
-export async function createTransaction(input: TransactionInput) {
-  const account = await prisma.account.findUnique({ where: { id: input.accountId } });
+export async function createTransaction(adminId: number, input: TransactionInput) {
+  const account = await prisma.account.findFirst({ where: { id: input.accountId, adminId } });
   if (!account || !account.isActive) {
     throw new HttpError(400, "Hisob topilmadi yoki faol emas");
   }
@@ -55,14 +55,14 @@ export async function createTransaction(input: TransactionInput) {
     if (!input.toAccountId || input.toAccountId === input.accountId) {
       throw new HttpError(400, "O'tkazma uchun boshqa hisobni tanlang");
     }
-    const to = await prisma.account.findUnique({ where: { id: input.toAccountId } });
+    const to = await prisma.account.findFirst({ where: { id: input.toAccountId, adminId } });
     if (!to || !to.isActive) {
       throw new HttpError(400, "Qabul qiluvchi hisob topilmadi yoki faol emas");
     }
   } else {
     if (!input.categoryId) throw new HttpError(400, "Kategoriyani tanlang");
-    const category = await prisma.category.findUnique({
-      where: { id: input.categoryId },
+    const category = await prisma.category.findFirst({
+      where: { id: input.categoryId, adminId },
     });
     if (!category || category.kind !== input.type) {
       throw new HttpError(400, "Kategoriya turi (kirim/chiqim) mos kelmaydi");
@@ -72,6 +72,7 @@ export async function createTransaction(input: TransactionInput) {
   const isTransfer = input.type === "TRANSFER";
   return prisma.transaction.create({
     data: {
+      adminId,
       type: input.type,
       amount: input.amount,
       accountId: input.accountId,
@@ -86,8 +87,8 @@ export async function createTransaction(input: TransactionInput) {
 }
 
 // Yozuv o'chirilmaydi, sababi bilan bekor qilinadi
-export async function voidTransaction(id: number, reason: string) {
-  const t = await prisma.transaction.findUnique({ where: { id } });
+export async function voidTransaction(adminId: number, id: number, reason: string) {
+  const t = await prisma.transaction.findFirst({ where: { id, adminId } });
   if (!t) throw new HttpError(404, "Yozuv topilmadi");
   if (t.voidedAt) throw new HttpError(400, "Yozuv allaqachon bekor qilingan");
   if (t.paymentId !== null) {
@@ -109,9 +110,10 @@ export interface TransactionFilter {
   accountId?: number;
 }
 
-export async function listTransactions(f: TransactionFilter) {
+export async function listTransactions(adminId: number, f: TransactionFilter) {
   return prisma.transaction.findMany({
     where: {
+      adminId,
       type: f.type,
       ...(f.accountId
         ? { OR: [{ accountId: f.accountId }, { toAccountId: f.accountId }] }
@@ -126,9 +128,10 @@ export async function listTransactions(f: TransactionFilter) {
 
 // ---------- Hisobotlar ----------
 
-export async function getSummary(from: Date, to: Date) {
+export async function getSummary(adminId: number, from: Date, to: Date) {
   const rows = await prisma.transaction.findMany({
     where: {
+      adminId,
       voidedAt: null,
       type: { in: ["INCOME", "EXPENSE"] },
       occurredAt: { gte: from, lt: to },
@@ -185,9 +188,10 @@ export async function getSummary(from: Date, to: Date) {
 }
 
 // Mijozlar qarzi: vaqti o'tib ketgan, lekin to'liq to'lanmagan bronlar
-export async function getDebts() {
+export async function getDebts(adminId: number) {
   const bookings = await prisma.booking.findMany({
     where: {
+      adminId,
       status: { notIn: ["CANCELLED", "NO_SHOW"] },
       paymentStatus: { in: ["UNPAID", "PARTIAL"] },
       total: { gt: 0 },

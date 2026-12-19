@@ -17,10 +17,10 @@ function monthRange(year: number, month: number) {
 }
 
 // Bir davr uchun asosiy ko'rsatkichlar
-async function computePeriod(from: Date, to: Date) {
+async function computePeriod(adminId: number, from: Date, to: Date) {
   const [bookings, txs, newClients] = await Promise.all([
     prisma.booking.findMany({
-      where: { startAt: { gte: from, lt: to } },
+      where: { adminId, startAt: { gte: from, lt: to } },
       include: {
         client: { select: { id: true, firstName: true, lastName: true, phone: true } },
         items: { include: { service: { select: { name: true } } } },
@@ -28,13 +28,14 @@ async function computePeriod(from: Date, to: Date) {
     }),
     prisma.transaction.findMany({
       where: {
+        adminId,
         voidedAt: null,
         type: { in: ["INCOME", "EXPENSE"] },
         occurredAt: { gte: from, lt: to },
       },
       select: { type: true, amount: true, occurredAt: true },
     }),
-    prisma.client.count({ where: { createdAt: { gte: from, lt: to } } }),
+    prisma.client.count({ where: { adminId, createdAt: { gte: from, lt: to } } }),
   ]);
 
   // "Kelgan" bronlar: bekor qilinmagan va "kelmadi" emas
@@ -70,15 +71,15 @@ async function computePeriod(from: Date, to: Date) {
 }
 
 // Oylik hisobot: monthStr = "2026-12"
-export async function getMonthReport(monthStr: string) {
+export async function getMonthReport(adminId: number, monthStr: string) {
   const [y, m] = monthStr.split("-").map(Number);
   const { from, to } = monthRange(y, m);
   const prev = monthRange(m === 1 ? y - 1 : y, m === 1 ? 12 : m - 1);
 
   const [current, previous, debts] = await Promise.all([
-    computePeriod(from, to),
-    computePeriod(prev.from, prev.to),
-    getDebts(),
+    computePeriod(adminId, from, to),
+    computePeriod(adminId, prev.from, prev.to),
+    getDebts(adminId),
   ]);
   const { kpi, served, txs } = current;
 
@@ -147,17 +148,18 @@ export async function getMonthReport(monthStr: string) {
 }
 
 // Yillik jadval: 12 oy
-export async function getYearReport(year: number) {
+export async function getYearReport(adminId: number, year: number) {
   const from = new Date(`${year}-01-01T00:00:00+05:00`);
   const to = new Date(`${year + 1}-01-01T00:00:00+05:00`);
 
   const [bookings, txs, clients] = await Promise.all([
     prisma.booking.findMany({
-      where: { startAt: { gte: from, lt: to }, status: { notIn: ["CANCELLED", "NO_SHOW"] } },
+      where: { adminId, startAt: { gte: from, lt: to }, status: { notIn: ["CANCELLED", "NO_SHOW"] } },
       select: { clientId: true, startAt: true, endAt: true, total: true },
     }),
     prisma.transaction.findMany({
       where: {
+        adminId,
         voidedAt: null,
         type: { in: ["INCOME", "EXPENSE"] },
         occurredAt: { gte: from, lt: to },
@@ -165,7 +167,7 @@ export async function getYearReport(year: number) {
       select: { type: true, amount: true, occurredAt: true },
     }),
     prisma.client.findMany({
-      where: { createdAt: { gte: from, lt: to } },
+      where: { adminId, createdAt: { gte: from, lt: to } },
       select: { createdAt: true },
     }),
   ]);
@@ -228,13 +230,13 @@ export async function getYearReport(year: number) {
 }
 
 // Kunlik hisobot: dateStr = "2026-12-12"
-export async function getDayReport(dateStr: string) {
+export async function getDayReport(adminId: number, dateStr: string) {
   const from = new Date(`${dateStr}T00:00:00+05:00`);
   const to = new Date(from.getTime() + DAY_MS);
 
   const [bookings, payments] = await Promise.all([
     prisma.booking.findMany({
-      where: { startAt: { gte: from, lt: to }, status: { not: "CANCELLED" } },
+      where: { adminId, startAt: { gte: from, lt: to }, status: { not: "CANCELLED" } },
       orderBy: { startAt: "asc" },
       include: {
         client: { select: { id: true, firstName: true, lastName: true, phone: true } },
@@ -242,7 +244,7 @@ export async function getDayReport(dateStr: string) {
       },
     }),
     prisma.payment.findMany({
-      where: { voidedAt: null, paidAt: { gte: from, lt: to } },
+      where: { adminId, voidedAt: null, paidAt: { gte: from, lt: to } },
       orderBy: { paidAt: "asc" },
       include: {
         booking: {

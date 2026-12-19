@@ -113,6 +113,7 @@ export type UserErrorLogScalarFieldEnum = (typeof UserErrorLogScalarFieldEnum)[k
 
 export const ClientScalarFieldEnum = {
   id: 'id',
+  adminId: 'adminId',
   firstName: 'firstName',
   lastName: 'lastName',
   phone: 'phone',
@@ -127,6 +128,7 @@ export type ClientScalarFieldEnum = (typeof ClientScalarFieldEnum)[keyof typeof 
 
 export const ServiceScalarFieldEnum = {
   id: 'id',
+  adminId: 'adminId',
   name: 'name',
   pricingType: 'pricingType',
   price: 'price',
@@ -138,6 +140,7 @@ export type ServiceScalarFieldEnum = (typeof ServiceScalarFieldEnum)[keyof typeo
 
 export const BookingScalarFieldEnum = {
   id: 'id',
+  adminId: 'adminId',
   clientId: 'clientId',
   startAt: 'startAt',
   endAt: 'endAt',
@@ -170,6 +173,7 @@ export type BookingItemScalarFieldEnum = (typeof BookingItemScalarFieldEnum)[key
 
 export const PaymentScalarFieldEnum = {
   id: 'id',
+  adminId: 'adminId',
   bookingId: 'bookingId',
   amount: 'amount',
   method: 'method',
@@ -185,6 +189,7 @@ export type PaymentScalarFieldEnum = (typeof PaymentScalarFieldEnum)[keyof typeo
 
 export const SmsLogScalarFieldEnum = {
   id: 'id',
+  adminId: 'adminId',
   clientId: 'clientId',
   bookingId: 'bookingId',
   type: 'type',
@@ -203,6 +208,7 @@ export type SmsLogScalarFieldEnum = (typeof SmsLogScalarFieldEnum)[keyof typeof 
 
 export const AccountScalarFieldEnum = {
   id: 'id',
+  adminId: 'adminId',
   name: 'name',
   type: 'type',
   paymentMethod: 'paymentMethod',
@@ -215,6 +221,7 @@ export type AccountScalarFieldEnum = (typeof AccountScalarFieldEnum)[keyof typeo
 
 export const CategoryScalarFieldEnum = {
   id: 'id',
+  adminId: 'adminId',
   name: 'name',
   kind: 'kind',
   isActive: 'isActive'
@@ -225,6 +232,7 @@ export type CategoryScalarFieldEnum = (typeof CategoryScalarFieldEnum)[keyof typ
 
 export const TransactionScalarFieldEnum = {
   id: 'id',
+  adminId: 'adminId',
   type: 'type',
   amount: 'amount',
   occurredAt: 'occurredAt',

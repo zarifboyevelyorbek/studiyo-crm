@@ -48,6 +48,7 @@ const paymentSchema = z.object({
 
 // GET /api/v1/bookings?from=2027-10-01&to=2027-10-08  (kalendar uchun)
 bookingsRouter.get("/", async (req, res) => {
+  const adminId = res.locals.adminId as number;
   const q = listSchema.parse(req.query);
 
   const tashkentDate = new Date(Date.now() + 5 * 3_600_000).toISOString().slice(0, 10);
@@ -55,7 +56,7 @@ bookingsRouter.get("/", async (req, res) => {
   const to = q.to ?? new Date(from.getTime() + 30 * 24 * 3600 * 1000);
 
   const bookings = await prisma.booking.findMany({
-    where: { startAt: { gte: from, lt: to } },
+    where: { adminId, startAt: { gte: from, lt: to } },
     orderBy: { startAt: "asc" },
     include: {
       client: {
@@ -69,17 +70,19 @@ bookingsRouter.get("/", async (req, res) => {
 
 // POST /api/v1/bookings
 bookingsRouter.post("/", async (req, res) => {
+  const adminId = res.locals.adminId as number;
   const data = createSchema.parse(req.body);
-  const booking = await createBooking(data);
+  const booking = await createBooking(adminId, data);
   await scheduleBookingSms(booking.id); // tasdiq va eslatma SMS
   res.status(201).json(booking);
 });
 
 // GET /api/v1/bookings/:id
 bookingsRouter.get("/:id", async (req, res) => {
+  const adminId = res.locals.adminId as number;
   const id = idSchema.parse(req.params.id);
-  const booking = await prisma.booking.findUnique({
-    where: { id },
+  const booking = await prisma.booking.findFirst({
+    where: { id, adminId },
     include: {
       client: true,
       items: { include: { service: true } },
@@ -95,9 +98,10 @@ bookingsRouter.get("/:id", async (req, res) => {
 
 // GET /api/v1/bookings/:id/sms  (shu bron bo'yicha SMS'lar tarixi)
 bookingsRouter.get("/:id/sms", async (req, res) => {
+  const adminId = res.locals.adminId as number;
   const id = idSchema.parse(req.params.id);
   const logs = await prisma.smsLog.findMany({
-    where: { bookingId: id },
+    where: { bookingId: id, adminId },
     orderBy: { scheduledAt: "asc" },
   });
   res.json(logs);
@@ -105,10 +109,14 @@ bookingsRouter.get("/:id/sms", async (req, res) => {
 
 // PATCH /api/v1/bookings/:id/status
 bookingsRouter.patch("/:id/status", async (req, res) => {
+  const adminId = res.locals.adminId as number;
   const id = idSchema.parse(req.params.id);
   const { status } = statusSchema.parse(req.body);
-  const prev = await prisma.booking.findUnique({ where: { id }, select: { status: true } });
-  const updated = await changeStatus(id, status);
+  const prev = await prisma.booking.findFirst({
+    where: { id, adminId },
+    select: { status: true },
+  });
+  const updated = await changeStatus(adminId, id, status);
   if (status === "CANCELLED" && prev?.status !== "CANCELLED") {
     await onBookingCancelled(id);
   }
@@ -117,9 +125,10 @@ bookingsRouter.patch("/:id/status", async (req, res) => {
 
 // POST /api/v1/bookings/:id/payments
 bookingsRouter.post("/:id/payments", async (req, res) => {
+  const adminId = res.locals.adminId as number;
   const id = idSchema.parse(req.params.id);
   const data = paymentSchema.parse(req.body);
-  res.status(201).json(await addPayment(id, data));
+  res.status(201).json(await addPayment(adminId, id, data));
 });
 
 const rescheduleSchema = z.object({
@@ -131,9 +140,10 @@ const rescheduleSchema = z.object({
 
 // PATCH /api/v1/bookings/:id  (vaqtni ko'chirish)
 bookingsRouter.patch("/:id", async (req, res) => {
+  const adminId = res.locals.adminId as number;
   const id = idSchema.parse(req.params.id);
   const data = rescheduleSchema.parse(req.body);
-  const booking = await rescheduleBooking(id, data);
+  const booking = await rescheduleBooking(adminId, id, data);
   await onBookingRescheduled(id);
   res.json(booking);
 });

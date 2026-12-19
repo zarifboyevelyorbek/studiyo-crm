@@ -1,5 +1,6 @@
 import { Router } from "express";
 import { z } from "zod";
+import { HttpError } from "../lib/httpError";
 import { prisma } from "../lib/prisma";
 import {
   createTransaction,
@@ -20,10 +21,12 @@ const voidSchema = z.object({ reason: z.string().trim().min(3).max(200) });
 
 // ----- Hisoblar -----
 financeRouter.get("/accounts", async (_req, res) => {
-  res.json(await getAccountsWithBalances());
+  const adminId = res.locals.adminId as number;
+  res.json(await getAccountsWithBalances(adminId));
 });
 
 financeRouter.patch("/accounts/:id", async (req, res) => {
+  const adminId = res.locals.adminId as number;
   const id = idSchema.parse(req.params.id);
   const data = z
     .object({
@@ -32,32 +35,37 @@ financeRouter.patch("/accounts/:id", async (req, res) => {
       isActive: z.boolean().optional(),
     })
     .parse(req.body);
+  const existing = await prisma.account.findFirst({ where: { id, adminId }, select: { id: true } });
+  if (!existing) throw new HttpError(404, "Hisob topilmadi");
   res.json(await prisma.account.update({ where: { id }, data }));
 });
 
 // ----- Kategoriyalar -----
 financeRouter.get("/categories", async (req, res) => {
+  const adminId = res.locals.adminId as number;
   const kind = z.enum(["INCOME", "EXPENSE"]).optional().parse(req.query.kind);
   res.json(
     await prisma.category.findMany({
-      where: { kind, isActive: true },
+      where: { adminId, kind, isActive: true },
       orderBy: { id: "asc" },
     }),
   );
 });
 
 financeRouter.post("/categories", async (req, res) => {
+  const adminId = res.locals.adminId as number;
   const data = z
     .object({
       name: z.string().trim().min(1),
       kind: z.enum(["INCOME", "EXPENSE"]),
     })
     .parse(req.body);
-  res.status(201).json(await prisma.category.create({ data }));
+  res.status(201).json(await prisma.category.create({ data: { ...data, adminId } }));
 });
 
 // ----- Kirim / chiqim / o'tkazma -----
 financeRouter.get("/transactions", async (req, res) => {
+  const adminId = res.locals.adminId as number;
   const q = z
     .object({
       from: z.coerce.date().optional(),
@@ -66,10 +74,11 @@ financeRouter.get("/transactions", async (req, res) => {
       accountId: z.coerce.number().int().positive().optional(),
     })
     .parse(req.query);
-  res.json(await listTransactions(q));
+  res.json(await listTransactions(adminId, q));
 });
 
 financeRouter.post("/transactions", async (req, res) => {
+  const adminId = res.locals.adminId as number;
   const data = z
     .object({
       type: typeSchema,
@@ -82,30 +91,34 @@ financeRouter.post("/transactions", async (req, res) => {
       note: z.string().trim().max(300).optional(),
     })
     .parse(req.body);
-  res.status(201).json(await createTransaction(data));
+  res.status(201).json(await createTransaction(adminId, data));
 });
 
 financeRouter.post("/transactions/:id/void", async (req, res) => {
+  const adminId = res.locals.adminId as number;
   const id = idSchema.parse(req.params.id);
   const { reason } = voidSchema.parse(req.body);
-  res.json(await voidTransaction(id, reason));
+  res.json(await voidTransaction(adminId, id, reason));
 });
 
 // ----- To'lovlar -----
 financeRouter.post("/payments/:id/void", async (req, res) => {
+  const adminId = res.locals.adminId as number;
   const id = idSchema.parse(req.params.id);
   const { reason } = voidSchema.parse(req.body);
-  res.json(await voidPayment(id, reason));
+  res.json(await voidPayment(adminId, id, reason));
 });
 
 financeRouter.get("/payments/:id/receipt", async (req, res) => {
+  const adminId = res.locals.adminId as number;
   const id = idSchema.parse(req.params.id);
-  res.json(await getReceipt(id));
+  res.json(await getReceipt(adminId, id));
 });
 
 // ----- Hisobotlar -----
 // Sana berilmasa, joriy oy olinadi
 financeRouter.get("/reports/summary", async (req, res) => {
+  const adminId = res.locals.adminId as number;
   const q = z
     .object({ from: z.coerce.date().optional(), to: z.coerce.date().optional() })
     .parse(req.query);
@@ -120,31 +133,35 @@ financeRouter.get("/reports/summary", async (req, res) => {
   const pad = (n: number) => String(n).padStart(2, "0");
   const from = q.from ?? new Date(`${y}-${pad(m)}-01T00:00:00+05:00`);
   const to = q.to ?? new Date(`${ny}-${pad(nm)}-01T00:00:00+05:00`);
-  res.json(await getSummary(from, to));
+  res.json(await getSummary(adminId, from, to));
 });
 
 financeRouter.get("/reports/debts", async (_req, res) => {
-  res.json(await getDebts());
+  const adminId = res.locals.adminId as number;
+  res.json(await getDebts(adminId));
 });
 
 // ----- Oylik va yillik monitoring -----
 financeRouter.get("/reports/month", async (req, res) => {
+  const adminId = res.locals.adminId as number;
   const { month } = z
     .object({
       month: z.string().regex(/^[0-9]{4}-(0[1-9]|1[0-2])$/, "Oy YYYY-MM ko'rinishida bo'lsin"),
     })
     .parse(req.query);
-  res.json(await getMonthReport(month));
+  res.json(await getMonthReport(adminId, month));
 });
 
 financeRouter.get("/reports/year", async (req, res) => {
+  const adminId = res.locals.adminId as number;
   const { year } = z
     .object({ year: z.coerce.number().int().min(2000).max(2100) })
     .parse(req.query);
-  res.json(await getYearReport(year));
+  res.json(await getYearReport(adminId, year));
 });
 
 financeRouter.get("/reports/day", async (req, res) => {
+  const adminId = res.locals.adminId as number;
   const { date } = z
     .object({
       date: z
@@ -159,5 +176,5 @@ financeRouter.get("/reports/day", async (req, res) => {
         }, "Sana noto'g'ri"),
     })
     .parse(req.query);
-  res.json(await getDayReport(date));
+  res.json(await getDayReport(adminId, date));
 });

@@ -28,16 +28,19 @@ export type AggregateAccount = {
 
 export type AccountAvgAggregateOutputType = {
   id: number | null
+  adminId: number | null
   openingBalance: number | null
 }
 
 export type AccountSumAggregateOutputType = {
   id: number | null
+  adminId: number | null
   openingBalance: number | null
 }
 
 export type AccountMinAggregateOutputType = {
   id: number | null
+  adminId: number | null
   name: string | null
   type: $Enums.AccountType | null
   paymentMethod: $Enums.PaymentMethod | null
@@ -47,6 +50,7 @@ export type AccountMinAggregateOutputType = {
 
 export type AccountMaxAggregateOutputType = {
   id: number | null
+  adminId: number | null
   name: string | null
   type: $Enums.AccountType | null
   paymentMethod: $Enums.PaymentMethod | null
@@ -56,6 +60,7 @@ export type AccountMaxAggregateOutputType = {
 
 export type AccountCountAggregateOutputType = {
   id: number
+  adminId: number
   name: number
   type: number
   paymentMethod: number
@@ -67,16 +72,19 @@ export type AccountCountAggregateOutputType = {
 
 export type AccountAvgAggregateInputType = {
   id?: true
+  adminId?: true
   openingBalance?: true
 }
 
 export type AccountSumAggregateInputType = {
   id?: true
+  adminId?: true
   openingBalance?: true
 }
 
 export type AccountMinAggregateInputType = {
   id?: true
+  adminId?: true
   name?: true
   type?: true
   paymentMethod?: true
@@ -86,6 +94,7 @@ export type AccountMinAggregateInputType = {
 
 export type AccountMaxAggregateInputType = {
   id?: true
+  adminId?: true
   name?: true
   type?: true
   paymentMethod?: true
@@ -95,6 +104,7 @@ export type AccountMaxAggregateInputType = {
 
 export type AccountCountAggregateInputType = {
   id?: true
+  adminId?: true
   name?: true
   type?: true
   paymentMethod?: true
@@ -191,6 +201,7 @@ export type AccountGroupByArgs<ExtArgs extends runtime.Types.Extensions.Internal
 
 export type AccountGroupByOutputType = {
   id: number
+  adminId: number
   name: string
   type: $Enums.AccountType
   paymentMethod: $Enums.PaymentMethod | null
@@ -223,42 +234,51 @@ export type AccountWhereInput = {
   OR?: Prisma.AccountWhereInput[]
   NOT?: Prisma.AccountWhereInput | Prisma.AccountWhereInput[]
   id?: Prisma.IntFilter<"Account"> | number
+  adminId?: Prisma.IntFilter<"Account"> | number
   name?: Prisma.StringFilter<"Account"> | string
   type?: Prisma.EnumAccountTypeFilter<"Account"> | $Enums.AccountType
   paymentMethod?: Prisma.EnumPaymentMethodNullableFilter<"Account"> | $Enums.PaymentMethod | null
   openingBalance?: Prisma.IntFilter<"Account"> | number
   isActive?: Prisma.BoolFilter<"Account"> | boolean
+  admin?: Prisma.XOR<Prisma.AdminScalarRelationFilter, Prisma.AdminWhereInput>
   transactions?: Prisma.TransactionListRelationFilter
   incomingTransfers?: Prisma.TransactionListRelationFilter
 }
 
 export type AccountOrderByWithRelationInput = {
   id?: Prisma.SortOrder
+  adminId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   type?: Prisma.SortOrder
   paymentMethod?: Prisma.SortOrderInput | Prisma.SortOrder
   openingBalance?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
+  admin?: Prisma.AdminOrderByWithRelationInput
   transactions?: Prisma.TransactionOrderByRelationAggregateInput
   incomingTransfers?: Prisma.TransactionOrderByRelationAggregateInput
 }
 
 export type AccountWhereUniqueInput = Prisma.AtLeast<{
   id?: number
-  name?: string
-  paymentMethod?: $Enums.PaymentMethod
+  adminId_name?: Prisma.AccountAdminIdNameCompoundUniqueInput
+  adminId_paymentMethod?: Prisma.AccountAdminIdPaymentMethodCompoundUniqueInput
   AND?: Prisma.AccountWhereInput | Prisma.AccountWhereInput[]
   OR?: Prisma.AccountWhereInput[]
   NOT?: Prisma.AccountWhereInput | Prisma.AccountWhereInput[]
+  adminId?: Prisma.IntFilter<"Account"> | number
+  name?: Prisma.StringFilter<"Account"> | string
   type?: Prisma.EnumAccountTypeFilter<"Account"> | $Enums.AccountType
+  paymentMethod?: Prisma.EnumPaymentMethodNullableFilter<"Account"> | $Enums.PaymentMethod | null
   openingBalance?: Prisma.IntFilter<"Account"> | number
   isActive?: Prisma.BoolFilter<"Account"> | boolean
+  admin?: Prisma.XOR<Prisma.AdminScalarRelationFilter, Prisma.AdminWhereInput>
   transactions?: Prisma.TransactionListRelationFilter
   incomingTransfers?: Prisma.TransactionListRelationFilter
-}, "id" | "name" | "paymentMethod">
+}, "id" | "adminId_name" | "adminId_paymentMethod">
 
 export type AccountOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
+  adminId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   type?: Prisma.SortOrder
   paymentMethod?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -276,6 +296,7 @@ export type AccountScalarWhereWithAggregatesInput = {
   OR?: Prisma.AccountScalarWhereWithAggregatesInput[]
   NOT?: Prisma.AccountScalarWhereWithAggregatesInput | Prisma.AccountScalarWhereWithAggregatesInput[]
   id?: Prisma.IntWithAggregatesFilter<"Account"> | number
+  adminId?: Prisma.IntWithAggregatesFilter<"Account"> | number
   name?: Prisma.StringWithAggregatesFilter<"Account"> | string
   type?: Prisma.EnumAccountTypeWithAggregatesFilter<"Account"> | $Enums.AccountType
   paymentMethod?: Prisma.EnumPaymentMethodNullableWithAggregatesFilter<"Account"> | $Enums.PaymentMethod | null
@@ -289,12 +310,14 @@ export type AccountCreateInput = {
   paymentMethod?: $Enums.PaymentMethod | null
   openingBalance?: number
   isActive?: boolean
+  admin: Prisma.AdminCreateNestedOneWithoutAccountsInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutAccountInput
   incomingTransfers?: Prisma.TransactionCreateNestedManyWithoutToAccountInput
 }
 
 export type AccountUncheckedCreateInput = {
   id?: number
+  adminId: number
   name: string
   type: $Enums.AccountType
   paymentMethod?: $Enums.PaymentMethod | null
@@ -310,12 +333,14 @@ export type AccountUpdateInput = {
   paymentMethod?: Prisma.NullableEnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod | null
   openingBalance?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  admin?: Prisma.AdminUpdateOneRequiredWithoutAccountsNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutAccountNestedInput
   incomingTransfers?: Prisma.TransactionUpdateManyWithoutToAccountNestedInput
 }
 
 export type AccountUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
+  adminId?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumAccountTypeFieldUpdateOperationsInput | $Enums.AccountType
   paymentMethod?: Prisma.NullableEnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod | null
@@ -327,6 +352,7 @@ export type AccountUncheckedUpdateInput = {
 
 export type AccountCreateManyInput = {
   id?: number
+  adminId: number
   name: string
   type: $Enums.AccountType
   paymentMethod?: $Enums.PaymentMethod | null
@@ -344,6 +370,7 @@ export type AccountUpdateManyMutationInput = {
 
 export type AccountUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
+  adminId?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumAccountTypeFieldUpdateOperationsInput | $Enums.AccountType
   paymentMethod?: Prisma.NullableEnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod | null
@@ -351,8 +378,29 @@ export type AccountUncheckedUpdateManyInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
+export type AccountListRelationFilter = {
+  every?: Prisma.AccountWhereInput
+  some?: Prisma.AccountWhereInput
+  none?: Prisma.AccountWhereInput
+}
+
+export type AccountOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
+}
+
+export type AccountAdminIdNameCompoundUniqueInput = {
+  adminId: number
+  name: string
+}
+
+export type AccountAdminIdPaymentMethodCompoundUniqueInput = {
+  adminId: number
+  paymentMethod: $Enums.PaymentMethod
+}
+
 export type AccountCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  adminId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   type?: Prisma.SortOrder
   paymentMethod?: Prisma.SortOrder
@@ -362,11 +410,13 @@ export type AccountCountOrderByAggregateInput = {
 
 export type AccountAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  adminId?: Prisma.SortOrder
   openingBalance?: Prisma.SortOrder
 }
 
 export type AccountMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  adminId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   type?: Prisma.SortOrder
   paymentMethod?: Prisma.SortOrder
@@ -376,6 +426,7 @@ export type AccountMaxOrderByAggregateInput = {
 
 export type AccountMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  adminId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   type?: Prisma.SortOrder
   paymentMethod?: Prisma.SortOrder
@@ -385,6 +436,7 @@ export type AccountMinOrderByAggregateInput = {
 
 export type AccountSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  adminId?: Prisma.SortOrder
   openingBalance?: Prisma.SortOrder
 }
 
@@ -396,6 +448,48 @@ export type AccountScalarRelationFilter = {
 export type AccountNullableScalarRelationFilter = {
   is?: Prisma.AccountWhereInput | null
   isNot?: Prisma.AccountWhereInput | null
+}
+
+export type AccountCreateNestedManyWithoutAdminInput = {
+  create?: Prisma.XOR<Prisma.AccountCreateWithoutAdminInput, Prisma.AccountUncheckedCreateWithoutAdminInput> | Prisma.AccountCreateWithoutAdminInput[] | Prisma.AccountUncheckedCreateWithoutAdminInput[]
+  connectOrCreate?: Prisma.AccountCreateOrConnectWithoutAdminInput | Prisma.AccountCreateOrConnectWithoutAdminInput[]
+  createMany?: Prisma.AccountCreateManyAdminInputEnvelope
+  connect?: Prisma.AccountWhereUniqueInput | Prisma.AccountWhereUniqueInput[]
+}
+
+export type AccountUncheckedCreateNestedManyWithoutAdminInput = {
+  create?: Prisma.XOR<Prisma.AccountCreateWithoutAdminInput, Prisma.AccountUncheckedCreateWithoutAdminInput> | Prisma.AccountCreateWithoutAdminInput[] | Prisma.AccountUncheckedCreateWithoutAdminInput[]
+  connectOrCreate?: Prisma.AccountCreateOrConnectWithoutAdminInput | Prisma.AccountCreateOrConnectWithoutAdminInput[]
+  createMany?: Prisma.AccountCreateManyAdminInputEnvelope
+  connect?: Prisma.AccountWhereUniqueInput | Prisma.AccountWhereUniqueInput[]
+}
+
+export type AccountUpdateManyWithoutAdminNestedInput = {
+  create?: Prisma.XOR<Prisma.AccountCreateWithoutAdminInput, Prisma.AccountUncheckedCreateWithoutAdminInput> | Prisma.AccountCreateWithoutAdminInput[] | Prisma.AccountUncheckedCreateWithoutAdminInput[]
+  connectOrCreate?: Prisma.AccountCreateOrConnectWithoutAdminInput | Prisma.AccountCreateOrConnectWithoutAdminInput[]
+  upsert?: Prisma.AccountUpsertWithWhereUniqueWithoutAdminInput | Prisma.AccountUpsertWithWhereUniqueWithoutAdminInput[]
+  createMany?: Prisma.AccountCreateManyAdminInputEnvelope
+  set?: Prisma.AccountWhereUniqueInput | Prisma.AccountWhereUniqueInput[]
+  disconnect?: Prisma.AccountWhereUniqueInput | Prisma.AccountWhereUniqueInput[]
+  delete?: Prisma.AccountWhereUniqueInput | Prisma.AccountWhereUniqueInput[]
+  connect?: Prisma.AccountWhereUniqueInput | Prisma.AccountWhereUniqueInput[]
+  update?: Prisma.AccountUpdateWithWhereUniqueWithoutAdminInput | Prisma.AccountUpdateWithWhereUniqueWithoutAdminInput[]
+  updateMany?: Prisma.AccountUpdateManyWithWhereWithoutAdminInput | Prisma.AccountUpdateManyWithWhereWithoutAdminInput[]
+  deleteMany?: Prisma.AccountScalarWhereInput | Prisma.AccountScalarWhereInput[]
+}
+
+export type AccountUncheckedUpdateManyWithoutAdminNestedInput = {
+  create?: Prisma.XOR<Prisma.AccountCreateWithoutAdminInput, Prisma.AccountUncheckedCreateWithoutAdminInput> | Prisma.AccountCreateWithoutAdminInput[] | Prisma.AccountUncheckedCreateWithoutAdminInput[]
+  connectOrCreate?: Prisma.AccountCreateOrConnectWithoutAdminInput | Prisma.AccountCreateOrConnectWithoutAdminInput[]
+  upsert?: Prisma.AccountUpsertWithWhereUniqueWithoutAdminInput | Prisma.AccountUpsertWithWhereUniqueWithoutAdminInput[]
+  createMany?: Prisma.AccountCreateManyAdminInputEnvelope
+  set?: Prisma.AccountWhereUniqueInput | Prisma.AccountWhereUniqueInput[]
+  disconnect?: Prisma.AccountWhereUniqueInput | Prisma.AccountWhereUniqueInput[]
+  delete?: Prisma.AccountWhereUniqueInput | Prisma.AccountWhereUniqueInput[]
+  connect?: Prisma.AccountWhereUniqueInput | Prisma.AccountWhereUniqueInput[]
+  update?: Prisma.AccountUpdateWithWhereUniqueWithoutAdminInput | Prisma.AccountUpdateWithWhereUniqueWithoutAdminInput[]
+  updateMany?: Prisma.AccountUpdateManyWithWhereWithoutAdminInput | Prisma.AccountUpdateManyWithWhereWithoutAdminInput[]
+  deleteMany?: Prisma.AccountScalarWhereInput | Prisma.AccountScalarWhereInput[]
 }
 
 export type EnumAccountTypeFieldUpdateOperationsInput = {
@@ -436,17 +530,79 @@ export type AccountUpdateOneWithoutIncomingTransfersNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.AccountUpdateToOneWithWhereWithoutIncomingTransfersInput, Prisma.AccountUpdateWithoutIncomingTransfersInput>, Prisma.AccountUncheckedUpdateWithoutIncomingTransfersInput>
 }
 
+export type AccountCreateWithoutAdminInput = {
+  name: string
+  type: $Enums.AccountType
+  paymentMethod?: $Enums.PaymentMethod | null
+  openingBalance?: number
+  isActive?: boolean
+  transactions?: Prisma.TransactionCreateNestedManyWithoutAccountInput
+  incomingTransfers?: Prisma.TransactionCreateNestedManyWithoutToAccountInput
+}
+
+export type AccountUncheckedCreateWithoutAdminInput = {
+  id?: number
+  name: string
+  type: $Enums.AccountType
+  paymentMethod?: $Enums.PaymentMethod | null
+  openingBalance?: number
+  isActive?: boolean
+  transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutAccountInput
+  incomingTransfers?: Prisma.TransactionUncheckedCreateNestedManyWithoutToAccountInput
+}
+
+export type AccountCreateOrConnectWithoutAdminInput = {
+  where: Prisma.AccountWhereUniqueInput
+  create: Prisma.XOR<Prisma.AccountCreateWithoutAdminInput, Prisma.AccountUncheckedCreateWithoutAdminInput>
+}
+
+export type AccountCreateManyAdminInputEnvelope = {
+  data: Prisma.AccountCreateManyAdminInput | Prisma.AccountCreateManyAdminInput[]
+  skipDuplicates?: boolean
+}
+
+export type AccountUpsertWithWhereUniqueWithoutAdminInput = {
+  where: Prisma.AccountWhereUniqueInput
+  update: Prisma.XOR<Prisma.AccountUpdateWithoutAdminInput, Prisma.AccountUncheckedUpdateWithoutAdminInput>
+  create: Prisma.XOR<Prisma.AccountCreateWithoutAdminInput, Prisma.AccountUncheckedCreateWithoutAdminInput>
+}
+
+export type AccountUpdateWithWhereUniqueWithoutAdminInput = {
+  where: Prisma.AccountWhereUniqueInput
+  data: Prisma.XOR<Prisma.AccountUpdateWithoutAdminInput, Prisma.AccountUncheckedUpdateWithoutAdminInput>
+}
+
+export type AccountUpdateManyWithWhereWithoutAdminInput = {
+  where: Prisma.AccountScalarWhereInput
+  data: Prisma.XOR<Prisma.AccountUpdateManyMutationInput, Prisma.AccountUncheckedUpdateManyWithoutAdminInput>
+}
+
+export type AccountScalarWhereInput = {
+  AND?: Prisma.AccountScalarWhereInput | Prisma.AccountScalarWhereInput[]
+  OR?: Prisma.AccountScalarWhereInput[]
+  NOT?: Prisma.AccountScalarWhereInput | Prisma.AccountScalarWhereInput[]
+  id?: Prisma.IntFilter<"Account"> | number
+  adminId?: Prisma.IntFilter<"Account"> | number
+  name?: Prisma.StringFilter<"Account"> | string
+  type?: Prisma.EnumAccountTypeFilter<"Account"> | $Enums.AccountType
+  paymentMethod?: Prisma.EnumPaymentMethodNullableFilter<"Account"> | $Enums.PaymentMethod | null
+  openingBalance?: Prisma.IntFilter<"Account"> | number
+  isActive?: Prisma.BoolFilter<"Account"> | boolean
+}
+
 export type AccountCreateWithoutTransactionsInput = {
   name: string
   type: $Enums.AccountType
   paymentMethod?: $Enums.PaymentMethod | null
   openingBalance?: number
   isActive?: boolean
+  admin: Prisma.AdminCreateNestedOneWithoutAccountsInput
   incomingTransfers?: Prisma.TransactionCreateNestedManyWithoutToAccountInput
 }
 
 export type AccountUncheckedCreateWithoutTransactionsInput = {
   id?: number
+  adminId: number
   name: string
   type: $Enums.AccountType
   paymentMethod?: $Enums.PaymentMethod | null
@@ -466,11 +622,13 @@ export type AccountCreateWithoutIncomingTransfersInput = {
   paymentMethod?: $Enums.PaymentMethod | null
   openingBalance?: number
   isActive?: boolean
+  admin: Prisma.AdminCreateNestedOneWithoutAccountsInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutAccountInput
 }
 
 export type AccountUncheckedCreateWithoutIncomingTransfersInput = {
   id?: number
+  adminId: number
   name: string
   type: $Enums.AccountType
   paymentMethod?: $Enums.PaymentMethod | null
@@ -501,11 +659,13 @@ export type AccountUpdateWithoutTransactionsInput = {
   paymentMethod?: Prisma.NullableEnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod | null
   openingBalance?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  admin?: Prisma.AdminUpdateOneRequiredWithoutAccountsNestedInput
   incomingTransfers?: Prisma.TransactionUpdateManyWithoutToAccountNestedInput
 }
 
 export type AccountUncheckedUpdateWithoutTransactionsInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
+  adminId?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumAccountTypeFieldUpdateOperationsInput | $Enums.AccountType
   paymentMethod?: Prisma.NullableEnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod | null
@@ -531,10 +691,41 @@ export type AccountUpdateWithoutIncomingTransfersInput = {
   paymentMethod?: Prisma.NullableEnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod | null
   openingBalance?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  admin?: Prisma.AdminUpdateOneRequiredWithoutAccountsNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutAccountNestedInput
 }
 
 export type AccountUncheckedUpdateWithoutIncomingTransfersInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  adminId?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumAccountTypeFieldUpdateOperationsInput | $Enums.AccountType
+  paymentMethod?: Prisma.NullableEnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod | null
+  openingBalance?: Prisma.IntFieldUpdateOperationsInput | number
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  transactions?: Prisma.TransactionUncheckedUpdateManyWithoutAccountNestedInput
+}
+
+export type AccountCreateManyAdminInput = {
+  id?: number
+  name: string
+  type: $Enums.AccountType
+  paymentMethod?: $Enums.PaymentMethod | null
+  openingBalance?: number
+  isActive?: boolean
+}
+
+export type AccountUpdateWithoutAdminInput = {
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumAccountTypeFieldUpdateOperationsInput | $Enums.AccountType
+  paymentMethod?: Prisma.NullableEnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod | null
+  openingBalance?: Prisma.IntFieldUpdateOperationsInput | number
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  transactions?: Prisma.TransactionUpdateManyWithoutAccountNestedInput
+  incomingTransfers?: Prisma.TransactionUpdateManyWithoutToAccountNestedInput
+}
+
+export type AccountUncheckedUpdateWithoutAdminInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumAccountTypeFieldUpdateOperationsInput | $Enums.AccountType
@@ -542,6 +733,16 @@ export type AccountUncheckedUpdateWithoutIncomingTransfersInput = {
   openingBalance?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutAccountNestedInput
+  incomingTransfers?: Prisma.TransactionUncheckedUpdateManyWithoutToAccountNestedInput
+}
+
+export type AccountUncheckedUpdateManyWithoutAdminInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumAccountTypeFieldUpdateOperationsInput | $Enums.AccountType
+  paymentMethod?: Prisma.NullableEnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod | null
+  openingBalance?: Prisma.IntFieldUpdateOperationsInput | number
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 
@@ -586,11 +787,13 @@ export type AccountCountOutputTypeCountIncomingTransfersArgs<ExtArgs extends run
 
 export type AccountSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  adminId?: boolean
   name?: boolean
   type?: boolean
   paymentMethod?: boolean
   openingBalance?: boolean
   isActive?: boolean
+  admin?: boolean | Prisma.AdminDefaultArgs<ExtArgs>
   transactions?: boolean | Prisma.Account$transactionsArgs<ExtArgs>
   incomingTransfers?: boolean | Prisma.Account$incomingTransfersArgs<ExtArgs>
   _count?: boolean | Prisma.AccountCountOutputTypeDefaultArgs<ExtArgs>
@@ -598,24 +801,29 @@ export type AccountSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
 
 export type AccountSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  adminId?: boolean
   name?: boolean
   type?: boolean
   paymentMethod?: boolean
   openingBalance?: boolean
   isActive?: boolean
+  admin?: boolean | Prisma.AdminDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["account"]>
 
 export type AccountSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  adminId?: boolean
   name?: boolean
   type?: boolean
   paymentMethod?: boolean
   openingBalance?: boolean
   isActive?: boolean
+  admin?: boolean | Prisma.AdminDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["account"]>
 
 export type AccountSelectScalar = {
   id?: boolean
+  adminId?: boolean
   name?: boolean
   type?: boolean
   paymentMethod?: boolean
@@ -623,23 +831,30 @@ export type AccountSelectScalar = {
   isActive?: boolean
 }
 
-export type AccountOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "type" | "paymentMethod" | "openingBalance" | "isActive", ExtArgs["result"]["account"]>
+export type AccountOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "adminId" | "name" | "type" | "paymentMethod" | "openingBalance" | "isActive", ExtArgs["result"]["account"]>
 export type AccountInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  admin?: boolean | Prisma.AdminDefaultArgs<ExtArgs>
   transactions?: boolean | Prisma.Account$transactionsArgs<ExtArgs>
   incomingTransfers?: boolean | Prisma.Account$incomingTransfersArgs<ExtArgs>
   _count?: boolean | Prisma.AccountCountOutputTypeDefaultArgs<ExtArgs>
 }
-export type AccountIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
-export type AccountIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
+export type AccountIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  admin?: boolean | Prisma.AdminDefaultArgs<ExtArgs>
+}
+export type AccountIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  admin?: boolean | Prisma.AdminDefaultArgs<ExtArgs>
+}
 
 export type $AccountPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Account"
   objects: {
+    admin: Prisma.$AdminPayload<ExtArgs>
     transactions: Prisma.$TransactionPayload<ExtArgs>[]
     incomingTransfers: Prisma.$TransactionPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
+    adminId: number
     name: string
     type: $Enums.AccountType
     paymentMethod: $Enums.PaymentMethod | null
@@ -1039,6 +1254,7 @@ readonly fields: AccountFieldRefs;
  */
 export interface Prisma__AccountClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  admin<T extends Prisma.AdminDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AdminDefaultArgs<ExtArgs>>): Prisma.Prisma__AdminClient<runtime.Types.Result.GetResult<Prisma.$AdminPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   transactions<T extends Prisma.Account$transactionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Account$transactionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TransactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   incomingTransfers<T extends Prisma.Account$incomingTransfersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Account$incomingTransfersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TransactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
@@ -1071,6 +1287,7 @@ export interface Prisma__AccountClient<T, Null = never, ExtArgs extends runtime.
  */
 export interface AccountFieldRefs {
   readonly id: Prisma.FieldRef<"Account", 'Int'>
+  readonly adminId: Prisma.FieldRef<"Account", 'Int'>
   readonly name: Prisma.FieldRef<"Account", 'String'>
   readonly type: Prisma.FieldRef<"Account", 'AccountType'>
   readonly paymentMethod: Prisma.FieldRef<"Account", 'PaymentMethod'>
@@ -1330,6 +1547,10 @@ export type AccountCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensi
    */
   data: Prisma.AccountCreateManyInput | Prisma.AccountCreateManyInput[]
   skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AccountIncludeCreateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1400,6 +1621,10 @@ export type AccountUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensi
    * Limit how many Accounts to update.
    */
   limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AccountIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**

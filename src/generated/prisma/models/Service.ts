@@ -28,16 +28,19 @@ export type AggregateService = {
 
 export type ServiceAvgAggregateOutputType = {
   id: number | null
+  adminId: number | null
   price: number | null
 }
 
 export type ServiceSumAggregateOutputType = {
   id: number | null
+  adminId: number | null
   price: number | null
 }
 
 export type ServiceMinAggregateOutputType = {
   id: number | null
+  adminId: number | null
   name: string | null
   pricingType: $Enums.PricingType | null
   price: number | null
@@ -46,6 +49,7 @@ export type ServiceMinAggregateOutputType = {
 
 export type ServiceMaxAggregateOutputType = {
   id: number | null
+  adminId: number | null
   name: string | null
   pricingType: $Enums.PricingType | null
   price: number | null
@@ -54,6 +58,7 @@ export type ServiceMaxAggregateOutputType = {
 
 export type ServiceCountAggregateOutputType = {
   id: number
+  adminId: number
   name: number
   pricingType: number
   price: number
@@ -64,16 +69,19 @@ export type ServiceCountAggregateOutputType = {
 
 export type ServiceAvgAggregateInputType = {
   id?: true
+  adminId?: true
   price?: true
 }
 
 export type ServiceSumAggregateInputType = {
   id?: true
+  adminId?: true
   price?: true
 }
 
 export type ServiceMinAggregateInputType = {
   id?: true
+  adminId?: true
   name?: true
   pricingType?: true
   price?: true
@@ -82,6 +90,7 @@ export type ServiceMinAggregateInputType = {
 
 export type ServiceMaxAggregateInputType = {
   id?: true
+  adminId?: true
   name?: true
   pricingType?: true
   price?: true
@@ -90,6 +99,7 @@ export type ServiceMaxAggregateInputType = {
 
 export type ServiceCountAggregateInputType = {
   id?: true
+  adminId?: true
   name?: true
   pricingType?: true
   price?: true
@@ -185,6 +195,7 @@ export type ServiceGroupByArgs<ExtArgs extends runtime.Types.Extensions.Internal
 
 export type ServiceGroupByOutputType = {
   id: number
+  adminId: number
   name: string
   pricingType: $Enums.PricingType
   price: number
@@ -216,36 +227,44 @@ export type ServiceWhereInput = {
   OR?: Prisma.ServiceWhereInput[]
   NOT?: Prisma.ServiceWhereInput | Prisma.ServiceWhereInput[]
   id?: Prisma.IntFilter<"Service"> | number
+  adminId?: Prisma.IntFilter<"Service"> | number
   name?: Prisma.StringFilter<"Service"> | string
   pricingType?: Prisma.EnumPricingTypeFilter<"Service"> | $Enums.PricingType
   price?: Prisma.IntFilter<"Service"> | number
   isActive?: Prisma.BoolFilter<"Service"> | boolean
+  admin?: Prisma.XOR<Prisma.AdminScalarRelationFilter, Prisma.AdminWhereInput>
   items?: Prisma.BookingItemListRelationFilter
 }
 
 export type ServiceOrderByWithRelationInput = {
   id?: Prisma.SortOrder
+  adminId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   pricingType?: Prisma.SortOrder
   price?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
+  admin?: Prisma.AdminOrderByWithRelationInput
   items?: Prisma.BookingItemOrderByRelationAggregateInput
 }
 
 export type ServiceWhereUniqueInput = Prisma.AtLeast<{
   id?: number
-  name?: string
+  adminId_name?: Prisma.ServiceAdminIdNameCompoundUniqueInput
   AND?: Prisma.ServiceWhereInput | Prisma.ServiceWhereInput[]
   OR?: Prisma.ServiceWhereInput[]
   NOT?: Prisma.ServiceWhereInput | Prisma.ServiceWhereInput[]
+  adminId?: Prisma.IntFilter<"Service"> | number
+  name?: Prisma.StringFilter<"Service"> | string
   pricingType?: Prisma.EnumPricingTypeFilter<"Service"> | $Enums.PricingType
   price?: Prisma.IntFilter<"Service"> | number
   isActive?: Prisma.BoolFilter<"Service"> | boolean
+  admin?: Prisma.XOR<Prisma.AdminScalarRelationFilter, Prisma.AdminWhereInput>
   items?: Prisma.BookingItemListRelationFilter
-}, "id" | "name">
+}, "id" | "adminId_name">
 
 export type ServiceOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
+  adminId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   pricingType?: Prisma.SortOrder
   price?: Prisma.SortOrder
@@ -262,6 +281,7 @@ export type ServiceScalarWhereWithAggregatesInput = {
   OR?: Prisma.ServiceScalarWhereWithAggregatesInput[]
   NOT?: Prisma.ServiceScalarWhereWithAggregatesInput | Prisma.ServiceScalarWhereWithAggregatesInput[]
   id?: Prisma.IntWithAggregatesFilter<"Service"> | number
+  adminId?: Prisma.IntWithAggregatesFilter<"Service"> | number
   name?: Prisma.StringWithAggregatesFilter<"Service"> | string
   pricingType?: Prisma.EnumPricingTypeWithAggregatesFilter<"Service"> | $Enums.PricingType
   price?: Prisma.IntWithAggregatesFilter<"Service"> | number
@@ -273,11 +293,13 @@ export type ServiceCreateInput = {
   pricingType: $Enums.PricingType
   price: number
   isActive?: boolean
+  admin: Prisma.AdminCreateNestedOneWithoutServicesInput
   items?: Prisma.BookingItemCreateNestedManyWithoutServiceInput
 }
 
 export type ServiceUncheckedCreateInput = {
   id?: number
+  adminId: number
   name: string
   pricingType: $Enums.PricingType
   price: number
@@ -290,11 +312,13 @@ export type ServiceUpdateInput = {
   pricingType?: Prisma.EnumPricingTypeFieldUpdateOperationsInput | $Enums.PricingType
   price?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  admin?: Prisma.AdminUpdateOneRequiredWithoutServicesNestedInput
   items?: Prisma.BookingItemUpdateManyWithoutServiceNestedInput
 }
 
 export type ServiceUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
+  adminId?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
   pricingType?: Prisma.EnumPricingTypeFieldUpdateOperationsInput | $Enums.PricingType
   price?: Prisma.IntFieldUpdateOperationsInput | number
@@ -304,6 +328,7 @@ export type ServiceUncheckedUpdateInput = {
 
 export type ServiceCreateManyInput = {
   id?: number
+  adminId: number
   name: string
   pricingType: $Enums.PricingType
   price: number
@@ -319,14 +344,31 @@ export type ServiceUpdateManyMutationInput = {
 
 export type ServiceUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
+  adminId?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
   pricingType?: Prisma.EnumPricingTypeFieldUpdateOperationsInput | $Enums.PricingType
   price?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
+export type ServiceListRelationFilter = {
+  every?: Prisma.ServiceWhereInput
+  some?: Prisma.ServiceWhereInput
+  none?: Prisma.ServiceWhereInput
+}
+
+export type ServiceOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
+}
+
+export type ServiceAdminIdNameCompoundUniqueInput = {
+  adminId: number
+  name: string
+}
+
 export type ServiceCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  adminId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   pricingType?: Prisma.SortOrder
   price?: Prisma.SortOrder
@@ -335,11 +377,13 @@ export type ServiceCountOrderByAggregateInput = {
 
 export type ServiceAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  adminId?: Prisma.SortOrder
   price?: Prisma.SortOrder
 }
 
 export type ServiceMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  adminId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   pricingType?: Prisma.SortOrder
   price?: Prisma.SortOrder
@@ -348,6 +392,7 @@ export type ServiceMaxOrderByAggregateInput = {
 
 export type ServiceMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  adminId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   pricingType?: Prisma.SortOrder
   price?: Prisma.SortOrder
@@ -356,12 +401,55 @@ export type ServiceMinOrderByAggregateInput = {
 
 export type ServiceSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  adminId?: Prisma.SortOrder
   price?: Prisma.SortOrder
 }
 
 export type ServiceScalarRelationFilter = {
   is?: Prisma.ServiceWhereInput
   isNot?: Prisma.ServiceWhereInput
+}
+
+export type ServiceCreateNestedManyWithoutAdminInput = {
+  create?: Prisma.XOR<Prisma.ServiceCreateWithoutAdminInput, Prisma.ServiceUncheckedCreateWithoutAdminInput> | Prisma.ServiceCreateWithoutAdminInput[] | Prisma.ServiceUncheckedCreateWithoutAdminInput[]
+  connectOrCreate?: Prisma.ServiceCreateOrConnectWithoutAdminInput | Prisma.ServiceCreateOrConnectWithoutAdminInput[]
+  createMany?: Prisma.ServiceCreateManyAdminInputEnvelope
+  connect?: Prisma.ServiceWhereUniqueInput | Prisma.ServiceWhereUniqueInput[]
+}
+
+export type ServiceUncheckedCreateNestedManyWithoutAdminInput = {
+  create?: Prisma.XOR<Prisma.ServiceCreateWithoutAdminInput, Prisma.ServiceUncheckedCreateWithoutAdminInput> | Prisma.ServiceCreateWithoutAdminInput[] | Prisma.ServiceUncheckedCreateWithoutAdminInput[]
+  connectOrCreate?: Prisma.ServiceCreateOrConnectWithoutAdminInput | Prisma.ServiceCreateOrConnectWithoutAdminInput[]
+  createMany?: Prisma.ServiceCreateManyAdminInputEnvelope
+  connect?: Prisma.ServiceWhereUniqueInput | Prisma.ServiceWhereUniqueInput[]
+}
+
+export type ServiceUpdateManyWithoutAdminNestedInput = {
+  create?: Prisma.XOR<Prisma.ServiceCreateWithoutAdminInput, Prisma.ServiceUncheckedCreateWithoutAdminInput> | Prisma.ServiceCreateWithoutAdminInput[] | Prisma.ServiceUncheckedCreateWithoutAdminInput[]
+  connectOrCreate?: Prisma.ServiceCreateOrConnectWithoutAdminInput | Prisma.ServiceCreateOrConnectWithoutAdminInput[]
+  upsert?: Prisma.ServiceUpsertWithWhereUniqueWithoutAdminInput | Prisma.ServiceUpsertWithWhereUniqueWithoutAdminInput[]
+  createMany?: Prisma.ServiceCreateManyAdminInputEnvelope
+  set?: Prisma.ServiceWhereUniqueInput | Prisma.ServiceWhereUniqueInput[]
+  disconnect?: Prisma.ServiceWhereUniqueInput | Prisma.ServiceWhereUniqueInput[]
+  delete?: Prisma.ServiceWhereUniqueInput | Prisma.ServiceWhereUniqueInput[]
+  connect?: Prisma.ServiceWhereUniqueInput | Prisma.ServiceWhereUniqueInput[]
+  update?: Prisma.ServiceUpdateWithWhereUniqueWithoutAdminInput | Prisma.ServiceUpdateWithWhereUniqueWithoutAdminInput[]
+  updateMany?: Prisma.ServiceUpdateManyWithWhereWithoutAdminInput | Prisma.ServiceUpdateManyWithWhereWithoutAdminInput[]
+  deleteMany?: Prisma.ServiceScalarWhereInput | Prisma.ServiceScalarWhereInput[]
+}
+
+export type ServiceUncheckedUpdateManyWithoutAdminNestedInput = {
+  create?: Prisma.XOR<Prisma.ServiceCreateWithoutAdminInput, Prisma.ServiceUncheckedCreateWithoutAdminInput> | Prisma.ServiceCreateWithoutAdminInput[] | Prisma.ServiceUncheckedCreateWithoutAdminInput[]
+  connectOrCreate?: Prisma.ServiceCreateOrConnectWithoutAdminInput | Prisma.ServiceCreateOrConnectWithoutAdminInput[]
+  upsert?: Prisma.ServiceUpsertWithWhereUniqueWithoutAdminInput | Prisma.ServiceUpsertWithWhereUniqueWithoutAdminInput[]
+  createMany?: Prisma.ServiceCreateManyAdminInputEnvelope
+  set?: Prisma.ServiceWhereUniqueInput | Prisma.ServiceWhereUniqueInput[]
+  disconnect?: Prisma.ServiceWhereUniqueInput | Prisma.ServiceWhereUniqueInput[]
+  delete?: Prisma.ServiceWhereUniqueInput | Prisma.ServiceWhereUniqueInput[]
+  connect?: Prisma.ServiceWhereUniqueInput | Prisma.ServiceWhereUniqueInput[]
+  update?: Prisma.ServiceUpdateWithWhereUniqueWithoutAdminInput | Prisma.ServiceUpdateWithWhereUniqueWithoutAdminInput[]
+  updateMany?: Prisma.ServiceUpdateManyWithWhereWithoutAdminInput | Prisma.ServiceUpdateManyWithWhereWithoutAdminInput[]
+  deleteMany?: Prisma.ServiceScalarWhereInput | Prisma.ServiceScalarWhereInput[]
 }
 
 export type EnumPricingTypeFieldUpdateOperationsInput = {
@@ -382,15 +470,72 @@ export type ServiceUpdateOneRequiredWithoutItemsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ServiceUpdateToOneWithWhereWithoutItemsInput, Prisma.ServiceUpdateWithoutItemsInput>, Prisma.ServiceUncheckedUpdateWithoutItemsInput>
 }
 
+export type ServiceCreateWithoutAdminInput = {
+  name: string
+  pricingType: $Enums.PricingType
+  price: number
+  isActive?: boolean
+  items?: Prisma.BookingItemCreateNestedManyWithoutServiceInput
+}
+
+export type ServiceUncheckedCreateWithoutAdminInput = {
+  id?: number
+  name: string
+  pricingType: $Enums.PricingType
+  price: number
+  isActive?: boolean
+  items?: Prisma.BookingItemUncheckedCreateNestedManyWithoutServiceInput
+}
+
+export type ServiceCreateOrConnectWithoutAdminInput = {
+  where: Prisma.ServiceWhereUniqueInput
+  create: Prisma.XOR<Prisma.ServiceCreateWithoutAdminInput, Prisma.ServiceUncheckedCreateWithoutAdminInput>
+}
+
+export type ServiceCreateManyAdminInputEnvelope = {
+  data: Prisma.ServiceCreateManyAdminInput | Prisma.ServiceCreateManyAdminInput[]
+  skipDuplicates?: boolean
+}
+
+export type ServiceUpsertWithWhereUniqueWithoutAdminInput = {
+  where: Prisma.ServiceWhereUniqueInput
+  update: Prisma.XOR<Prisma.ServiceUpdateWithoutAdminInput, Prisma.ServiceUncheckedUpdateWithoutAdminInput>
+  create: Prisma.XOR<Prisma.ServiceCreateWithoutAdminInput, Prisma.ServiceUncheckedCreateWithoutAdminInput>
+}
+
+export type ServiceUpdateWithWhereUniqueWithoutAdminInput = {
+  where: Prisma.ServiceWhereUniqueInput
+  data: Prisma.XOR<Prisma.ServiceUpdateWithoutAdminInput, Prisma.ServiceUncheckedUpdateWithoutAdminInput>
+}
+
+export type ServiceUpdateManyWithWhereWithoutAdminInput = {
+  where: Prisma.ServiceScalarWhereInput
+  data: Prisma.XOR<Prisma.ServiceUpdateManyMutationInput, Prisma.ServiceUncheckedUpdateManyWithoutAdminInput>
+}
+
+export type ServiceScalarWhereInput = {
+  AND?: Prisma.ServiceScalarWhereInput | Prisma.ServiceScalarWhereInput[]
+  OR?: Prisma.ServiceScalarWhereInput[]
+  NOT?: Prisma.ServiceScalarWhereInput | Prisma.ServiceScalarWhereInput[]
+  id?: Prisma.IntFilter<"Service"> | number
+  adminId?: Prisma.IntFilter<"Service"> | number
+  name?: Prisma.StringFilter<"Service"> | string
+  pricingType?: Prisma.EnumPricingTypeFilter<"Service"> | $Enums.PricingType
+  price?: Prisma.IntFilter<"Service"> | number
+  isActive?: Prisma.BoolFilter<"Service"> | boolean
+}
+
 export type ServiceCreateWithoutItemsInput = {
   name: string
   pricingType: $Enums.PricingType
   price: number
   isActive?: boolean
+  admin: Prisma.AdminCreateNestedOneWithoutServicesInput
 }
 
 export type ServiceUncheckedCreateWithoutItemsInput = {
   id?: number
+  adminId: number
   name: string
   pricingType: $Enums.PricingType
   price: number
@@ -418,9 +563,44 @@ export type ServiceUpdateWithoutItemsInput = {
   pricingType?: Prisma.EnumPricingTypeFieldUpdateOperationsInput | $Enums.PricingType
   price?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  admin?: Prisma.AdminUpdateOneRequiredWithoutServicesNestedInput
 }
 
 export type ServiceUncheckedUpdateWithoutItemsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  adminId?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  pricingType?: Prisma.EnumPricingTypeFieldUpdateOperationsInput | $Enums.PricingType
+  price?: Prisma.IntFieldUpdateOperationsInput | number
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+}
+
+export type ServiceCreateManyAdminInput = {
+  id?: number
+  name: string
+  pricingType: $Enums.PricingType
+  price: number
+  isActive?: boolean
+}
+
+export type ServiceUpdateWithoutAdminInput = {
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  pricingType?: Prisma.EnumPricingTypeFieldUpdateOperationsInput | $Enums.PricingType
+  price?: Prisma.IntFieldUpdateOperationsInput | number
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  items?: Prisma.BookingItemUpdateManyWithoutServiceNestedInput
+}
+
+export type ServiceUncheckedUpdateWithoutAdminInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  pricingType?: Prisma.EnumPricingTypeFieldUpdateOperationsInput | $Enums.PricingType
+  price?: Prisma.IntFieldUpdateOperationsInput | number
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  items?: Prisma.BookingItemUncheckedUpdateManyWithoutServiceNestedInput
+}
+
+export type ServiceUncheckedUpdateManyWithoutAdminInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
   pricingType?: Prisma.EnumPricingTypeFieldUpdateOperationsInput | $Enums.PricingType
@@ -461,53 +641,67 @@ export type ServiceCountOutputTypeCountItemsArgs<ExtArgs extends runtime.Types.E
 
 export type ServiceSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  adminId?: boolean
   name?: boolean
   pricingType?: boolean
   price?: boolean
   isActive?: boolean
+  admin?: boolean | Prisma.AdminDefaultArgs<ExtArgs>
   items?: boolean | Prisma.Service$itemsArgs<ExtArgs>
   _count?: boolean | Prisma.ServiceCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["service"]>
 
 export type ServiceSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  adminId?: boolean
   name?: boolean
   pricingType?: boolean
   price?: boolean
   isActive?: boolean
+  admin?: boolean | Prisma.AdminDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["service"]>
 
 export type ServiceSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  adminId?: boolean
   name?: boolean
   pricingType?: boolean
   price?: boolean
   isActive?: boolean
+  admin?: boolean | Prisma.AdminDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["service"]>
 
 export type ServiceSelectScalar = {
   id?: boolean
+  adminId?: boolean
   name?: boolean
   pricingType?: boolean
   price?: boolean
   isActive?: boolean
 }
 
-export type ServiceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "pricingType" | "price" | "isActive", ExtArgs["result"]["service"]>
+export type ServiceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "adminId" | "name" | "pricingType" | "price" | "isActive", ExtArgs["result"]["service"]>
 export type ServiceInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  admin?: boolean | Prisma.AdminDefaultArgs<ExtArgs>
   items?: boolean | Prisma.Service$itemsArgs<ExtArgs>
   _count?: boolean | Prisma.ServiceCountOutputTypeDefaultArgs<ExtArgs>
 }
-export type ServiceIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
-export type ServiceIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
+export type ServiceIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  admin?: boolean | Prisma.AdminDefaultArgs<ExtArgs>
+}
+export type ServiceIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  admin?: boolean | Prisma.AdminDefaultArgs<ExtArgs>
+}
 
 export type $ServicePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Service"
   objects: {
+    admin: Prisma.$AdminPayload<ExtArgs>
     items: Prisma.$BookingItemPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
+    adminId: number
     name: string
     pricingType: $Enums.PricingType
     price: number
@@ -906,6 +1100,7 @@ readonly fields: ServiceFieldRefs;
  */
 export interface Prisma__ServiceClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  admin<T extends Prisma.AdminDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AdminDefaultArgs<ExtArgs>>): Prisma.Prisma__AdminClient<runtime.Types.Result.GetResult<Prisma.$AdminPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   items<T extends Prisma.Service$itemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Service$itemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BookingItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -937,6 +1132,7 @@ export interface Prisma__ServiceClient<T, Null = never, ExtArgs extends runtime.
  */
 export interface ServiceFieldRefs {
   readonly id: Prisma.FieldRef<"Service", 'Int'>
+  readonly adminId: Prisma.FieldRef<"Service", 'Int'>
   readonly name: Prisma.FieldRef<"Service", 'String'>
   readonly pricingType: Prisma.FieldRef<"Service", 'PricingType'>
   readonly price: Prisma.FieldRef<"Service", 'Int'>
@@ -1195,6 +1391,10 @@ export type ServiceCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensi
    */
   data: Prisma.ServiceCreateManyInput | Prisma.ServiceCreateManyInput[]
   skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ServiceIncludeCreateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1265,6 +1465,10 @@ export type ServiceUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensi
    * Limit how many Services to update.
    */
   limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ServiceIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**

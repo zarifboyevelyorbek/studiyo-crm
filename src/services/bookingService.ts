@@ -14,12 +14,14 @@ export type BookingStatusValue =
 // Ketma-ket bronlar (biri 17:00 da tugab, ikkinchisi 17:00 da boshlansa) to'qnashuv emas.
 export async function findConflict(
   db: Db,
+  adminId: number,
   startAt: Date,
   endAt: Date,
   excludeId?: number,
 ) {
   return db.booking.findFirst({
     where: {
+      adminId,
       status: { in: ["PENDING", "CONFIRMED"] },
       startAt: { lt: endAt },
       endAt: { gt: startAt },
@@ -52,7 +54,7 @@ export interface CreateBookingInput {
   note?: string;
 }
 
-export async function createBooking(input: CreateBookingInput) {
+export async function createBooking(adminId: number, input: CreateBookingInput) {
   if (input.endAt <= input.startAt) {
     throw new HttpError(400, "Tugash vaqti boshlanish vaqtidan keyin bo'lishi kerak");
   }
@@ -67,12 +69,12 @@ export async function createBooking(input: CreateBookingInput) {
     // Bir vaqtda kelgan ikki so'rov navbat bilan bajarilsin (to'qnashuv chiqmasligi uchun)
     await tx.$executeRaw`SELECT pg_advisory_xact_lock(4242)`;
 
-    const client = await tx.client.findUnique({ where: { id: input.clientId } });
+    const client = await tx.client.findFirst({ where: { id: input.clientId, adminId } });
     if (!client) throw new HttpError(404, "Mijoz topilmadi");
 
     const ids = [...new Set(input.items.map((i) => i.serviceId))];
     const services = await tx.service.findMany({
-      where: { id: { in: ids }, isActive: true },
+      where: { id: { in: ids }, adminId, isActive: true },
     });
     if (services.length !== ids.length) {
       throw new HttpError(400, "Xizmatlardan biri topilmadi yoki faol emas");
@@ -96,12 +98,13 @@ export async function createBooking(input: CreateBookingInput) {
     }
 
     if (!input.allowOverlap) {
-      const conflict = await findConflict(tx, input.startAt, input.endAt);
+      const conflict = await findConflict(tx, adminId, input.startAt, input.endAt);
       if (conflict) throw conflictError(conflict);
     }
 
     return tx.booking.create({
       data: {
+        adminId,
         clientId: input.clientId,
         startAt: input.startAt,
         endAt: input.endAt,
@@ -120,11 +123,11 @@ export async function createBooking(input: CreateBookingInput) {
   });
 }
 
-export async function changeStatus(id: number, status: BookingStatusValue) {
+export async function changeStatus(adminId: number, id: number, status: BookingStatusValue) {
   return prisma.$transaction(async (tx) => {
     await tx.$executeRaw`SELECT pg_advisory_xact_lock(4242)`;
 
-    const booking = await tx.booking.findUnique({ where: { id } });
+    const booking = await tx.booking.findFirst({ where: { id, adminId } });
     if (!booking) throw new HttpError(404, "Bron topilmadi");
 
     const wasActive = booking.status === "PENDING" || booking.status === "CONFIRMED";
@@ -132,7 +135,7 @@ export async function changeStatus(id: number, status: BookingStatusValue) {
 
     // Bekor qilingan bronni qayta tiklasak, vaqt band bo'lib qolgan bo'lishi mumkin
     if (!wasActive && willBeActive && !booking.allowOverlap) {
-      const conflict = await findConflict(tx, booking.startAt, booking.endAt, id);
+      const conflict = await findConflict(tx, adminId, booking.startAt, booking.endAt, id);
       if (conflict) throw conflictError(conflict);
     }
 
@@ -148,7 +151,7 @@ export interface RescheduleInput {
 }
 
 // Bronni boshqa vaqtga ko'chiradi. Soatbay xizmat narxi yangi davomiylikka qarab qayta hisoblanadi.
-export async function rescheduleBooking(id: number, input: RescheduleInput) {
+export async function rescheduleBooking(adminId: number, id: number, input: RescheduleInput) {
   if (input.endAt <= input.startAt) {
     throw new HttpError(400, "Tugash vaqti boshlanish vaqtidan keyin bo'lishi kerak");
   }
@@ -160,8 +163,8 @@ export async function rescheduleBooking(id: number, input: RescheduleInput) {
   return prisma.$transaction(async (tx) => {
     await tx.$executeRaw`SELECT pg_advisory_xact_lock(4242)`;
 
-    const booking = await tx.booking.findUnique({
-      where: { id },
+    const booking = await tx.booking.findFirst({
+      where: { id, adminId },
       include: { items: { include: { service: { select: { pricingType: true } } } } },
     });
     if (!booking) throw new HttpError(404, "Bron topilmadi");
@@ -171,7 +174,7 @@ export async function rescheduleBooking(id: number, input: RescheduleInput) {
 
     const allowOverlap = input.allowOverlap;
     if (!allowOverlap) {
-      const conflict = await findConflict(tx, input.startAt, input.endAt, id);
+      const conflict = await findConflict(tx, adminId, input.startAt, input.endAt, id);
       if (conflict) throw conflictError(conflict);
     }
 

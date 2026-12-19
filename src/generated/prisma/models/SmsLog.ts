@@ -28,6 +28,7 @@ export type AggregateSmsLog = {
 
 export type SmsLogAvgAggregateOutputType = {
   id: number | null
+  adminId: number | null
   clientId: number | null
   bookingId: number | null
   attempts: number | null
@@ -35,6 +36,7 @@ export type SmsLogAvgAggregateOutputType = {
 
 export type SmsLogSumAggregateOutputType = {
   id: number | null
+  adminId: number | null
   clientId: number | null
   bookingId: number | null
   attempts: number | null
@@ -42,6 +44,7 @@ export type SmsLogSumAggregateOutputType = {
 
 export type SmsLogMinAggregateOutputType = {
   id: number | null
+  adminId: number | null
   clientId: number | null
   bookingId: number | null
   type: $Enums.SmsType | null
@@ -57,6 +60,7 @@ export type SmsLogMinAggregateOutputType = {
 
 export type SmsLogMaxAggregateOutputType = {
   id: number | null
+  adminId: number | null
   clientId: number | null
   bookingId: number | null
   type: $Enums.SmsType | null
@@ -72,6 +76,7 @@ export type SmsLogMaxAggregateOutputType = {
 
 export type SmsLogCountAggregateOutputType = {
   id: number
+  adminId: number
   clientId: number
   bookingId: number
   type: number
@@ -89,6 +94,7 @@ export type SmsLogCountAggregateOutputType = {
 
 export type SmsLogAvgAggregateInputType = {
   id?: true
+  adminId?: true
   clientId?: true
   bookingId?: true
   attempts?: true
@@ -96,6 +102,7 @@ export type SmsLogAvgAggregateInputType = {
 
 export type SmsLogSumAggregateInputType = {
   id?: true
+  adminId?: true
   clientId?: true
   bookingId?: true
   attempts?: true
@@ -103,6 +110,7 @@ export type SmsLogSumAggregateInputType = {
 
 export type SmsLogMinAggregateInputType = {
   id?: true
+  adminId?: true
   clientId?: true
   bookingId?: true
   type?: true
@@ -118,6 +126,7 @@ export type SmsLogMinAggregateInputType = {
 
 export type SmsLogMaxAggregateInputType = {
   id?: true
+  adminId?: true
   clientId?: true
   bookingId?: true
   type?: true
@@ -133,6 +142,7 @@ export type SmsLogMaxAggregateInputType = {
 
 export type SmsLogCountAggregateInputType = {
   id?: true
+  adminId?: true
   clientId?: true
   bookingId?: true
   type?: true
@@ -235,6 +245,7 @@ export type SmsLogGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalA
 
 export type SmsLogGroupByOutputType = {
   id: number
+  adminId: number
   clientId: number
   bookingId: number | null
   type: $Enums.SmsType
@@ -273,6 +284,7 @@ export type SmsLogWhereInput = {
   OR?: Prisma.SmsLogWhereInput[]
   NOT?: Prisma.SmsLogWhereInput | Prisma.SmsLogWhereInput[]
   id?: Prisma.IntFilter<"SmsLog"> | number
+  adminId?: Prisma.IntFilter<"SmsLog"> | number
   clientId?: Prisma.IntFilter<"SmsLog"> | number
   bookingId?: Prisma.IntNullableFilter<"SmsLog"> | number | null
   type?: Prisma.EnumSmsTypeFilter<"SmsLog"> | $Enums.SmsType
@@ -284,12 +296,14 @@ export type SmsLogWhereInput = {
   scheduledAt?: Prisma.DateTimeFilter<"SmsLog"> | Date | string
   sentAt?: Prisma.DateTimeNullableFilter<"SmsLog"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"SmsLog"> | Date | string
+  admin?: Prisma.XOR<Prisma.AdminScalarRelationFilter, Prisma.AdminWhereInput>
   client?: Prisma.XOR<Prisma.ClientScalarRelationFilter, Prisma.ClientWhereInput>
   booking?: Prisma.XOR<Prisma.BookingNullableScalarRelationFilter, Prisma.BookingWhereInput> | null
 }
 
 export type SmsLogOrderByWithRelationInput = {
   id?: Prisma.SortOrder
+  adminId?: Prisma.SortOrder
   clientId?: Prisma.SortOrder
   bookingId?: Prisma.SortOrderInput | Prisma.SortOrder
   type?: Prisma.SortOrder
@@ -301,6 +315,7 @@ export type SmsLogOrderByWithRelationInput = {
   scheduledAt?: Prisma.SortOrder
   sentAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  admin?: Prisma.AdminOrderByWithRelationInput
   client?: Prisma.ClientOrderByWithRelationInput
   booking?: Prisma.BookingOrderByWithRelationInput
 }
@@ -310,6 +325,7 @@ export type SmsLogWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.SmsLogWhereInput | Prisma.SmsLogWhereInput[]
   OR?: Prisma.SmsLogWhereInput[]
   NOT?: Prisma.SmsLogWhereInput | Prisma.SmsLogWhereInput[]
+  adminId?: Prisma.IntFilter<"SmsLog"> | number
   clientId?: Prisma.IntFilter<"SmsLog"> | number
   bookingId?: Prisma.IntNullableFilter<"SmsLog"> | number | null
   type?: Prisma.EnumSmsTypeFilter<"SmsLog"> | $Enums.SmsType
@@ -321,12 +337,14 @@ export type SmsLogWhereUniqueInput = Prisma.AtLeast<{
   scheduledAt?: Prisma.DateTimeFilter<"SmsLog"> | Date | string
   sentAt?: Prisma.DateTimeNullableFilter<"SmsLog"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"SmsLog"> | Date | string
+  admin?: Prisma.XOR<Prisma.AdminScalarRelationFilter, Prisma.AdminWhereInput>
   client?: Prisma.XOR<Prisma.ClientScalarRelationFilter, Prisma.ClientWhereInput>
   booking?: Prisma.XOR<Prisma.BookingNullableScalarRelationFilter, Prisma.BookingWhereInput> | null
 }, "id">
 
 export type SmsLogOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
+  adminId?: Prisma.SortOrder
   clientId?: Prisma.SortOrder
   bookingId?: Prisma.SortOrderInput | Prisma.SortOrder
   type?: Prisma.SortOrder
@@ -350,6 +368,7 @@ export type SmsLogScalarWhereWithAggregatesInput = {
   OR?: Prisma.SmsLogScalarWhereWithAggregatesInput[]
   NOT?: Prisma.SmsLogScalarWhereWithAggregatesInput | Prisma.SmsLogScalarWhereWithAggregatesInput[]
   id?: Prisma.IntWithAggregatesFilter<"SmsLog"> | number
+  adminId?: Prisma.IntWithAggregatesFilter<"SmsLog"> | number
   clientId?: Prisma.IntWithAggregatesFilter<"SmsLog"> | number
   bookingId?: Prisma.IntNullableWithAggregatesFilter<"SmsLog"> | number | null
   type?: Prisma.EnumSmsTypeWithAggregatesFilter<"SmsLog"> | $Enums.SmsType
@@ -373,12 +392,14 @@ export type SmsLogCreateInput = {
   scheduledAt: Date | string
   sentAt?: Date | string | null
   createdAt?: Date | string
+  admin: Prisma.AdminCreateNestedOneWithoutSmsLogsInput
   client: Prisma.ClientCreateNestedOneWithoutSmsLogsInput
   booking?: Prisma.BookingCreateNestedOneWithoutSmsLogsInput
 }
 
 export type SmsLogUncheckedCreateInput = {
   id?: number
+  adminId: number
   clientId: number
   bookingId?: number | null
   type: $Enums.SmsType
@@ -402,12 +423,14 @@ export type SmsLogUpdateInput = {
   scheduledAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  admin?: Prisma.AdminUpdateOneRequiredWithoutSmsLogsNestedInput
   client?: Prisma.ClientUpdateOneRequiredWithoutSmsLogsNestedInput
   booking?: Prisma.BookingUpdateOneWithoutSmsLogsNestedInput
 }
 
 export type SmsLogUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
+  adminId?: Prisma.IntFieldUpdateOperationsInput | number
   clientId?: Prisma.IntFieldUpdateOperationsInput | number
   bookingId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   type?: Prisma.EnumSmsTypeFieldUpdateOperationsInput | $Enums.SmsType
@@ -423,6 +446,7 @@ export type SmsLogUncheckedUpdateInput = {
 
 export type SmsLogCreateManyInput = {
   id?: number
+  adminId: number
   clientId: number
   bookingId?: number | null
   type: $Enums.SmsType
@@ -450,6 +474,7 @@ export type SmsLogUpdateManyMutationInput = {
 
 export type SmsLogUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
+  adminId?: Prisma.IntFieldUpdateOperationsInput | number
   clientId?: Prisma.IntFieldUpdateOperationsInput | number
   bookingId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   type?: Prisma.EnumSmsTypeFieldUpdateOperationsInput | $Enums.SmsType
@@ -475,6 +500,7 @@ export type SmsLogOrderByRelationAggregateInput = {
 
 export type SmsLogCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  adminId?: Prisma.SortOrder
   clientId?: Prisma.SortOrder
   bookingId?: Prisma.SortOrder
   type?: Prisma.SortOrder
@@ -490,6 +516,7 @@ export type SmsLogCountOrderByAggregateInput = {
 
 export type SmsLogAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  adminId?: Prisma.SortOrder
   clientId?: Prisma.SortOrder
   bookingId?: Prisma.SortOrder
   attempts?: Prisma.SortOrder
@@ -497,6 +524,7 @@ export type SmsLogAvgOrderByAggregateInput = {
 
 export type SmsLogMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  adminId?: Prisma.SortOrder
   clientId?: Prisma.SortOrder
   bookingId?: Prisma.SortOrder
   type?: Prisma.SortOrder
@@ -512,6 +540,7 @@ export type SmsLogMaxOrderByAggregateInput = {
 
 export type SmsLogMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  adminId?: Prisma.SortOrder
   clientId?: Prisma.SortOrder
   bookingId?: Prisma.SortOrder
   type?: Prisma.SortOrder
@@ -527,9 +556,52 @@ export type SmsLogMinOrderByAggregateInput = {
 
 export type SmsLogSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  adminId?: Prisma.SortOrder
   clientId?: Prisma.SortOrder
   bookingId?: Prisma.SortOrder
   attempts?: Prisma.SortOrder
+}
+
+export type SmsLogCreateNestedManyWithoutAdminInput = {
+  create?: Prisma.XOR<Prisma.SmsLogCreateWithoutAdminInput, Prisma.SmsLogUncheckedCreateWithoutAdminInput> | Prisma.SmsLogCreateWithoutAdminInput[] | Prisma.SmsLogUncheckedCreateWithoutAdminInput[]
+  connectOrCreate?: Prisma.SmsLogCreateOrConnectWithoutAdminInput | Prisma.SmsLogCreateOrConnectWithoutAdminInput[]
+  createMany?: Prisma.SmsLogCreateManyAdminInputEnvelope
+  connect?: Prisma.SmsLogWhereUniqueInput | Prisma.SmsLogWhereUniqueInput[]
+}
+
+export type SmsLogUncheckedCreateNestedManyWithoutAdminInput = {
+  create?: Prisma.XOR<Prisma.SmsLogCreateWithoutAdminInput, Prisma.SmsLogUncheckedCreateWithoutAdminInput> | Prisma.SmsLogCreateWithoutAdminInput[] | Prisma.SmsLogUncheckedCreateWithoutAdminInput[]
+  connectOrCreate?: Prisma.SmsLogCreateOrConnectWithoutAdminInput | Prisma.SmsLogCreateOrConnectWithoutAdminInput[]
+  createMany?: Prisma.SmsLogCreateManyAdminInputEnvelope
+  connect?: Prisma.SmsLogWhereUniqueInput | Prisma.SmsLogWhereUniqueInput[]
+}
+
+export type SmsLogUpdateManyWithoutAdminNestedInput = {
+  create?: Prisma.XOR<Prisma.SmsLogCreateWithoutAdminInput, Prisma.SmsLogUncheckedCreateWithoutAdminInput> | Prisma.SmsLogCreateWithoutAdminInput[] | Prisma.SmsLogUncheckedCreateWithoutAdminInput[]
+  connectOrCreate?: Prisma.SmsLogCreateOrConnectWithoutAdminInput | Prisma.SmsLogCreateOrConnectWithoutAdminInput[]
+  upsert?: Prisma.SmsLogUpsertWithWhereUniqueWithoutAdminInput | Prisma.SmsLogUpsertWithWhereUniqueWithoutAdminInput[]
+  createMany?: Prisma.SmsLogCreateManyAdminInputEnvelope
+  set?: Prisma.SmsLogWhereUniqueInput | Prisma.SmsLogWhereUniqueInput[]
+  disconnect?: Prisma.SmsLogWhereUniqueInput | Prisma.SmsLogWhereUniqueInput[]
+  delete?: Prisma.SmsLogWhereUniqueInput | Prisma.SmsLogWhereUniqueInput[]
+  connect?: Prisma.SmsLogWhereUniqueInput | Prisma.SmsLogWhereUniqueInput[]
+  update?: Prisma.SmsLogUpdateWithWhereUniqueWithoutAdminInput | Prisma.SmsLogUpdateWithWhereUniqueWithoutAdminInput[]
+  updateMany?: Prisma.SmsLogUpdateManyWithWhereWithoutAdminInput | Prisma.SmsLogUpdateManyWithWhereWithoutAdminInput[]
+  deleteMany?: Prisma.SmsLogScalarWhereInput | Prisma.SmsLogScalarWhereInput[]
+}
+
+export type SmsLogUncheckedUpdateManyWithoutAdminNestedInput = {
+  create?: Prisma.XOR<Prisma.SmsLogCreateWithoutAdminInput, Prisma.SmsLogUncheckedCreateWithoutAdminInput> | Prisma.SmsLogCreateWithoutAdminInput[] | Prisma.SmsLogUncheckedCreateWithoutAdminInput[]
+  connectOrCreate?: Prisma.SmsLogCreateOrConnectWithoutAdminInput | Prisma.SmsLogCreateOrConnectWithoutAdminInput[]
+  upsert?: Prisma.SmsLogUpsertWithWhereUniqueWithoutAdminInput | Prisma.SmsLogUpsertWithWhereUniqueWithoutAdminInput[]
+  createMany?: Prisma.SmsLogCreateManyAdminInputEnvelope
+  set?: Prisma.SmsLogWhereUniqueInput | Prisma.SmsLogWhereUniqueInput[]
+  disconnect?: Prisma.SmsLogWhereUniqueInput | Prisma.SmsLogWhereUniqueInput[]
+  delete?: Prisma.SmsLogWhereUniqueInput | Prisma.SmsLogWhereUniqueInput[]
+  connect?: Prisma.SmsLogWhereUniqueInput | Prisma.SmsLogWhereUniqueInput[]
+  update?: Prisma.SmsLogUpdateWithWhereUniqueWithoutAdminInput | Prisma.SmsLogUpdateWithWhereUniqueWithoutAdminInput[]
+  updateMany?: Prisma.SmsLogUpdateManyWithWhereWithoutAdminInput | Prisma.SmsLogUpdateManyWithWhereWithoutAdminInput[]
+  deleteMany?: Prisma.SmsLogScalarWhereInput | Prisma.SmsLogScalarWhereInput[]
 }
 
 export type SmsLogCreateNestedManyWithoutClientInput = {
@@ -624,6 +696,80 @@ export type EnumSmsStatusFieldUpdateOperationsInput = {
   set?: $Enums.SmsStatus
 }
 
+export type SmsLogCreateWithoutAdminInput = {
+  type: $Enums.SmsType
+  phone: string
+  text: string
+  status?: $Enums.SmsStatus
+  error?: string | null
+  attempts?: number
+  scheduledAt: Date | string
+  sentAt?: Date | string | null
+  createdAt?: Date | string
+  client: Prisma.ClientCreateNestedOneWithoutSmsLogsInput
+  booking?: Prisma.BookingCreateNestedOneWithoutSmsLogsInput
+}
+
+export type SmsLogUncheckedCreateWithoutAdminInput = {
+  id?: number
+  clientId: number
+  bookingId?: number | null
+  type: $Enums.SmsType
+  phone: string
+  text: string
+  status?: $Enums.SmsStatus
+  error?: string | null
+  attempts?: number
+  scheduledAt: Date | string
+  sentAt?: Date | string | null
+  createdAt?: Date | string
+}
+
+export type SmsLogCreateOrConnectWithoutAdminInput = {
+  where: Prisma.SmsLogWhereUniqueInput
+  create: Prisma.XOR<Prisma.SmsLogCreateWithoutAdminInput, Prisma.SmsLogUncheckedCreateWithoutAdminInput>
+}
+
+export type SmsLogCreateManyAdminInputEnvelope = {
+  data: Prisma.SmsLogCreateManyAdminInput | Prisma.SmsLogCreateManyAdminInput[]
+  skipDuplicates?: boolean
+}
+
+export type SmsLogUpsertWithWhereUniqueWithoutAdminInput = {
+  where: Prisma.SmsLogWhereUniqueInput
+  update: Prisma.XOR<Prisma.SmsLogUpdateWithoutAdminInput, Prisma.SmsLogUncheckedUpdateWithoutAdminInput>
+  create: Prisma.XOR<Prisma.SmsLogCreateWithoutAdminInput, Prisma.SmsLogUncheckedCreateWithoutAdminInput>
+}
+
+export type SmsLogUpdateWithWhereUniqueWithoutAdminInput = {
+  where: Prisma.SmsLogWhereUniqueInput
+  data: Prisma.XOR<Prisma.SmsLogUpdateWithoutAdminInput, Prisma.SmsLogUncheckedUpdateWithoutAdminInput>
+}
+
+export type SmsLogUpdateManyWithWhereWithoutAdminInput = {
+  where: Prisma.SmsLogScalarWhereInput
+  data: Prisma.XOR<Prisma.SmsLogUpdateManyMutationInput, Prisma.SmsLogUncheckedUpdateManyWithoutAdminInput>
+}
+
+export type SmsLogScalarWhereInput = {
+  AND?: Prisma.SmsLogScalarWhereInput | Prisma.SmsLogScalarWhereInput[]
+  OR?: Prisma.SmsLogScalarWhereInput[]
+  NOT?: Prisma.SmsLogScalarWhereInput | Prisma.SmsLogScalarWhereInput[]
+  id?: Prisma.IntFilter<"SmsLog"> | number
+  adminId?: Prisma.IntFilter<"SmsLog"> | number
+  clientId?: Prisma.IntFilter<"SmsLog"> | number
+  bookingId?: Prisma.IntNullableFilter<"SmsLog"> | number | null
+  type?: Prisma.EnumSmsTypeFilter<"SmsLog"> | $Enums.SmsType
+  phone?: Prisma.StringFilter<"SmsLog"> | string
+  text?: Prisma.StringFilter<"SmsLog"> | string
+  status?: Prisma.EnumSmsStatusFilter<"SmsLog"> | $Enums.SmsStatus
+  error?: Prisma.StringNullableFilter<"SmsLog"> | string | null
+  attempts?: Prisma.IntFilter<"SmsLog"> | number
+  scheduledAt?: Prisma.DateTimeFilter<"SmsLog"> | Date | string
+  sentAt?: Prisma.DateTimeNullableFilter<"SmsLog"> | Date | string | null
+  createdAt?: Prisma.DateTimeFilter<"SmsLog"> | Date | string
+}
+
 export type SmsLogCreateWithoutClientInput = {
   type: $Enums.SmsType
   phone: string
@@ -634,11 +780,13 @@ export type SmsLogCreateWithoutClientInput = {
   scheduledAt: Date | string
   sentAt?: Date | string | null
   createdAt?: Date | string
+  admin: Prisma.AdminCreateNestedOneWithoutSmsLogsInput
   booking?: Prisma.BookingCreateNestedOneWithoutSmsLogsInput
 }
 
 export type SmsLogUncheckedCreateWithoutClientInput = {
   id?: number
+  adminId: number
   bookingId?: number | null
   type: $Enums.SmsType
   phone: string
@@ -677,24 +825,6 @@ export type SmsLogUpdateManyWithWhereWithoutClientInput = {
   data: Prisma.XOR<Prisma.SmsLogUpdateManyMutationInput, Prisma.SmsLogUncheckedUpdateManyWithoutClientInput>
 }
 
-export type SmsLogScalarWhereInput = {
-  AND?: Prisma.SmsLogScalarWhereInput | Prisma.SmsLogScalarWhereInput[]
-  OR?: Prisma.SmsLogScalarWhereInput[]
-  NOT?: Prisma.SmsLogScalarWhereInput | Prisma.SmsLogScalarWhereInput[]
-  id?: Prisma.IntFilter<"SmsLog"> | number
-  clientId?: Prisma.IntFilter<"SmsLog"> | number
-  bookingId?: Prisma.IntNullableFilter<"SmsLog"> | number | null
-  type?: Prisma.EnumSmsTypeFilter<"SmsLog"> | $Enums.SmsType
-  phone?: Prisma.StringFilter<"SmsLog"> | string
-  text?: Prisma.StringFilter<"SmsLog"> | string
-  status?: Prisma.EnumSmsStatusFilter<"SmsLog"> | $Enums.SmsStatus
-  error?: Prisma.StringNullableFilter<"SmsLog"> | string | null
-  attempts?: Prisma.IntFilter<"SmsLog"> | number
-  scheduledAt?: Prisma.DateTimeFilter<"SmsLog"> | Date | string
-  sentAt?: Prisma.DateTimeNullableFilter<"SmsLog"> | Date | string | null
-  createdAt?: Prisma.DateTimeFilter<"SmsLog"> | Date | string
-}
-
 export type SmsLogCreateWithoutBookingInput = {
   type: $Enums.SmsType
   phone: string
@@ -705,11 +835,13 @@ export type SmsLogCreateWithoutBookingInput = {
   scheduledAt: Date | string
   sentAt?: Date | string | null
   createdAt?: Date | string
+  admin: Prisma.AdminCreateNestedOneWithoutSmsLogsInput
   client: Prisma.ClientCreateNestedOneWithoutSmsLogsInput
 }
 
 export type SmsLogUncheckedCreateWithoutBookingInput = {
   id?: number
+  adminId: number
   clientId: number
   type: $Enums.SmsType
   phone: string
@@ -748,8 +880,68 @@ export type SmsLogUpdateManyWithWhereWithoutBookingInput = {
   data: Prisma.XOR<Prisma.SmsLogUpdateManyMutationInput, Prisma.SmsLogUncheckedUpdateManyWithoutBookingInput>
 }
 
+export type SmsLogCreateManyAdminInput = {
+  id?: number
+  clientId: number
+  bookingId?: number | null
+  type: $Enums.SmsType
+  phone: string
+  text: string
+  status?: $Enums.SmsStatus
+  error?: string | null
+  attempts?: number
+  scheduledAt: Date | string
+  sentAt?: Date | string | null
+  createdAt?: Date | string
+}
+
+export type SmsLogUpdateWithoutAdminInput = {
+  type?: Prisma.EnumSmsTypeFieldUpdateOperationsInput | $Enums.SmsType
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  text?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumSmsStatusFieldUpdateOperationsInput | $Enums.SmsStatus
+  error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attempts?: Prisma.IntFieldUpdateOperationsInput | number
+  scheduledAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  client?: Prisma.ClientUpdateOneRequiredWithoutSmsLogsNestedInput
+  booking?: Prisma.BookingUpdateOneWithoutSmsLogsNestedInput
+}
+
+export type SmsLogUncheckedUpdateWithoutAdminInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  clientId?: Prisma.IntFieldUpdateOperationsInput | number
+  bookingId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  type?: Prisma.EnumSmsTypeFieldUpdateOperationsInput | $Enums.SmsType
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  text?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumSmsStatusFieldUpdateOperationsInput | $Enums.SmsStatus
+  error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attempts?: Prisma.IntFieldUpdateOperationsInput | number
+  scheduledAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type SmsLogUncheckedUpdateManyWithoutAdminInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  clientId?: Prisma.IntFieldUpdateOperationsInput | number
+  bookingId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  type?: Prisma.EnumSmsTypeFieldUpdateOperationsInput | $Enums.SmsType
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  text?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumSmsStatusFieldUpdateOperationsInput | $Enums.SmsStatus
+  error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attempts?: Prisma.IntFieldUpdateOperationsInput | number
+  scheduledAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
 export type SmsLogCreateManyClientInput = {
   id?: number
+  adminId: number
   bookingId?: number | null
   type: $Enums.SmsType
   phone: string
@@ -772,11 +964,13 @@ export type SmsLogUpdateWithoutClientInput = {
   scheduledAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  admin?: Prisma.AdminUpdateOneRequiredWithoutSmsLogsNestedInput
   booking?: Prisma.BookingUpdateOneWithoutSmsLogsNestedInput
 }
 
 export type SmsLogUncheckedUpdateWithoutClientInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
+  adminId?: Prisma.IntFieldUpdateOperationsInput | number
   bookingId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   type?: Prisma.EnumSmsTypeFieldUpdateOperationsInput | $Enums.SmsType
   phone?: Prisma.StringFieldUpdateOperationsInput | string
@@ -791,6 +985,7 @@ export type SmsLogUncheckedUpdateWithoutClientInput = {
 
 export type SmsLogUncheckedUpdateManyWithoutClientInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
+  adminId?: Prisma.IntFieldUpdateOperationsInput | number
   bookingId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   type?: Prisma.EnumSmsTypeFieldUpdateOperationsInput | $Enums.SmsType
   phone?: Prisma.StringFieldUpdateOperationsInput | string
@@ -805,6 +1000,7 @@ export type SmsLogUncheckedUpdateManyWithoutClientInput = {
 
 export type SmsLogCreateManyBookingInput = {
   id?: number
+  adminId: number
   clientId: number
   type: $Enums.SmsType
   phone: string
@@ -827,11 +1023,13 @@ export type SmsLogUpdateWithoutBookingInput = {
   scheduledAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  admin?: Prisma.AdminUpdateOneRequiredWithoutSmsLogsNestedInput
   client?: Prisma.ClientUpdateOneRequiredWithoutSmsLogsNestedInput
 }
 
 export type SmsLogUncheckedUpdateWithoutBookingInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
+  adminId?: Prisma.IntFieldUpdateOperationsInput | number
   clientId?: Prisma.IntFieldUpdateOperationsInput | number
   type?: Prisma.EnumSmsTypeFieldUpdateOperationsInput | $Enums.SmsType
   phone?: Prisma.StringFieldUpdateOperationsInput | string
@@ -846,6 +1044,7 @@ export type SmsLogUncheckedUpdateWithoutBookingInput = {
 
 export type SmsLogUncheckedUpdateManyWithoutBookingInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
+  adminId?: Prisma.IntFieldUpdateOperationsInput | number
   clientId?: Prisma.IntFieldUpdateOperationsInput | number
   type?: Prisma.EnumSmsTypeFieldUpdateOperationsInput | $Enums.SmsType
   phone?: Prisma.StringFieldUpdateOperationsInput | string
@@ -862,6 +1061,7 @@ export type SmsLogUncheckedUpdateManyWithoutBookingInput = {
 
 export type SmsLogSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  adminId?: boolean
   clientId?: boolean
   bookingId?: boolean
   type?: boolean
@@ -873,12 +1073,14 @@ export type SmsLogSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   scheduledAt?: boolean
   sentAt?: boolean
   createdAt?: boolean
+  admin?: boolean | Prisma.AdminDefaultArgs<ExtArgs>
   client?: boolean | Prisma.ClientDefaultArgs<ExtArgs>
   booking?: boolean | Prisma.SmsLog$bookingArgs<ExtArgs>
 }, ExtArgs["result"]["smsLog"]>
 
 export type SmsLogSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  adminId?: boolean
   clientId?: boolean
   bookingId?: boolean
   type?: boolean
@@ -890,12 +1092,14 @@ export type SmsLogSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extens
   scheduledAt?: boolean
   sentAt?: boolean
   createdAt?: boolean
+  admin?: boolean | Prisma.AdminDefaultArgs<ExtArgs>
   client?: boolean | Prisma.ClientDefaultArgs<ExtArgs>
   booking?: boolean | Prisma.SmsLog$bookingArgs<ExtArgs>
 }, ExtArgs["result"]["smsLog"]>
 
 export type SmsLogSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  adminId?: boolean
   clientId?: boolean
   bookingId?: boolean
   type?: boolean
@@ -907,12 +1111,14 @@ export type SmsLogSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extens
   scheduledAt?: boolean
   sentAt?: boolean
   createdAt?: boolean
+  admin?: boolean | Prisma.AdminDefaultArgs<ExtArgs>
   client?: boolean | Prisma.ClientDefaultArgs<ExtArgs>
   booking?: boolean | Prisma.SmsLog$bookingArgs<ExtArgs>
 }, ExtArgs["result"]["smsLog"]>
 
 export type SmsLogSelectScalar = {
   id?: boolean
+  adminId?: boolean
   clientId?: boolean
   bookingId?: boolean
   type?: boolean
@@ -926,16 +1132,19 @@ export type SmsLogSelectScalar = {
   createdAt?: boolean
 }
 
-export type SmsLogOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "clientId" | "bookingId" | "type" | "phone" | "text" | "status" | "error" | "attempts" | "scheduledAt" | "sentAt" | "createdAt", ExtArgs["result"]["smsLog"]>
+export type SmsLogOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "adminId" | "clientId" | "bookingId" | "type" | "phone" | "text" | "status" | "error" | "attempts" | "scheduledAt" | "sentAt" | "createdAt", ExtArgs["result"]["smsLog"]>
 export type SmsLogInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  admin?: boolean | Prisma.AdminDefaultArgs<ExtArgs>
   client?: boolean | Prisma.ClientDefaultArgs<ExtArgs>
   booking?: boolean | Prisma.SmsLog$bookingArgs<ExtArgs>
 }
 export type SmsLogIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  admin?: boolean | Prisma.AdminDefaultArgs<ExtArgs>
   client?: boolean | Prisma.ClientDefaultArgs<ExtArgs>
   booking?: boolean | Prisma.SmsLog$bookingArgs<ExtArgs>
 }
 export type SmsLogIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  admin?: boolean | Prisma.AdminDefaultArgs<ExtArgs>
   client?: boolean | Prisma.ClientDefaultArgs<ExtArgs>
   booking?: boolean | Prisma.SmsLog$bookingArgs<ExtArgs>
 }
@@ -943,11 +1152,13 @@ export type SmsLogIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
 export type $SmsLogPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "SmsLog"
   objects: {
+    admin: Prisma.$AdminPayload<ExtArgs>
     client: Prisma.$ClientPayload<ExtArgs>
     booking: Prisma.$BookingPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
+    adminId: number
     clientId: number
     bookingId: number | null
     type: $Enums.SmsType
@@ -1353,6 +1564,7 @@ readonly fields: SmsLogFieldRefs;
  */
 export interface Prisma__SmsLogClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  admin<T extends Prisma.AdminDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AdminDefaultArgs<ExtArgs>>): Prisma.Prisma__AdminClient<runtime.Types.Result.GetResult<Prisma.$AdminPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   client<T extends Prisma.ClientDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ClientDefaultArgs<ExtArgs>>): Prisma.Prisma__ClientClient<runtime.Types.Result.GetResult<Prisma.$ClientPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   booking<T extends Prisma.SmsLog$bookingArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SmsLog$bookingArgs<ExtArgs>>): Prisma.Prisma__BookingClient<runtime.Types.Result.GetResult<Prisma.$BookingPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
@@ -1385,6 +1597,7 @@ export interface Prisma__SmsLogClient<T, Null = never, ExtArgs extends runtime.T
  */
 export interface SmsLogFieldRefs {
   readonly id: Prisma.FieldRef<"SmsLog", 'Int'>
+  readonly adminId: Prisma.FieldRef<"SmsLog", 'Int'>
   readonly clientId: Prisma.FieldRef<"SmsLog", 'Int'>
   readonly bookingId: Prisma.FieldRef<"SmsLog", 'Int'>
   readonly type: Prisma.FieldRef<"SmsLog", 'SmsType'>

@@ -13,11 +13,12 @@ const idSchema = z.coerce.number().int().positive();
 
 // GET /api/v1/sms/status
 smsRouter.get("/status", async (_req, res) => {
+  const adminId = res.locals.adminId as number;
   const eskiz = isEskizActive();
   const [pending, sent, failed] = await Promise.all([
-    prisma.smsLog.count({ where: { status: "PENDING" } }),
-    prisma.smsLog.count({ where: { status: "SENT" } }),
-    prisma.smsLog.count({ where: { status: "FAILED" } }),
+    prisma.smsLog.count({ where: { adminId, status: "PENDING" } }),
+    prisma.smsLog.count({ where: { adminId, status: "SENT" } }),
+    prisma.smsLog.count({ where: { adminId, status: "FAILED" } }),
   ]);
   res.json({
     provider: eskiz ? "eskiz" : "console",
@@ -29,7 +30,9 @@ smsRouter.get("/status", async (_req, res) => {
 
 // GET /api/v1/sms  (oxirgi 50 ta xabar)
 smsRouter.get("/", async (_req, res) => {
+  const adminId = res.locals.adminId as number;
   const logs = await prisma.smsLog.findMany({
+    where: { adminId },
     orderBy: { id: "desc" },
     take: 50,
     include: { client: { select: { firstName: true, lastName: true } } },
@@ -53,8 +56,9 @@ smsRouter.get("/", async (_req, res) => {
 
 // POST /api/v1/sms/:id/retry
 smsRouter.post("/:id/retry", async (req, res) => {
+  const adminId = res.locals.adminId as number;
   const id = idSchema.parse(req.params.id);
-  const sms = await prisma.smsLog.findUnique({ where: { id } });
+  const sms = await prisma.smsLog.findFirst({ where: { id, adminId } });
   if (!sms) throw new HttpError(404, "SMS topilmadi");
   if (sms.status === "SENT") throw new HttpError(400, "Bu SMS allaqachon yuborilgan");
 

@@ -29,7 +29,15 @@ model Admin {
   lastSeenAt   DateTime?
   createdAt    DateTime       @default(now())
 
-  errorLogs UserErrorLog[]
+  errorLogs    UserErrorLog[]
+  clients      Client[]
+  services     Service[]
+  bookings     Booking[]
+  payments     Payment[]
+  smsLogs      SmsLog[]
+  accounts     Account[]
+  categories   Category[]
+  transactions Transaction[]
 }
 
 model UserErrorLog {
@@ -63,18 +71,21 @@ enum ClientSource {
 
 model Client {
   id        Int           @id @default(autoincrement())
+  adminId   Int
   firstName String
   lastName  String
-  phone     String        @unique // +998901234567 ko'rinishida saqlang
+  phone     String        // +998901234567 ko'rinishida saqlang
   source    ClientSource?
   note      String?
   createdAt DateTime      @default(now())
   updatedAt DateTime      @updatedAt
 
+  admin    Admin     @relation(fields: [adminId], references: [id], onDelete: Cascade)
   bookings Booking[]
   smsLogs  SmsLog[]
 
-  @@index([lastName, firstName])
+  @@unique([adminId, phone])
+  @@index([adminId, lastName, firstName])
 }
 
 // ---------- Xizmatlar ----------
@@ -86,12 +97,17 @@ enum PricingType {
 
 model Service {
   id          Int         @id @default(autoincrement())
-  name        String      @unique // Yozish, Miksing, Mastering, Dublyaj...
+  adminId     Int
+  name        String      // Yozish, Miksing, Mastering, Dublyaj...
   pricingType PricingType
   price       Int         // so'm (HOURLY bo'lsa 1 soat narxi)
   isActive    Boolean     @default(true)
 
+  admin Admin         @relation(fields: [adminId], references: [id], onDelete: Cascade)
   items BookingItem[]
+
+  @@unique([adminId, name])
+  @@index([adminId])
 }
 
 // ---------- Bronlar ----------
@@ -112,6 +128,7 @@ enum PaymentStatus {
 
 model Booking {
   id        Int           @id @default(autoincrement())
+  adminId   Int
   clientId  Int
   startAt   DateTime
   endAt     DateTime
@@ -131,14 +148,15 @@ model Booking {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
+  admin    Admin         @relation(fields: [adminId], references: [id], onDelete: Cascade)
   client   Client        @relation(fields: [clientId], references: [id])
   items    BookingItem[]
   payments Payment[]
   smsLogs  SmsLog[]
 
   // To'qnashuvni tekshirish va kalendar so'rovlari uchun
-  @@index([startAt, endAt])
-  @@index([status])
+  @@index([adminId, startAt, endAt])
+  @@index([adminId, status])
   @@index([clientId])
 }
 
@@ -167,6 +185,7 @@ enum PaymentMethod {
 
 model Payment {
   id        Int           @id @default(autoincrement())
+  adminId   Int
   bookingId Int
   amount    Int           // so'm
   method    PaymentMethod
@@ -177,11 +196,12 @@ model Payment {
   voidedAt   DateTime? // xato kiritilgan to'lov bekor qilinganda
   voidReason String?
 
+  admin       Admin        @relation(fields: [adminId], references: [id], onDelete: Cascade)
   booking     Booking      @relation(fields: [bookingId], references: [id], onDelete: Cascade)
   transaction Transaction?
 
+  @@index([adminId, paidAt])
   @@index([bookingId])
-  @@index([paidAt])
 }
 
 // ---------- SMS ----------
@@ -202,6 +222,7 @@ enum SmsStatus {
 
 model SmsLog {
   id          Int       @id @default(autoincrement())
+  adminId     Int
   clientId    Int
   bookingId   Int?
   type        SmsType
@@ -214,11 +235,13 @@ model SmsLog {
   sentAt      DateTime?
   createdAt   DateTime  @default(now())
 
+  admin   Admin    @relation(fields: [adminId], references: [id], onDelete: Cascade)
   client  Client   @relation(fields: [clientId], references: [id])
   booking Booking? @relation(fields: [bookingId], references: [id], onDelete: SetNull)
 
   // Rejalashtirilgan SMS'larni tez topish uchun (cron shu bo'yicha ishlaydi)
   @@index([status, scheduledAt])
+  @@index([adminId, id])
 }
 
 // ---------- Buxgalteriya ----------
@@ -242,31 +265,41 @@ enum TransactionType {
 
 model Account {
   id             Int            @id @default(autoincrement())
-  name           String         @unique
+  adminId        Int
+  name           String
   type           AccountType
   // Shu usulda kelgan mijoz to'lovlari avtomatik shu hisobga tushadi
-  paymentMethod  PaymentMethod? @unique
+  paymentMethod  PaymentMethod?
   openingBalance Int            @default(0) // boshlang'ich qoldiq, so'm
   isActive       Boolean        @default(true)
 
+  admin             Admin         @relation(fields: [adminId], references: [id], onDelete: Cascade)
   transactions      Transaction[] @relation("AccountTx")
   incomingTransfers Transaction[] @relation("TransferTo")
+
+  @@unique([adminId, name])
+  @@unique([adminId, paymentMethod])
+  @@index([adminId])
 }
 
 model Category {
   id       Int          @id @default(autoincrement())
+  adminId  Int
   name     String
   kind     CategoryKind
   isActive Boolean      @default(true)
 
+  admin        Admin         @relation(fields: [adminId], references: [id], onDelete: Cascade)
   transactions Transaction[]
 
-  @@unique([name, kind])
+  @@unique([adminId, name, kind])
+  @@index([adminId])
 }
 
 // Kirim-chiqim daftari. Yozuvlar o'chirilmaydi, voidedAt bilan bekor qilinadi.
 model Transaction {
   id           Int             @id @default(autoincrement())
+  adminId      Int
   type         TransactionType
   amount       Int             // doim musbat, so'm
   occurredAt   DateTime        @default(now())
@@ -281,11 +314,12 @@ model Transaction {
   voidReason   String?
   createdAt    DateTime        @default(now())
 
+  admin     Admin     @relation(fields: [adminId], references: [id], onDelete: Cascade)
   account   Account   @relation("AccountTx", fields: [accountId], references: [id])
   toAccount Account?  @relation("TransferTo", fields: [toAccountId], references: [id])
   category  Category? @relation(fields: [categoryId], references: [id])
   payment   Payment?  @relation(fields: [paymentId], references: [id])
 
-  @@index([occurredAt])
+  @@index([adminId, occurredAt])
   @@index([accountId])
 }

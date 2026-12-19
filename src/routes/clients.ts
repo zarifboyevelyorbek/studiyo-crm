@@ -1,5 +1,6 @@
 import { Router } from "express";
 import { z } from "zod";
+import { HttpError } from "../lib/httpError";
 import { normalizePhone } from "../lib/phone";
 import { prisma } from "../lib/prisma";
 
@@ -37,9 +38,10 @@ const unitOf = (type: "HOURLY" | "FIXED") => (type === "HOURLY" ? "soat" : "ta")
 
 // GET /api/v1/clients?search=ali  (bron formasidagi qidiruv uchun)
 clientsRouter.get("/", async (req, res) => {
+  const adminId = res.locals.adminId as number;
   const search = typeof req.query.search === "string" ? req.query.search.trim() : "";
   const clients = await prisma.client.findMany({
-    where: search ? searchWhere(search) : undefined,
+    where: search ? { adminId, ...searchWhere(search) } : { adminId },
     orderBy: [{ lastName: "asc" }, { firstName: "asc" }],
     take: 50,
   });
@@ -48,6 +50,7 @@ clientsRouter.get("/", async (req, res) => {
 
 // GET /api/v1/clients/overview?search=&debtOnly=true  (hamma mijozlar, statistika bilan)
 clientsRouter.get("/overview", async (req, res) => {
+  const adminId = res.locals.adminId as number;
   const q = z
     .object({
       search: z.string().trim().optional(),
@@ -57,10 +60,10 @@ clientsRouter.get("/overview", async (req, res) => {
 
   const now = new Date();
   const clients = await prisma.client.findMany({
-    where: q.search ? searchWhere(q.search) : undefined,
+    where: q.search ? { adminId, ...searchWhere(q.search) } : { adminId },
     include: {
       bookings: {
-        where: { status: { notIn: ["CANCELLED", "NO_SHOW"] } },
+        where: { adminId, status: { notIn: ["CANCELLED", "NO_SHOW"] } },
         select: { startAt: true, total: true, paidAmount: true },
       },
     },
@@ -101,9 +104,10 @@ clientsRouter.get("/overview", async (req, res) => {
 
 // GET /api/v1/clients/:id/history  (mijozning to'liq tarixi)
 clientsRouter.get("/:id/history", async (req, res) => {
+  const adminId = res.locals.adminId as number;
   const id = idSchema.parse(req.params.id);
-  const client = await prisma.client.findUnique({
-    where: { id },
+  const client = await prisma.client.findFirst({
+    where: { id, adminId },
     include: {
       bookings: {
         orderBy: { startAt: "desc" },
@@ -174,16 +178,18 @@ clientsRouter.get("/:id/history", async (req, res) => {
 
 // POST /api/v1/clients
 clientsRouter.post("/", async (req, res) => {
+  const adminId = res.locals.adminId as number;
   const data = clientSchema.parse(req.body);
-  const client = await prisma.client.create({ data });
+  const client = await prisma.client.create({ data: { ...data, adminId } });
   res.status(201).json(client);
 });
 
 // GET /api/v1/clients/:id
 clientsRouter.get("/:id", async (req, res) => {
+  const adminId = res.locals.adminId as number;
   const id = idSchema.parse(req.params.id);
-  const client = await prisma.client.findUnique({
-    where: { id },
+  const client = await prisma.client.findFirst({
+    where: { id, adminId },
     include: { bookings: { orderBy: { startAt: "desc" }, take: 20 } },
   });
   if (!client) {
@@ -195,8 +201,11 @@ clientsRouter.get("/:id", async (req, res) => {
 
 // PATCH /api/v1/clients/:id
 clientsRouter.patch("/:id", async (req, res) => {
+  const adminId = res.locals.adminId as number;
   const id = idSchema.parse(req.params.id);
   const data = clientSchema.partial().parse(req.body);
+  const existing = await prisma.client.findFirst({ where: { id, adminId }, select: { id: true } });
+  if (!existing) throw new HttpError(404, "Mijoz topilmadi");
   const client = await prisma.client.update({ where: { id }, data });
   res.json(client);
 });

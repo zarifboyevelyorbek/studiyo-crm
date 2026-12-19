@@ -253,6 +253,14 @@ export type AdminWhereInput = {
   lastSeenAt?: Prisma.DateTimeNullableFilter<"Admin"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Admin"> | Date | string
   errorLogs?: Prisma.UserErrorLogListRelationFilter
+  clients?: Prisma.ClientListRelationFilter
+  services?: Prisma.ServiceListRelationFilter
+  bookings?: Prisma.BookingListRelationFilter
+  payments?: Prisma.PaymentListRelationFilter
+  smsLogs?: Prisma.SmsLogListRelationFilter
+  accounts?: Prisma.AccountListRelationFilter
+  categories?: Prisma.CategoryListRelationFilter
+  transactions?: Prisma.TransactionListRelationFilter
 }
 
 export type AdminOrderByWithRelationInput = {
@@ -266,6 +274,14 @@ export type AdminOrderByWithRelationInput = {
   lastSeenAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   errorLogs?: Prisma.UserErrorLogOrderByRelationAggregateInput
+  clients?: Prisma.ClientOrderByRelationAggregateInput
+  services?: Prisma.ServiceOrderByRelationAggregateInput
+  bookings?: Prisma.BookingOrderByRelationAggregateInput
+  payments?: Prisma.PaymentOrderByRelationAggregateInput
+  smsLogs?: Prisma.SmsLogOrderByRelationAggregateInput
+  accounts?: Prisma.AccountOrderByRelationAggregateInput
+  categories?: Prisma.CategoryOrderByRelationAggregateInput
+  transactions?: Prisma.TransactionOrderByRelationAggregateInput
 }
 
 export type AdminWhereUniqueInput = Prisma.AtLeast<{
@@ -282,6 +298,14 @@ export type AdminWhereUniqueInput = Prisma.AtLeast<{
   lastSeenAt?: Prisma.DateTimeNullableFilter<"Admin"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Admin"> | Date | string
   errorLogs?: Prisma.UserErrorLogListRelationFilter
+  clients?: Prisma.ClientListRelationFilter
+  services?: Prisma.ServiceListRelationFilter
+  bookings?: Prisma.BookingListRelationFilter
+  payments?: Prisma.PaymentListRelationFilter
+  smsLogs?: Prisma.SmsLogListRelationFilter
+  accounts?: Prisma.AccountListRelationFilter
+  categories?: Prisma.CategoryListRelationFilter
+  transactions?: Prisma.TransactionListRelationFilter
 }, "id" | "login">
 
 export type AdminOrderByWithAggregationInput = {
@@ -326,6 +350,14 @@ export type AdminCreateInput = {
   lastSeenAt?: Date | string | null
   createdAt?: Date | string
   errorLogs?: Prisma.UserErrorLogCreateNestedManyWithoutAdminInput
+  clients?: Prisma.ClientCreateNestedManyWithoutAdminInput
+  services?: Prisma.ServiceCreateNestedManyWithoutAdminInput
+  bookings?: Prisma.BookingCreateNestedManyWithoutAdminInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutAdminInput
+  smsLogs?: Prisma.SmsLogCreateNestedManyWithoutAdminInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutAdminInput
+  categories?: Prisma.CategoryCreateNestedManyWithoutAdminInput
+  transactions?: Prisma.TransactionCreateNestedManyWithoutAdminInput
 }
 
 export type AdminUncheckedCreateInput = {
@@ -339,6 +371,14 @@ export type AdminUncheckedCreateInput = {
   lastSeenAt?: Date | string | null
   createdAt?: Date | string
   errorLogs?: Prisma.UserErrorLogUncheckedCreateNestedManyWithoutAdminInput
+  clients?: Prisma.ClientUncheckedCreateNestedManyWithoutAdminInput
+  services?: Prisma.ServiceUncheckedCreateNestedManyWithoutAdminInput
+  bookings?: Prisma.BookingUncheckedCreateNestedManyWithoutAdminInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutAdminInput
+  smsLogs?: Prisma.SmsLogUncheckedCreateNestedManyWithoutAdminInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutAdminInput
+  categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutAdminInput
+  transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutAdminInput
 }
 
 export type AdminUpdateInput = {
@@ -351,6 +391,14 @@ export type AdminUpdateInput = {
   lastSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   errorLogs?: Prisma.UserErrorLogUpdateManyWithoutAdminNestedInput
+  clients?: Prisma.ClientUpdateManyWithoutAdminNestedInput
+  services?: Prisma.ServiceUpdateManyWithoutAdminNestedInput
+  bookings?: Prisma.BookingUpdateManyWithoutAdminNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutAdminNestedInput
+  smsLogs?: Prisma.SmsLogUpdateManyWithoutAdminNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutAdminNestedInput
+  categories?: Prisma.CategoryUpdateManyWithoutAdminNestedInput
+  transactions?: Prisma.TransactionUpdateManyWithoutAdminNestedInput
 }
 
 export type AdminUncheckedUpdateInput = {
@@ -364,6 +412,14 @@ export type AdminUncheckedUpdateInput = {
   lastSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   errorLogs?: Prisma.UserErrorLogUncheckedUpdateManyWithoutAdminNestedInput
+  clients?: Prisma.ClientUncheckedUpdateManyWithoutAdminNestedInput
+  services?: Prisma.ServiceUncheckedUpdateManyWithoutAdminNestedInput
+  bookings?: Prisma.BookingUncheckedUpdateManyWithoutAdminNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutAdminNestedInput
+  smsLogs?: Prisma.SmsLogUncheckedUpdateManyWithoutAdminNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutAdminNestedInput
+  categories?: Prisma.CategoryUncheckedUpdateManyWithoutAdminNestedInput
+  transactions?: Prisma.TransactionUncheckedUpdateManyWithoutAdminNestedInput
 }
 
 export type AdminCreateManyInput = {
@@ -452,6 +508,11 @@ export type AdminNullableScalarRelationFilter = {
   isNot?: Prisma.AdminWhereInput | null
 }
 
+export type AdminScalarRelationFilter = {
+  is?: Prisma.AdminWhereInput
+  isNot?: Prisma.AdminWhereInput
+}
+
 export type StringFieldUpdateOperationsInput = {
   set?: string
 }
@@ -496,6 +557,118 @@ export type AdminUpdateOneWithoutErrorLogsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.AdminUpdateToOneWithWhereWithoutErrorLogsInput, Prisma.AdminUpdateWithoutErrorLogsInput>, Prisma.AdminUncheckedUpdateWithoutErrorLogsInput>
 }
 
+export type AdminCreateNestedOneWithoutClientsInput = {
+  create?: Prisma.XOR<Prisma.AdminCreateWithoutClientsInput, Prisma.AdminUncheckedCreateWithoutClientsInput>
+  connectOrCreate?: Prisma.AdminCreateOrConnectWithoutClientsInput
+  connect?: Prisma.AdminWhereUniqueInput
+}
+
+export type AdminUpdateOneRequiredWithoutClientsNestedInput = {
+  create?: Prisma.XOR<Prisma.AdminCreateWithoutClientsInput, Prisma.AdminUncheckedCreateWithoutClientsInput>
+  connectOrCreate?: Prisma.AdminCreateOrConnectWithoutClientsInput
+  upsert?: Prisma.AdminUpsertWithoutClientsInput
+  connect?: Prisma.AdminWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AdminUpdateToOneWithWhereWithoutClientsInput, Prisma.AdminUpdateWithoutClientsInput>, Prisma.AdminUncheckedUpdateWithoutClientsInput>
+}
+
+export type AdminCreateNestedOneWithoutServicesInput = {
+  create?: Prisma.XOR<Prisma.AdminCreateWithoutServicesInput, Prisma.AdminUncheckedCreateWithoutServicesInput>
+  connectOrCreate?: Prisma.AdminCreateOrConnectWithoutServicesInput
+  connect?: Prisma.AdminWhereUniqueInput
+}
+
+export type AdminUpdateOneRequiredWithoutServicesNestedInput = {
+  create?: Prisma.XOR<Prisma.AdminCreateWithoutServicesInput, Prisma.AdminUncheckedCreateWithoutServicesInput>
+  connectOrCreate?: Prisma.AdminCreateOrConnectWithoutServicesInput
+  upsert?: Prisma.AdminUpsertWithoutServicesInput
+  connect?: Prisma.AdminWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AdminUpdateToOneWithWhereWithoutServicesInput, Prisma.AdminUpdateWithoutServicesInput>, Prisma.AdminUncheckedUpdateWithoutServicesInput>
+}
+
+export type AdminCreateNestedOneWithoutBookingsInput = {
+  create?: Prisma.XOR<Prisma.AdminCreateWithoutBookingsInput, Prisma.AdminUncheckedCreateWithoutBookingsInput>
+  connectOrCreate?: Prisma.AdminCreateOrConnectWithoutBookingsInput
+  connect?: Prisma.AdminWhereUniqueInput
+}
+
+export type AdminUpdateOneRequiredWithoutBookingsNestedInput = {
+  create?: Prisma.XOR<Prisma.AdminCreateWithoutBookingsInput, Prisma.AdminUncheckedCreateWithoutBookingsInput>
+  connectOrCreate?: Prisma.AdminCreateOrConnectWithoutBookingsInput
+  upsert?: Prisma.AdminUpsertWithoutBookingsInput
+  connect?: Prisma.AdminWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AdminUpdateToOneWithWhereWithoutBookingsInput, Prisma.AdminUpdateWithoutBookingsInput>, Prisma.AdminUncheckedUpdateWithoutBookingsInput>
+}
+
+export type AdminCreateNestedOneWithoutPaymentsInput = {
+  create?: Prisma.XOR<Prisma.AdminCreateWithoutPaymentsInput, Prisma.AdminUncheckedCreateWithoutPaymentsInput>
+  connectOrCreate?: Prisma.AdminCreateOrConnectWithoutPaymentsInput
+  connect?: Prisma.AdminWhereUniqueInput
+}
+
+export type AdminUpdateOneRequiredWithoutPaymentsNestedInput = {
+  create?: Prisma.XOR<Prisma.AdminCreateWithoutPaymentsInput, Prisma.AdminUncheckedCreateWithoutPaymentsInput>
+  connectOrCreate?: Prisma.AdminCreateOrConnectWithoutPaymentsInput
+  upsert?: Prisma.AdminUpsertWithoutPaymentsInput
+  connect?: Prisma.AdminWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AdminUpdateToOneWithWhereWithoutPaymentsInput, Prisma.AdminUpdateWithoutPaymentsInput>, Prisma.AdminUncheckedUpdateWithoutPaymentsInput>
+}
+
+export type AdminCreateNestedOneWithoutSmsLogsInput = {
+  create?: Prisma.XOR<Prisma.AdminCreateWithoutSmsLogsInput, Prisma.AdminUncheckedCreateWithoutSmsLogsInput>
+  connectOrCreate?: Prisma.AdminCreateOrConnectWithoutSmsLogsInput
+  connect?: Prisma.AdminWhereUniqueInput
+}
+
+export type AdminUpdateOneRequiredWithoutSmsLogsNestedInput = {
+  create?: Prisma.XOR<Prisma.AdminCreateWithoutSmsLogsInput, Prisma.AdminUncheckedCreateWithoutSmsLogsInput>
+  connectOrCreate?: Prisma.AdminCreateOrConnectWithoutSmsLogsInput
+  upsert?: Prisma.AdminUpsertWithoutSmsLogsInput
+  connect?: Prisma.AdminWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AdminUpdateToOneWithWhereWithoutSmsLogsInput, Prisma.AdminUpdateWithoutSmsLogsInput>, Prisma.AdminUncheckedUpdateWithoutSmsLogsInput>
+}
+
+export type AdminCreateNestedOneWithoutAccountsInput = {
+  create?: Prisma.XOR<Prisma.AdminCreateWithoutAccountsInput, Prisma.AdminUncheckedCreateWithoutAccountsInput>
+  connectOrCreate?: Prisma.AdminCreateOrConnectWithoutAccountsInput
+  connect?: Prisma.AdminWhereUniqueInput
+}
+
+export type AdminUpdateOneRequiredWithoutAccountsNestedInput = {
+  create?: Prisma.XOR<Prisma.AdminCreateWithoutAccountsInput, Prisma.AdminUncheckedCreateWithoutAccountsInput>
+  connectOrCreate?: Prisma.AdminCreateOrConnectWithoutAccountsInput
+  upsert?: Prisma.AdminUpsertWithoutAccountsInput
+  connect?: Prisma.AdminWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AdminUpdateToOneWithWhereWithoutAccountsInput, Prisma.AdminUpdateWithoutAccountsInput>, Prisma.AdminUncheckedUpdateWithoutAccountsInput>
+}
+
+export type AdminCreateNestedOneWithoutCategoriesInput = {
+  create?: Prisma.XOR<Prisma.AdminCreateWithoutCategoriesInput, Prisma.AdminUncheckedCreateWithoutCategoriesInput>
+  connectOrCreate?: Prisma.AdminCreateOrConnectWithoutCategoriesInput
+  connect?: Prisma.AdminWhereUniqueInput
+}
+
+export type AdminUpdateOneRequiredWithoutCategoriesNestedInput = {
+  create?: Prisma.XOR<Prisma.AdminCreateWithoutCategoriesInput, Prisma.AdminUncheckedCreateWithoutCategoriesInput>
+  connectOrCreate?: Prisma.AdminCreateOrConnectWithoutCategoriesInput
+  upsert?: Prisma.AdminUpsertWithoutCategoriesInput
+  connect?: Prisma.AdminWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AdminUpdateToOneWithWhereWithoutCategoriesInput, Prisma.AdminUpdateWithoutCategoriesInput>, Prisma.AdminUncheckedUpdateWithoutCategoriesInput>
+}
+
+export type AdminCreateNestedOneWithoutTransactionsInput = {
+  create?: Prisma.XOR<Prisma.AdminCreateWithoutTransactionsInput, Prisma.AdminUncheckedCreateWithoutTransactionsInput>
+  connectOrCreate?: Prisma.AdminCreateOrConnectWithoutTransactionsInput
+  connect?: Prisma.AdminWhereUniqueInput
+}
+
+export type AdminUpdateOneRequiredWithoutTransactionsNestedInput = {
+  create?: Prisma.XOR<Prisma.AdminCreateWithoutTransactionsInput, Prisma.AdminUncheckedCreateWithoutTransactionsInput>
+  connectOrCreate?: Prisma.AdminCreateOrConnectWithoutTransactionsInput
+  upsert?: Prisma.AdminUpsertWithoutTransactionsInput
+  connect?: Prisma.AdminWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AdminUpdateToOneWithWhereWithoutTransactionsInput, Prisma.AdminUpdateWithoutTransactionsInput>, Prisma.AdminUncheckedUpdateWithoutTransactionsInput>
+}
+
 export type AdminCreateWithoutErrorLogsInput = {
   login: string
   passwordHash: string
@@ -505,6 +678,14 @@ export type AdminCreateWithoutErrorLogsInput = {
   lastLoginAt?: Date | string | null
   lastSeenAt?: Date | string | null
   createdAt?: Date | string
+  clients?: Prisma.ClientCreateNestedManyWithoutAdminInput
+  services?: Prisma.ServiceCreateNestedManyWithoutAdminInput
+  bookings?: Prisma.BookingCreateNestedManyWithoutAdminInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutAdminInput
+  smsLogs?: Prisma.SmsLogCreateNestedManyWithoutAdminInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutAdminInput
+  categories?: Prisma.CategoryCreateNestedManyWithoutAdminInput
+  transactions?: Prisma.TransactionCreateNestedManyWithoutAdminInput
 }
 
 export type AdminUncheckedCreateWithoutErrorLogsInput = {
@@ -517,6 +698,14 @@ export type AdminUncheckedCreateWithoutErrorLogsInput = {
   lastLoginAt?: Date | string | null
   lastSeenAt?: Date | string | null
   createdAt?: Date | string
+  clients?: Prisma.ClientUncheckedCreateNestedManyWithoutAdminInput
+  services?: Prisma.ServiceUncheckedCreateNestedManyWithoutAdminInput
+  bookings?: Prisma.BookingUncheckedCreateNestedManyWithoutAdminInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutAdminInput
+  smsLogs?: Prisma.SmsLogUncheckedCreateNestedManyWithoutAdminInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutAdminInput
+  categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutAdminInput
+  transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutAdminInput
 }
 
 export type AdminCreateOrConnectWithoutErrorLogsInput = {
@@ -544,6 +733,14 @@ export type AdminUpdateWithoutErrorLogsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  clients?: Prisma.ClientUpdateManyWithoutAdminNestedInput
+  services?: Prisma.ServiceUpdateManyWithoutAdminNestedInput
+  bookings?: Prisma.BookingUpdateManyWithoutAdminNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutAdminNestedInput
+  smsLogs?: Prisma.SmsLogUpdateManyWithoutAdminNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutAdminNestedInput
+  categories?: Prisma.CategoryUpdateManyWithoutAdminNestedInput
+  transactions?: Prisma.TransactionUpdateManyWithoutAdminNestedInput
 }
 
 export type AdminUncheckedUpdateWithoutErrorLogsInput = {
@@ -556,6 +753,766 @@ export type AdminUncheckedUpdateWithoutErrorLogsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  clients?: Prisma.ClientUncheckedUpdateManyWithoutAdminNestedInput
+  services?: Prisma.ServiceUncheckedUpdateManyWithoutAdminNestedInput
+  bookings?: Prisma.BookingUncheckedUpdateManyWithoutAdminNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutAdminNestedInput
+  smsLogs?: Prisma.SmsLogUncheckedUpdateManyWithoutAdminNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutAdminNestedInput
+  categories?: Prisma.CategoryUncheckedUpdateManyWithoutAdminNestedInput
+  transactions?: Prisma.TransactionUncheckedUpdateManyWithoutAdminNestedInput
+}
+
+export type AdminCreateWithoutClientsInput = {
+  login: string
+  passwordHash: string
+  role?: $Enums.AdminRole
+  isActive?: boolean
+  loginCount?: number
+  lastLoginAt?: Date | string | null
+  lastSeenAt?: Date | string | null
+  createdAt?: Date | string
+  errorLogs?: Prisma.UserErrorLogCreateNestedManyWithoutAdminInput
+  services?: Prisma.ServiceCreateNestedManyWithoutAdminInput
+  bookings?: Prisma.BookingCreateNestedManyWithoutAdminInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutAdminInput
+  smsLogs?: Prisma.SmsLogCreateNestedManyWithoutAdminInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutAdminInput
+  categories?: Prisma.CategoryCreateNestedManyWithoutAdminInput
+  transactions?: Prisma.TransactionCreateNestedManyWithoutAdminInput
+}
+
+export type AdminUncheckedCreateWithoutClientsInput = {
+  id?: number
+  login: string
+  passwordHash: string
+  role?: $Enums.AdminRole
+  isActive?: boolean
+  loginCount?: number
+  lastLoginAt?: Date | string | null
+  lastSeenAt?: Date | string | null
+  createdAt?: Date | string
+  errorLogs?: Prisma.UserErrorLogUncheckedCreateNestedManyWithoutAdminInput
+  services?: Prisma.ServiceUncheckedCreateNestedManyWithoutAdminInput
+  bookings?: Prisma.BookingUncheckedCreateNestedManyWithoutAdminInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutAdminInput
+  smsLogs?: Prisma.SmsLogUncheckedCreateNestedManyWithoutAdminInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutAdminInput
+  categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutAdminInput
+  transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutAdminInput
+}
+
+export type AdminCreateOrConnectWithoutClientsInput = {
+  where: Prisma.AdminWhereUniqueInput
+  create: Prisma.XOR<Prisma.AdminCreateWithoutClientsInput, Prisma.AdminUncheckedCreateWithoutClientsInput>
+}
+
+export type AdminUpsertWithoutClientsInput = {
+  update: Prisma.XOR<Prisma.AdminUpdateWithoutClientsInput, Prisma.AdminUncheckedUpdateWithoutClientsInput>
+  create: Prisma.XOR<Prisma.AdminCreateWithoutClientsInput, Prisma.AdminUncheckedCreateWithoutClientsInput>
+  where?: Prisma.AdminWhereInput
+}
+
+export type AdminUpdateToOneWithWhereWithoutClientsInput = {
+  where?: Prisma.AdminWhereInput
+  data: Prisma.XOR<Prisma.AdminUpdateWithoutClientsInput, Prisma.AdminUncheckedUpdateWithoutClientsInput>
+}
+
+export type AdminUpdateWithoutClientsInput = {
+  login?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumAdminRoleFieldUpdateOperationsInput | $Enums.AdminRole
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  loginCount?: Prisma.IntFieldUpdateOperationsInput | number
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  errorLogs?: Prisma.UserErrorLogUpdateManyWithoutAdminNestedInput
+  services?: Prisma.ServiceUpdateManyWithoutAdminNestedInput
+  bookings?: Prisma.BookingUpdateManyWithoutAdminNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutAdminNestedInput
+  smsLogs?: Prisma.SmsLogUpdateManyWithoutAdminNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutAdminNestedInput
+  categories?: Prisma.CategoryUpdateManyWithoutAdminNestedInput
+  transactions?: Prisma.TransactionUpdateManyWithoutAdminNestedInput
+}
+
+export type AdminUncheckedUpdateWithoutClientsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  login?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumAdminRoleFieldUpdateOperationsInput | $Enums.AdminRole
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  loginCount?: Prisma.IntFieldUpdateOperationsInput | number
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  errorLogs?: Prisma.UserErrorLogUncheckedUpdateManyWithoutAdminNestedInput
+  services?: Prisma.ServiceUncheckedUpdateManyWithoutAdminNestedInput
+  bookings?: Prisma.BookingUncheckedUpdateManyWithoutAdminNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutAdminNestedInput
+  smsLogs?: Prisma.SmsLogUncheckedUpdateManyWithoutAdminNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutAdminNestedInput
+  categories?: Prisma.CategoryUncheckedUpdateManyWithoutAdminNestedInput
+  transactions?: Prisma.TransactionUncheckedUpdateManyWithoutAdminNestedInput
+}
+
+export type AdminCreateWithoutServicesInput = {
+  login: string
+  passwordHash: string
+  role?: $Enums.AdminRole
+  isActive?: boolean
+  loginCount?: number
+  lastLoginAt?: Date | string | null
+  lastSeenAt?: Date | string | null
+  createdAt?: Date | string
+  errorLogs?: Prisma.UserErrorLogCreateNestedManyWithoutAdminInput
+  clients?: Prisma.ClientCreateNestedManyWithoutAdminInput
+  bookings?: Prisma.BookingCreateNestedManyWithoutAdminInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutAdminInput
+  smsLogs?: Prisma.SmsLogCreateNestedManyWithoutAdminInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutAdminInput
+  categories?: Prisma.CategoryCreateNestedManyWithoutAdminInput
+  transactions?: Prisma.TransactionCreateNestedManyWithoutAdminInput
+}
+
+export type AdminUncheckedCreateWithoutServicesInput = {
+  id?: number
+  login: string
+  passwordHash: string
+  role?: $Enums.AdminRole
+  isActive?: boolean
+  loginCount?: number
+  lastLoginAt?: Date | string | null
+  lastSeenAt?: Date | string | null
+  createdAt?: Date | string
+  errorLogs?: Prisma.UserErrorLogUncheckedCreateNestedManyWithoutAdminInput
+  clients?: Prisma.ClientUncheckedCreateNestedManyWithoutAdminInput
+  bookings?: Prisma.BookingUncheckedCreateNestedManyWithoutAdminInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutAdminInput
+  smsLogs?: Prisma.SmsLogUncheckedCreateNestedManyWithoutAdminInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutAdminInput
+  categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutAdminInput
+  transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutAdminInput
+}
+
+export type AdminCreateOrConnectWithoutServicesInput = {
+  where: Prisma.AdminWhereUniqueInput
+  create: Prisma.XOR<Prisma.AdminCreateWithoutServicesInput, Prisma.AdminUncheckedCreateWithoutServicesInput>
+}
+
+export type AdminUpsertWithoutServicesInput = {
+  update: Prisma.XOR<Prisma.AdminUpdateWithoutServicesInput, Prisma.AdminUncheckedUpdateWithoutServicesInput>
+  create: Prisma.XOR<Prisma.AdminCreateWithoutServicesInput, Prisma.AdminUncheckedCreateWithoutServicesInput>
+  where?: Prisma.AdminWhereInput
+}
+
+export type AdminUpdateToOneWithWhereWithoutServicesInput = {
+  where?: Prisma.AdminWhereInput
+  data: Prisma.XOR<Prisma.AdminUpdateWithoutServicesInput, Prisma.AdminUncheckedUpdateWithoutServicesInput>
+}
+
+export type AdminUpdateWithoutServicesInput = {
+  login?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumAdminRoleFieldUpdateOperationsInput | $Enums.AdminRole
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  loginCount?: Prisma.IntFieldUpdateOperationsInput | number
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  errorLogs?: Prisma.UserErrorLogUpdateManyWithoutAdminNestedInput
+  clients?: Prisma.ClientUpdateManyWithoutAdminNestedInput
+  bookings?: Prisma.BookingUpdateManyWithoutAdminNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutAdminNestedInput
+  smsLogs?: Prisma.SmsLogUpdateManyWithoutAdminNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutAdminNestedInput
+  categories?: Prisma.CategoryUpdateManyWithoutAdminNestedInput
+  transactions?: Prisma.TransactionUpdateManyWithoutAdminNestedInput
+}
+
+export type AdminUncheckedUpdateWithoutServicesInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  login?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumAdminRoleFieldUpdateOperationsInput | $Enums.AdminRole
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  loginCount?: Prisma.IntFieldUpdateOperationsInput | number
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  errorLogs?: Prisma.UserErrorLogUncheckedUpdateManyWithoutAdminNestedInput
+  clients?: Prisma.ClientUncheckedUpdateManyWithoutAdminNestedInput
+  bookings?: Prisma.BookingUncheckedUpdateManyWithoutAdminNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutAdminNestedInput
+  smsLogs?: Prisma.SmsLogUncheckedUpdateManyWithoutAdminNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutAdminNestedInput
+  categories?: Prisma.CategoryUncheckedUpdateManyWithoutAdminNestedInput
+  transactions?: Prisma.TransactionUncheckedUpdateManyWithoutAdminNestedInput
+}
+
+export type AdminCreateWithoutBookingsInput = {
+  login: string
+  passwordHash: string
+  role?: $Enums.AdminRole
+  isActive?: boolean
+  loginCount?: number
+  lastLoginAt?: Date | string | null
+  lastSeenAt?: Date | string | null
+  createdAt?: Date | string
+  errorLogs?: Prisma.UserErrorLogCreateNestedManyWithoutAdminInput
+  clients?: Prisma.ClientCreateNestedManyWithoutAdminInput
+  services?: Prisma.ServiceCreateNestedManyWithoutAdminInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutAdminInput
+  smsLogs?: Prisma.SmsLogCreateNestedManyWithoutAdminInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutAdminInput
+  categories?: Prisma.CategoryCreateNestedManyWithoutAdminInput
+  transactions?: Prisma.TransactionCreateNestedManyWithoutAdminInput
+}
+
+export type AdminUncheckedCreateWithoutBookingsInput = {
+  id?: number
+  login: string
+  passwordHash: string
+  role?: $Enums.AdminRole
+  isActive?: boolean
+  loginCount?: number
+  lastLoginAt?: Date | string | null
+  lastSeenAt?: Date | string | null
+  createdAt?: Date | string
+  errorLogs?: Prisma.UserErrorLogUncheckedCreateNestedManyWithoutAdminInput
+  clients?: Prisma.ClientUncheckedCreateNestedManyWithoutAdminInput
+  services?: Prisma.ServiceUncheckedCreateNestedManyWithoutAdminInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutAdminInput
+  smsLogs?: Prisma.SmsLogUncheckedCreateNestedManyWithoutAdminInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutAdminInput
+  categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutAdminInput
+  transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutAdminInput
+}
+
+export type AdminCreateOrConnectWithoutBookingsInput = {
+  where: Prisma.AdminWhereUniqueInput
+  create: Prisma.XOR<Prisma.AdminCreateWithoutBookingsInput, Prisma.AdminUncheckedCreateWithoutBookingsInput>
+}
+
+export type AdminUpsertWithoutBookingsInput = {
+  update: Prisma.XOR<Prisma.AdminUpdateWithoutBookingsInput, Prisma.AdminUncheckedUpdateWithoutBookingsInput>
+  create: Prisma.XOR<Prisma.AdminCreateWithoutBookingsInput, Prisma.AdminUncheckedCreateWithoutBookingsInput>
+  where?: Prisma.AdminWhereInput
+}
+
+export type AdminUpdateToOneWithWhereWithoutBookingsInput = {
+  where?: Prisma.AdminWhereInput
+  data: Prisma.XOR<Prisma.AdminUpdateWithoutBookingsInput, Prisma.AdminUncheckedUpdateWithoutBookingsInput>
+}
+
+export type AdminUpdateWithoutBookingsInput = {
+  login?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumAdminRoleFieldUpdateOperationsInput | $Enums.AdminRole
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  loginCount?: Prisma.IntFieldUpdateOperationsInput | number
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  errorLogs?: Prisma.UserErrorLogUpdateManyWithoutAdminNestedInput
+  clients?: Prisma.ClientUpdateManyWithoutAdminNestedInput
+  services?: Prisma.ServiceUpdateManyWithoutAdminNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutAdminNestedInput
+  smsLogs?: Prisma.SmsLogUpdateManyWithoutAdminNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutAdminNestedInput
+  categories?: Prisma.CategoryUpdateManyWithoutAdminNestedInput
+  transactions?: Prisma.TransactionUpdateManyWithoutAdminNestedInput
+}
+
+export type AdminUncheckedUpdateWithoutBookingsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  login?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumAdminRoleFieldUpdateOperationsInput | $Enums.AdminRole
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  loginCount?: Prisma.IntFieldUpdateOperationsInput | number
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  errorLogs?: Prisma.UserErrorLogUncheckedUpdateManyWithoutAdminNestedInput
+  clients?: Prisma.ClientUncheckedUpdateManyWithoutAdminNestedInput
+  services?: Prisma.ServiceUncheckedUpdateManyWithoutAdminNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutAdminNestedInput
+  smsLogs?: Prisma.SmsLogUncheckedUpdateManyWithoutAdminNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutAdminNestedInput
+  categories?: Prisma.CategoryUncheckedUpdateManyWithoutAdminNestedInput
+  transactions?: Prisma.TransactionUncheckedUpdateManyWithoutAdminNestedInput
+}
+
+export type AdminCreateWithoutPaymentsInput = {
+  login: string
+  passwordHash: string
+  role?: $Enums.AdminRole
+  isActive?: boolean
+  loginCount?: number
+  lastLoginAt?: Date | string | null
+  lastSeenAt?: Date | string | null
+  createdAt?: Date | string
+  errorLogs?: Prisma.UserErrorLogCreateNestedManyWithoutAdminInput
+  clients?: Prisma.ClientCreateNestedManyWithoutAdminInput
+  services?: Prisma.ServiceCreateNestedManyWithoutAdminInput
+  bookings?: Prisma.BookingCreateNestedManyWithoutAdminInput
+  smsLogs?: Prisma.SmsLogCreateNestedManyWithoutAdminInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutAdminInput
+  categories?: Prisma.CategoryCreateNestedManyWithoutAdminInput
+  transactions?: Prisma.TransactionCreateNestedManyWithoutAdminInput
+}
+
+export type AdminUncheckedCreateWithoutPaymentsInput = {
+  id?: number
+  login: string
+  passwordHash: string
+  role?: $Enums.AdminRole
+  isActive?: boolean
+  loginCount?: number
+  lastLoginAt?: Date | string | null
+  lastSeenAt?: Date | string | null
+  createdAt?: Date | string
+  errorLogs?: Prisma.UserErrorLogUncheckedCreateNestedManyWithoutAdminInput
+  clients?: Prisma.ClientUncheckedCreateNestedManyWithoutAdminInput
+  services?: Prisma.ServiceUncheckedCreateNestedManyWithoutAdminInput
+  bookings?: Prisma.BookingUncheckedCreateNestedManyWithoutAdminInput
+  smsLogs?: Prisma.SmsLogUncheckedCreateNestedManyWithoutAdminInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutAdminInput
+  categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutAdminInput
+  transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutAdminInput
+}
+
+export type AdminCreateOrConnectWithoutPaymentsInput = {
+  where: Prisma.AdminWhereUniqueInput
+  create: Prisma.XOR<Prisma.AdminCreateWithoutPaymentsInput, Prisma.AdminUncheckedCreateWithoutPaymentsInput>
+}
+
+export type AdminUpsertWithoutPaymentsInput = {
+  update: Prisma.XOR<Prisma.AdminUpdateWithoutPaymentsInput, Prisma.AdminUncheckedUpdateWithoutPaymentsInput>
+  create: Prisma.XOR<Prisma.AdminCreateWithoutPaymentsInput, Prisma.AdminUncheckedCreateWithoutPaymentsInput>
+  where?: Prisma.AdminWhereInput
+}
+
+export type AdminUpdateToOneWithWhereWithoutPaymentsInput = {
+  where?: Prisma.AdminWhereInput
+  data: Prisma.XOR<Prisma.AdminUpdateWithoutPaymentsInput, Prisma.AdminUncheckedUpdateWithoutPaymentsInput>
+}
+
+export type AdminUpdateWithoutPaymentsInput = {
+  login?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumAdminRoleFieldUpdateOperationsInput | $Enums.AdminRole
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  loginCount?: Prisma.IntFieldUpdateOperationsInput | number
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  errorLogs?: Prisma.UserErrorLogUpdateManyWithoutAdminNestedInput
+  clients?: Prisma.ClientUpdateManyWithoutAdminNestedInput
+  services?: Prisma.ServiceUpdateManyWithoutAdminNestedInput
+  bookings?: Prisma.BookingUpdateManyWithoutAdminNestedInput
+  smsLogs?: Prisma.SmsLogUpdateManyWithoutAdminNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutAdminNestedInput
+  categories?: Prisma.CategoryUpdateManyWithoutAdminNestedInput
+  transactions?: Prisma.TransactionUpdateManyWithoutAdminNestedInput
+}
+
+export type AdminUncheckedUpdateWithoutPaymentsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  login?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumAdminRoleFieldUpdateOperationsInput | $Enums.AdminRole
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  loginCount?: Prisma.IntFieldUpdateOperationsInput | number
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  errorLogs?: Prisma.UserErrorLogUncheckedUpdateManyWithoutAdminNestedInput
+  clients?: Prisma.ClientUncheckedUpdateManyWithoutAdminNestedInput
+  services?: Prisma.ServiceUncheckedUpdateManyWithoutAdminNestedInput
+  bookings?: Prisma.BookingUncheckedUpdateManyWithoutAdminNestedInput
+  smsLogs?: Prisma.SmsLogUncheckedUpdateManyWithoutAdminNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutAdminNestedInput
+  categories?: Prisma.CategoryUncheckedUpdateManyWithoutAdminNestedInput
+  transactions?: Prisma.TransactionUncheckedUpdateManyWithoutAdminNestedInput
+}
+
+export type AdminCreateWithoutSmsLogsInput = {
+  login: string
+  passwordHash: string
+  role?: $Enums.AdminRole
+  isActive?: boolean
+  loginCount?: number
+  lastLoginAt?: Date | string | null
+  lastSeenAt?: Date | string | null
+  createdAt?: Date | string
+  errorLogs?: Prisma.UserErrorLogCreateNestedManyWithoutAdminInput
+  clients?: Prisma.ClientCreateNestedManyWithoutAdminInput
+  services?: Prisma.ServiceCreateNestedManyWithoutAdminInput
+  bookings?: Prisma.BookingCreateNestedManyWithoutAdminInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutAdminInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutAdminInput
+  categories?: Prisma.CategoryCreateNestedManyWithoutAdminInput
+  transactions?: Prisma.TransactionCreateNestedManyWithoutAdminInput
+}
+
+export type AdminUncheckedCreateWithoutSmsLogsInput = {
+  id?: number
+  login: string
+  passwordHash: string
+  role?: $Enums.AdminRole
+  isActive?: boolean
+  loginCount?: number
+  lastLoginAt?: Date | string | null
+  lastSeenAt?: Date | string | null
+  createdAt?: Date | string
+  errorLogs?: Prisma.UserErrorLogUncheckedCreateNestedManyWithoutAdminInput
+  clients?: Prisma.ClientUncheckedCreateNestedManyWithoutAdminInput
+  services?: Prisma.ServiceUncheckedCreateNestedManyWithoutAdminInput
+  bookings?: Prisma.BookingUncheckedCreateNestedManyWithoutAdminInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutAdminInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutAdminInput
+  categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutAdminInput
+  transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutAdminInput
+}
+
+export type AdminCreateOrConnectWithoutSmsLogsInput = {
+  where: Prisma.AdminWhereUniqueInput
+  create: Prisma.XOR<Prisma.AdminCreateWithoutSmsLogsInput, Prisma.AdminUncheckedCreateWithoutSmsLogsInput>
+}
+
+export type AdminUpsertWithoutSmsLogsInput = {
+  update: Prisma.XOR<Prisma.AdminUpdateWithoutSmsLogsInput, Prisma.AdminUncheckedUpdateWithoutSmsLogsInput>
+  create: Prisma.XOR<Prisma.AdminCreateWithoutSmsLogsInput, Prisma.AdminUncheckedCreateWithoutSmsLogsInput>
+  where?: Prisma.AdminWhereInput
+}
+
+export type AdminUpdateToOneWithWhereWithoutSmsLogsInput = {
+  where?: Prisma.AdminWhereInput
+  data: Prisma.XOR<Prisma.AdminUpdateWithoutSmsLogsInput, Prisma.AdminUncheckedUpdateWithoutSmsLogsInput>
+}
+
+export type AdminUpdateWithoutSmsLogsInput = {
+  login?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumAdminRoleFieldUpdateOperationsInput | $Enums.AdminRole
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  loginCount?: Prisma.IntFieldUpdateOperationsInput | number
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  errorLogs?: Prisma.UserErrorLogUpdateManyWithoutAdminNestedInput
+  clients?: Prisma.ClientUpdateManyWithoutAdminNestedInput
+  services?: Prisma.ServiceUpdateManyWithoutAdminNestedInput
+  bookings?: Prisma.BookingUpdateManyWithoutAdminNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutAdminNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutAdminNestedInput
+  categories?: Prisma.CategoryUpdateManyWithoutAdminNestedInput
+  transactions?: Prisma.TransactionUpdateManyWithoutAdminNestedInput
+}
+
+export type AdminUncheckedUpdateWithoutSmsLogsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  login?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumAdminRoleFieldUpdateOperationsInput | $Enums.AdminRole
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  loginCount?: Prisma.IntFieldUpdateOperationsInput | number
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  errorLogs?: Prisma.UserErrorLogUncheckedUpdateManyWithoutAdminNestedInput
+  clients?: Prisma.ClientUncheckedUpdateManyWithoutAdminNestedInput
+  services?: Prisma.ServiceUncheckedUpdateManyWithoutAdminNestedInput
+  bookings?: Prisma.BookingUncheckedUpdateManyWithoutAdminNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutAdminNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutAdminNestedInput
+  categories?: Prisma.CategoryUncheckedUpdateManyWithoutAdminNestedInput
+  transactions?: Prisma.TransactionUncheckedUpdateManyWithoutAdminNestedInput
+}
+
+export type AdminCreateWithoutAccountsInput = {
+  login: string
+  passwordHash: string
+  role?: $Enums.AdminRole
+  isActive?: boolean
+  loginCount?: number
+  lastLoginAt?: Date | string | null
+  lastSeenAt?: Date | string | null
+  createdAt?: Date | string
+  errorLogs?: Prisma.UserErrorLogCreateNestedManyWithoutAdminInput
+  clients?: Prisma.ClientCreateNestedManyWithoutAdminInput
+  services?: Prisma.ServiceCreateNestedManyWithoutAdminInput
+  bookings?: Prisma.BookingCreateNestedManyWithoutAdminInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutAdminInput
+  smsLogs?: Prisma.SmsLogCreateNestedManyWithoutAdminInput
+  categories?: Prisma.CategoryCreateNestedManyWithoutAdminInput
+  transactions?: Prisma.TransactionCreateNestedManyWithoutAdminInput
+}
+
+export type AdminUncheckedCreateWithoutAccountsInput = {
+  id?: number
+  login: string
+  passwordHash: string
+  role?: $Enums.AdminRole
+  isActive?: boolean
+  loginCount?: number
+  lastLoginAt?: Date | string | null
+  lastSeenAt?: Date | string | null
+  createdAt?: Date | string
+  errorLogs?: Prisma.UserErrorLogUncheckedCreateNestedManyWithoutAdminInput
+  clients?: Prisma.ClientUncheckedCreateNestedManyWithoutAdminInput
+  services?: Prisma.ServiceUncheckedCreateNestedManyWithoutAdminInput
+  bookings?: Prisma.BookingUncheckedCreateNestedManyWithoutAdminInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutAdminInput
+  smsLogs?: Prisma.SmsLogUncheckedCreateNestedManyWithoutAdminInput
+  categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutAdminInput
+  transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutAdminInput
+}
+
+export type AdminCreateOrConnectWithoutAccountsInput = {
+  where: Prisma.AdminWhereUniqueInput
+  create: Prisma.XOR<Prisma.AdminCreateWithoutAccountsInput, Prisma.AdminUncheckedCreateWithoutAccountsInput>
+}
+
+export type AdminUpsertWithoutAccountsInput = {
+  update: Prisma.XOR<Prisma.AdminUpdateWithoutAccountsInput, Prisma.AdminUncheckedUpdateWithoutAccountsInput>
+  create: Prisma.XOR<Prisma.AdminCreateWithoutAccountsInput, Prisma.AdminUncheckedCreateWithoutAccountsInput>
+  where?: Prisma.AdminWhereInput
+}
+
+export type AdminUpdateToOneWithWhereWithoutAccountsInput = {
+  where?: Prisma.AdminWhereInput
+  data: Prisma.XOR<Prisma.AdminUpdateWithoutAccountsInput, Prisma.AdminUncheckedUpdateWithoutAccountsInput>
+}
+
+export type AdminUpdateWithoutAccountsInput = {
+  login?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumAdminRoleFieldUpdateOperationsInput | $Enums.AdminRole
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  loginCount?: Prisma.IntFieldUpdateOperationsInput | number
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  errorLogs?: Prisma.UserErrorLogUpdateManyWithoutAdminNestedInput
+  clients?: Prisma.ClientUpdateManyWithoutAdminNestedInput
+  services?: Prisma.ServiceUpdateManyWithoutAdminNestedInput
+  bookings?: Prisma.BookingUpdateManyWithoutAdminNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutAdminNestedInput
+  smsLogs?: Prisma.SmsLogUpdateManyWithoutAdminNestedInput
+  categories?: Prisma.CategoryUpdateManyWithoutAdminNestedInput
+  transactions?: Prisma.TransactionUpdateManyWithoutAdminNestedInput
+}
+
+export type AdminUncheckedUpdateWithoutAccountsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  login?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumAdminRoleFieldUpdateOperationsInput | $Enums.AdminRole
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  loginCount?: Prisma.IntFieldUpdateOperationsInput | number
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  errorLogs?: Prisma.UserErrorLogUncheckedUpdateManyWithoutAdminNestedInput
+  clients?: Prisma.ClientUncheckedUpdateManyWithoutAdminNestedInput
+  services?: Prisma.ServiceUncheckedUpdateManyWithoutAdminNestedInput
+  bookings?: Prisma.BookingUncheckedUpdateManyWithoutAdminNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutAdminNestedInput
+  smsLogs?: Prisma.SmsLogUncheckedUpdateManyWithoutAdminNestedInput
+  categories?: Prisma.CategoryUncheckedUpdateManyWithoutAdminNestedInput
+  transactions?: Prisma.TransactionUncheckedUpdateManyWithoutAdminNestedInput
+}
+
+export type AdminCreateWithoutCategoriesInput = {
+  login: string
+  passwordHash: string
+  role?: $Enums.AdminRole
+  isActive?: boolean
+  loginCount?: number
+  lastLoginAt?: Date | string | null
+  lastSeenAt?: Date | string | null
+  createdAt?: Date | string
+  errorLogs?: Prisma.UserErrorLogCreateNestedManyWithoutAdminInput
+  clients?: Prisma.ClientCreateNestedManyWithoutAdminInput
+  services?: Prisma.ServiceCreateNestedManyWithoutAdminInput
+  bookings?: Prisma.BookingCreateNestedManyWithoutAdminInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutAdminInput
+  smsLogs?: Prisma.SmsLogCreateNestedManyWithoutAdminInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutAdminInput
+  transactions?: Prisma.TransactionCreateNestedManyWithoutAdminInput
+}
+
+export type AdminUncheckedCreateWithoutCategoriesInput = {
+  id?: number
+  login: string
+  passwordHash: string
+  role?: $Enums.AdminRole
+  isActive?: boolean
+  loginCount?: number
+  lastLoginAt?: Date | string | null
+  lastSeenAt?: Date | string | null
+  createdAt?: Date | string
+  errorLogs?: Prisma.UserErrorLogUncheckedCreateNestedManyWithoutAdminInput
+  clients?: Prisma.ClientUncheckedCreateNestedManyWithoutAdminInput
+  services?: Prisma.ServiceUncheckedCreateNestedManyWithoutAdminInput
+  bookings?: Prisma.BookingUncheckedCreateNestedManyWithoutAdminInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutAdminInput
+  smsLogs?: Prisma.SmsLogUncheckedCreateNestedManyWithoutAdminInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutAdminInput
+  transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutAdminInput
+}
+
+export type AdminCreateOrConnectWithoutCategoriesInput = {
+  where: Prisma.AdminWhereUniqueInput
+  create: Prisma.XOR<Prisma.AdminCreateWithoutCategoriesInput, Prisma.AdminUncheckedCreateWithoutCategoriesInput>
+}
+
+export type AdminUpsertWithoutCategoriesInput = {
+  update: Prisma.XOR<Prisma.AdminUpdateWithoutCategoriesInput, Prisma.AdminUncheckedUpdateWithoutCategoriesInput>
+  create: Prisma.XOR<Prisma.AdminCreateWithoutCategoriesInput, Prisma.AdminUncheckedCreateWithoutCategoriesInput>
+  where?: Prisma.AdminWhereInput
+}
+
+export type AdminUpdateToOneWithWhereWithoutCategoriesInput = {
+  where?: Prisma.AdminWhereInput
+  data: Prisma.XOR<Prisma.AdminUpdateWithoutCategoriesInput, Prisma.AdminUncheckedUpdateWithoutCategoriesInput>
+}
+
+export type AdminUpdateWithoutCategoriesInput = {
+  login?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumAdminRoleFieldUpdateOperationsInput | $Enums.AdminRole
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  loginCount?: Prisma.IntFieldUpdateOperationsInput | number
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  errorLogs?: Prisma.UserErrorLogUpdateManyWithoutAdminNestedInput
+  clients?: Prisma.ClientUpdateManyWithoutAdminNestedInput
+  services?: Prisma.ServiceUpdateManyWithoutAdminNestedInput
+  bookings?: Prisma.BookingUpdateManyWithoutAdminNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutAdminNestedInput
+  smsLogs?: Prisma.SmsLogUpdateManyWithoutAdminNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutAdminNestedInput
+  transactions?: Prisma.TransactionUpdateManyWithoutAdminNestedInput
+}
+
+export type AdminUncheckedUpdateWithoutCategoriesInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  login?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumAdminRoleFieldUpdateOperationsInput | $Enums.AdminRole
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  loginCount?: Prisma.IntFieldUpdateOperationsInput | number
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  errorLogs?: Prisma.UserErrorLogUncheckedUpdateManyWithoutAdminNestedInput
+  clients?: Prisma.ClientUncheckedUpdateManyWithoutAdminNestedInput
+  services?: Prisma.ServiceUncheckedUpdateManyWithoutAdminNestedInput
+  bookings?: Prisma.BookingUncheckedUpdateManyWithoutAdminNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutAdminNestedInput
+  smsLogs?: Prisma.SmsLogUncheckedUpdateManyWithoutAdminNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutAdminNestedInput
+  transactions?: Prisma.TransactionUncheckedUpdateManyWithoutAdminNestedInput
+}
+
+export type AdminCreateWithoutTransactionsInput = {
+  login: string
+  passwordHash: string
+  role?: $Enums.AdminRole
+  isActive?: boolean
+  loginCount?: number
+  lastLoginAt?: Date | string | null
+  lastSeenAt?: Date | string | null
+  createdAt?: Date | string
+  errorLogs?: Prisma.UserErrorLogCreateNestedManyWithoutAdminInput
+  clients?: Prisma.ClientCreateNestedManyWithoutAdminInput
+  services?: Prisma.ServiceCreateNestedManyWithoutAdminInput
+  bookings?: Prisma.BookingCreateNestedManyWithoutAdminInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutAdminInput
+  smsLogs?: Prisma.SmsLogCreateNestedManyWithoutAdminInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutAdminInput
+  categories?: Prisma.CategoryCreateNestedManyWithoutAdminInput
+}
+
+export type AdminUncheckedCreateWithoutTransactionsInput = {
+  id?: number
+  login: string
+  passwordHash: string
+  role?: $Enums.AdminRole
+  isActive?: boolean
+  loginCount?: number
+  lastLoginAt?: Date | string | null
+  lastSeenAt?: Date | string | null
+  createdAt?: Date | string
+  errorLogs?: Prisma.UserErrorLogUncheckedCreateNestedManyWithoutAdminInput
+  clients?: Prisma.ClientUncheckedCreateNestedManyWithoutAdminInput
+  services?: Prisma.ServiceUncheckedCreateNestedManyWithoutAdminInput
+  bookings?: Prisma.BookingUncheckedCreateNestedManyWithoutAdminInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutAdminInput
+  smsLogs?: Prisma.SmsLogUncheckedCreateNestedManyWithoutAdminInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutAdminInput
+  categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutAdminInput
+}
+
+export type AdminCreateOrConnectWithoutTransactionsInput = {
+  where: Prisma.AdminWhereUniqueInput
+  create: Prisma.XOR<Prisma.AdminCreateWithoutTransactionsInput, Prisma.AdminUncheckedCreateWithoutTransactionsInput>
+}
+
+export type AdminUpsertWithoutTransactionsInput = {
+  update: Prisma.XOR<Prisma.AdminUpdateWithoutTransactionsInput, Prisma.AdminUncheckedUpdateWithoutTransactionsInput>
+  create: Prisma.XOR<Prisma.AdminCreateWithoutTransactionsInput, Prisma.AdminUncheckedCreateWithoutTransactionsInput>
+  where?: Prisma.AdminWhereInput
+}
+
+export type AdminUpdateToOneWithWhereWithoutTransactionsInput = {
+  where?: Prisma.AdminWhereInput
+  data: Prisma.XOR<Prisma.AdminUpdateWithoutTransactionsInput, Prisma.AdminUncheckedUpdateWithoutTransactionsInput>
+}
+
+export type AdminUpdateWithoutTransactionsInput = {
+  login?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumAdminRoleFieldUpdateOperationsInput | $Enums.AdminRole
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  loginCount?: Prisma.IntFieldUpdateOperationsInput | number
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  errorLogs?: Prisma.UserErrorLogUpdateManyWithoutAdminNestedInput
+  clients?: Prisma.ClientUpdateManyWithoutAdminNestedInput
+  services?: Prisma.ServiceUpdateManyWithoutAdminNestedInput
+  bookings?: Prisma.BookingUpdateManyWithoutAdminNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutAdminNestedInput
+  smsLogs?: Prisma.SmsLogUpdateManyWithoutAdminNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutAdminNestedInput
+  categories?: Prisma.CategoryUpdateManyWithoutAdminNestedInput
+}
+
+export type AdminUncheckedUpdateWithoutTransactionsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  login?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumAdminRoleFieldUpdateOperationsInput | $Enums.AdminRole
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  loginCount?: Prisma.IntFieldUpdateOperationsInput | number
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  errorLogs?: Prisma.UserErrorLogUncheckedUpdateManyWithoutAdminNestedInput
+  clients?: Prisma.ClientUncheckedUpdateManyWithoutAdminNestedInput
+  services?: Prisma.ServiceUncheckedUpdateManyWithoutAdminNestedInput
+  bookings?: Prisma.BookingUncheckedUpdateManyWithoutAdminNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutAdminNestedInput
+  smsLogs?: Prisma.SmsLogUncheckedUpdateManyWithoutAdminNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutAdminNestedInput
+  categories?: Prisma.CategoryUncheckedUpdateManyWithoutAdminNestedInput
 }
 
 
@@ -565,10 +1522,26 @@ export type AdminUncheckedUpdateWithoutErrorLogsInput = {
 
 export type AdminCountOutputType = {
   errorLogs: number
+  clients: number
+  services: number
+  bookings: number
+  payments: number
+  smsLogs: number
+  accounts: number
+  categories: number
+  transactions: number
 }
 
 export type AdminCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   errorLogs?: boolean | AdminCountOutputTypeCountErrorLogsArgs
+  clients?: boolean | AdminCountOutputTypeCountClientsArgs
+  services?: boolean | AdminCountOutputTypeCountServicesArgs
+  bookings?: boolean | AdminCountOutputTypeCountBookingsArgs
+  payments?: boolean | AdminCountOutputTypeCountPaymentsArgs
+  smsLogs?: boolean | AdminCountOutputTypeCountSmsLogsArgs
+  accounts?: boolean | AdminCountOutputTypeCountAccountsArgs
+  categories?: boolean | AdminCountOutputTypeCountCategoriesArgs
+  transactions?: boolean | AdminCountOutputTypeCountTransactionsArgs
 }
 
 /**
@@ -588,6 +1561,62 @@ export type AdminCountOutputTypeCountErrorLogsArgs<ExtArgs extends runtime.Types
   where?: Prisma.UserErrorLogWhereInput
 }
 
+/**
+ * AdminCountOutputType without action
+ */
+export type AdminCountOutputTypeCountClientsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ClientWhereInput
+}
+
+/**
+ * AdminCountOutputType without action
+ */
+export type AdminCountOutputTypeCountServicesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ServiceWhereInput
+}
+
+/**
+ * AdminCountOutputType without action
+ */
+export type AdminCountOutputTypeCountBookingsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.BookingWhereInput
+}
+
+/**
+ * AdminCountOutputType without action
+ */
+export type AdminCountOutputTypeCountPaymentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PaymentWhereInput
+}
+
+/**
+ * AdminCountOutputType without action
+ */
+export type AdminCountOutputTypeCountSmsLogsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SmsLogWhereInput
+}
+
+/**
+ * AdminCountOutputType without action
+ */
+export type AdminCountOutputTypeCountAccountsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AccountWhereInput
+}
+
+/**
+ * AdminCountOutputType without action
+ */
+export type AdminCountOutputTypeCountCategoriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CategoryWhereInput
+}
+
+/**
+ * AdminCountOutputType without action
+ */
+export type AdminCountOutputTypeCountTransactionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TransactionWhereInput
+}
+
 
 export type AdminSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -600,6 +1629,14 @@ export type AdminSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   lastSeenAt?: boolean
   createdAt?: boolean
   errorLogs?: boolean | Prisma.Admin$errorLogsArgs<ExtArgs>
+  clients?: boolean | Prisma.Admin$clientsArgs<ExtArgs>
+  services?: boolean | Prisma.Admin$servicesArgs<ExtArgs>
+  bookings?: boolean | Prisma.Admin$bookingsArgs<ExtArgs>
+  payments?: boolean | Prisma.Admin$paymentsArgs<ExtArgs>
+  smsLogs?: boolean | Prisma.Admin$smsLogsArgs<ExtArgs>
+  accounts?: boolean | Prisma.Admin$accountsArgs<ExtArgs>
+  categories?: boolean | Prisma.Admin$categoriesArgs<ExtArgs>
+  transactions?: boolean | Prisma.Admin$transactionsArgs<ExtArgs>
   _count?: boolean | Prisma.AdminCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["admin"]>
 
@@ -642,6 +1679,14 @@ export type AdminSelectScalar = {
 export type AdminOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "login" | "passwordHash" | "role" | "isActive" | "loginCount" | "lastLoginAt" | "lastSeenAt" | "createdAt", ExtArgs["result"]["admin"]>
 export type AdminInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   errorLogs?: boolean | Prisma.Admin$errorLogsArgs<ExtArgs>
+  clients?: boolean | Prisma.Admin$clientsArgs<ExtArgs>
+  services?: boolean | Prisma.Admin$servicesArgs<ExtArgs>
+  bookings?: boolean | Prisma.Admin$bookingsArgs<ExtArgs>
+  payments?: boolean | Prisma.Admin$paymentsArgs<ExtArgs>
+  smsLogs?: boolean | Prisma.Admin$smsLogsArgs<ExtArgs>
+  accounts?: boolean | Prisma.Admin$accountsArgs<ExtArgs>
+  categories?: boolean | Prisma.Admin$categoriesArgs<ExtArgs>
+  transactions?: boolean | Prisma.Admin$transactionsArgs<ExtArgs>
   _count?: boolean | Prisma.AdminCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type AdminIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -651,6 +1696,14 @@ export type $AdminPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   name: "Admin"
   objects: {
     errorLogs: Prisma.$UserErrorLogPayload<ExtArgs>[]
+    clients: Prisma.$ClientPayload<ExtArgs>[]
+    services: Prisma.$ServicePayload<ExtArgs>[]
+    bookings: Prisma.$BookingPayload<ExtArgs>[]
+    payments: Prisma.$PaymentPayload<ExtArgs>[]
+    smsLogs: Prisma.$SmsLogPayload<ExtArgs>[]
+    accounts: Prisma.$AccountPayload<ExtArgs>[]
+    categories: Prisma.$CategoryPayload<ExtArgs>[]
+    transactions: Prisma.$TransactionPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -1057,6 +2110,14 @@ readonly fields: AdminFieldRefs;
 export interface Prisma__AdminClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   errorLogs<T extends Prisma.Admin$errorLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Admin$errorLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserErrorLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  clients<T extends Prisma.Admin$clientsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Admin$clientsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ClientPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  services<T extends Prisma.Admin$servicesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Admin$servicesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ServicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  bookings<T extends Prisma.Admin$bookingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Admin$bookingsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BookingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  payments<T extends Prisma.Admin$paymentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Admin$paymentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  smsLogs<T extends Prisma.Admin$smsLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Admin$smsLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SmsLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  accounts<T extends Prisma.Admin$accountsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Admin$accountsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  categories<T extends Prisma.Admin$categoriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Admin$categoriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CategoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  transactions<T extends Prisma.Admin$transactionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Admin$transactionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TransactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1509,6 +2570,198 @@ export type Admin$errorLogsArgs<ExtArgs extends runtime.Types.Extensions.Interna
   take?: number
   skip?: number
   distinct?: Prisma.UserErrorLogScalarFieldEnum | Prisma.UserErrorLogScalarFieldEnum[]
+}
+
+/**
+ * Admin.clients
+ */
+export type Admin$clientsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Client
+   */
+  select?: Prisma.ClientSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Client
+   */
+  omit?: Prisma.ClientOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ClientInclude<ExtArgs> | null
+  where?: Prisma.ClientWhereInput
+  orderBy?: Prisma.ClientOrderByWithRelationInput | Prisma.ClientOrderByWithRelationInput[]
+  cursor?: Prisma.ClientWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ClientScalarFieldEnum | Prisma.ClientScalarFieldEnum[]
+}
+
+/**
+ * Admin.services
+ */
+export type Admin$servicesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Service
+   */
+  select?: Prisma.ServiceSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Service
+   */
+  omit?: Prisma.ServiceOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ServiceInclude<ExtArgs> | null
+  where?: Prisma.ServiceWhereInput
+  orderBy?: Prisma.ServiceOrderByWithRelationInput | Prisma.ServiceOrderByWithRelationInput[]
+  cursor?: Prisma.ServiceWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ServiceScalarFieldEnum | Prisma.ServiceScalarFieldEnum[]
+}
+
+/**
+ * Admin.bookings
+ */
+export type Admin$bookingsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Booking
+   */
+  select?: Prisma.BookingSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Booking
+   */
+  omit?: Prisma.BookingOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BookingInclude<ExtArgs> | null
+  where?: Prisma.BookingWhereInput
+  orderBy?: Prisma.BookingOrderByWithRelationInput | Prisma.BookingOrderByWithRelationInput[]
+  cursor?: Prisma.BookingWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.BookingScalarFieldEnum | Prisma.BookingScalarFieldEnum[]
+}
+
+/**
+ * Admin.payments
+ */
+export type Admin$paymentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Payment
+   */
+  select?: Prisma.PaymentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Payment
+   */
+  omit?: Prisma.PaymentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PaymentInclude<ExtArgs> | null
+  where?: Prisma.PaymentWhereInput
+  orderBy?: Prisma.PaymentOrderByWithRelationInput | Prisma.PaymentOrderByWithRelationInput[]
+  cursor?: Prisma.PaymentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PaymentScalarFieldEnum | Prisma.PaymentScalarFieldEnum[]
+}
+
+/**
+ * Admin.smsLogs
+ */
+export type Admin$smsLogsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SmsLog
+   */
+  select?: Prisma.SmsLogSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the SmsLog
+   */
+  omit?: Prisma.SmsLogOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SmsLogInclude<ExtArgs> | null
+  where?: Prisma.SmsLogWhereInput
+  orderBy?: Prisma.SmsLogOrderByWithRelationInput | Prisma.SmsLogOrderByWithRelationInput[]
+  cursor?: Prisma.SmsLogWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SmsLogScalarFieldEnum | Prisma.SmsLogScalarFieldEnum[]
+}
+
+/**
+ * Admin.accounts
+ */
+export type Admin$accountsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Account
+   */
+  select?: Prisma.AccountSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Account
+   */
+  omit?: Prisma.AccountOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AccountInclude<ExtArgs> | null
+  where?: Prisma.AccountWhereInput
+  orderBy?: Prisma.AccountOrderByWithRelationInput | Prisma.AccountOrderByWithRelationInput[]
+  cursor?: Prisma.AccountWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AccountScalarFieldEnum | Prisma.AccountScalarFieldEnum[]
+}
+
+/**
+ * Admin.categories
+ */
+export type Admin$categoriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Category
+   */
+  select?: Prisma.CategorySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Category
+   */
+  omit?: Prisma.CategoryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CategoryInclude<ExtArgs> | null
+  where?: Prisma.CategoryWhereInput
+  orderBy?: Prisma.CategoryOrderByWithRelationInput | Prisma.CategoryOrderByWithRelationInput[]
+  cursor?: Prisma.CategoryWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CategoryScalarFieldEnum | Prisma.CategoryScalarFieldEnum[]
+}
+
+/**
+ * Admin.transactions
+ */
+export type Admin$transactionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Transaction
+   */
+  select?: Prisma.TransactionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Transaction
+   */
+  omit?: Prisma.TransactionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TransactionInclude<ExtArgs> | null
+  where?: Prisma.TransactionWhereInput
+  orderBy?: Prisma.TransactionOrderByWithRelationInput | Prisma.TransactionOrderByWithRelationInput[]
+  cursor?: Prisma.TransactionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TransactionScalarFieldEnum | Prisma.TransactionScalarFieldEnum[]
 }
 
 /**

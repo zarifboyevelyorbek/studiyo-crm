@@ -15,12 +15,12 @@ export function formatReceiptNo(paymentId: number) {
 }
 
 // Mijoz to'lovini qabul qiladi: to'lov + hisobga kirim yozuvi + bron holati, bitta tranzaksiyada
-export async function addPayment(bookingId: number, data: PaymentInput) {
+export async function addPayment(adminId: number, bookingId: number, data: PaymentInput) {
   return prisma.$transaction(async (tx) => {
     await tx.$executeRaw`SELECT pg_advisory_xact_lock(4243)`;
 
-    const booking = await tx.booking.findUnique({
-      where: { id: bookingId },
+    const booking = await tx.booking.findFirst({
+      where: { id: bookingId, adminId },
       include: { client: true },
     });
     if (!booking) throw new HttpError(404, "Bron topilmadi");
@@ -36,18 +36,19 @@ export async function addPayment(bookingId: number, data: PaymentInput) {
     }
 
     const account = await tx.account.findUnique({
-      where: { paymentMethod: data.method },
+      where: { adminId_paymentMethod: { adminId, paymentMethod: data.method } },
     });
     if (!account || !account.isActive) {
       throw new HttpError(400, "Bu to'lov usuli uchun faol hisob topilmadi");
     }
 
     const category = await tx.category.findUnique({
-      where: { name_kind: { name: INCOME_CATEGORY, kind: "INCOME" } },
+      where: { adminId_name_kind: { adminId, name: INCOME_CATEGORY, kind: "INCOME" } },
     });
 
     const payment = await tx.payment.create({
       data: {
+        adminId,
         bookingId,
         amount: data.amount,
         method: data.method,
@@ -58,6 +59,7 @@ export async function addPayment(bookingId: number, data: PaymentInput) {
 
     await tx.transaction.create({
       data: {
+        adminId,
         type: "INCOME",
         amount: data.amount,
         occurredAt: payment.paidAt,
@@ -86,12 +88,12 @@ export async function addPayment(bookingId: number, data: PaymentInput) {
 }
 
 // Xato kiritilgan to'lovni sababi bilan bekor qiladi (o'chirmaydi)
-export async function voidPayment(paymentId: number, reason: string) {
+export async function voidPayment(adminId: number, paymentId: number, reason: string) {
   return prisma.$transaction(async (tx) => {
     await tx.$executeRaw`SELECT pg_advisory_xact_lock(4243)`;
 
-    const payment = await tx.payment.findUnique({
-      where: { id: paymentId },
+    const payment = await tx.payment.findFirst({
+      where: { id: paymentId, adminId },
       include: { booking: true },
     });
     if (!payment) throw new HttpError(404, "To'lov topilmadi");
@@ -105,7 +107,7 @@ export async function voidPayment(paymentId: number, reason: string) {
       data: { voidedAt: now, voidReason: reason },
     });
     await tx.transaction.updateMany({
-      where: { paymentId, voidedAt: null },
+      where: { paymentId, adminId, voidedAt: null },
       data: { voidedAt: now, voidReason: reason },
     });
 
@@ -125,9 +127,9 @@ export async function voidPayment(paymentId: number, reason: string) {
 }
 
 // Kvitansiya uchun ma'lumot (chop etish shaklini keyin frontend'da qilamiz)
-export async function getReceipt(paymentId: number) {
-  const payment = await prisma.payment.findUnique({
-    where: { id: paymentId },
+export async function getReceipt(adminId: number, paymentId: number) {
+  const payment = await prisma.payment.findFirst({
+    where: { id: paymentId, adminId },
     include: {
       booking: {
         include: {

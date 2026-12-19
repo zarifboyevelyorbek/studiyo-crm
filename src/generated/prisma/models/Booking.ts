@@ -28,6 +28,7 @@ export type AggregateBooking = {
 
 export type BookingAvgAggregateOutputType = {
   id: number | null
+  adminId: number | null
   clientId: number | null
   subtotal: number | null
   discount: number | null
@@ -37,6 +38,7 @@ export type BookingAvgAggregateOutputType = {
 
 export type BookingSumAggregateOutputType = {
   id: number | null
+  adminId: number | null
   clientId: number | null
   subtotal: number | null
   discount: number | null
@@ -46,6 +48,7 @@ export type BookingSumAggregateOutputType = {
 
 export type BookingMinAggregateOutputType = {
   id: number | null
+  adminId: number | null
   clientId: number | null
   startAt: Date | null
   endAt: Date | null
@@ -63,6 +66,7 @@ export type BookingMinAggregateOutputType = {
 
 export type BookingMaxAggregateOutputType = {
   id: number | null
+  adminId: number | null
   clientId: number | null
   startAt: Date | null
   endAt: Date | null
@@ -80,6 +84,7 @@ export type BookingMaxAggregateOutputType = {
 
 export type BookingCountAggregateOutputType = {
   id: number
+  adminId: number
   clientId: number
   startAt: number
   endAt: number
@@ -99,6 +104,7 @@ export type BookingCountAggregateOutputType = {
 
 export type BookingAvgAggregateInputType = {
   id?: true
+  adminId?: true
   clientId?: true
   subtotal?: true
   discount?: true
@@ -108,6 +114,7 @@ export type BookingAvgAggregateInputType = {
 
 export type BookingSumAggregateInputType = {
   id?: true
+  adminId?: true
   clientId?: true
   subtotal?: true
   discount?: true
@@ -117,6 +124,7 @@ export type BookingSumAggregateInputType = {
 
 export type BookingMinAggregateInputType = {
   id?: true
+  adminId?: true
   clientId?: true
   startAt?: true
   endAt?: true
@@ -134,6 +142,7 @@ export type BookingMinAggregateInputType = {
 
 export type BookingMaxAggregateInputType = {
   id?: true
+  adminId?: true
   clientId?: true
   startAt?: true
   endAt?: true
@@ -151,6 +160,7 @@ export type BookingMaxAggregateInputType = {
 
 export type BookingCountAggregateInputType = {
   id?: true
+  adminId?: true
   clientId?: true
   startAt?: true
   endAt?: true
@@ -255,6 +265,7 @@ export type BookingGroupByArgs<ExtArgs extends runtime.Types.Extensions.Internal
 
 export type BookingGroupByOutputType = {
   id: number
+  adminId: number
   clientId: number
   startAt: Date
   endAt: Date
@@ -295,6 +306,7 @@ export type BookingWhereInput = {
   OR?: Prisma.BookingWhereInput[]
   NOT?: Prisma.BookingWhereInput | Prisma.BookingWhereInput[]
   id?: Prisma.IntFilter<"Booking"> | number
+  adminId?: Prisma.IntFilter<"Booking"> | number
   clientId?: Prisma.IntFilter<"Booking"> | number
   startAt?: Prisma.DateTimeFilter<"Booking"> | Date | string
   endAt?: Prisma.DateTimeFilter<"Booking"> | Date | string
@@ -308,6 +320,7 @@ export type BookingWhereInput = {
   note?: Prisma.StringNullableFilter<"Booking"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Booking"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Booking"> | Date | string
+  admin?: Prisma.XOR<Prisma.AdminScalarRelationFilter, Prisma.AdminWhereInput>
   client?: Prisma.XOR<Prisma.ClientScalarRelationFilter, Prisma.ClientWhereInput>
   items?: Prisma.BookingItemListRelationFilter
   payments?: Prisma.PaymentListRelationFilter
@@ -316,6 +329,7 @@ export type BookingWhereInput = {
 
 export type BookingOrderByWithRelationInput = {
   id?: Prisma.SortOrder
+  adminId?: Prisma.SortOrder
   clientId?: Prisma.SortOrder
   startAt?: Prisma.SortOrder
   endAt?: Prisma.SortOrder
@@ -329,6 +343,7 @@ export type BookingOrderByWithRelationInput = {
   note?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  admin?: Prisma.AdminOrderByWithRelationInput
   client?: Prisma.ClientOrderByWithRelationInput
   items?: Prisma.BookingItemOrderByRelationAggregateInput
   payments?: Prisma.PaymentOrderByRelationAggregateInput
@@ -340,6 +355,7 @@ export type BookingWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.BookingWhereInput | Prisma.BookingWhereInput[]
   OR?: Prisma.BookingWhereInput[]
   NOT?: Prisma.BookingWhereInput | Prisma.BookingWhereInput[]
+  adminId?: Prisma.IntFilter<"Booking"> | number
   clientId?: Prisma.IntFilter<"Booking"> | number
   startAt?: Prisma.DateTimeFilter<"Booking"> | Date | string
   endAt?: Prisma.DateTimeFilter<"Booking"> | Date | string
@@ -353,6 +369,7 @@ export type BookingWhereUniqueInput = Prisma.AtLeast<{
   note?: Prisma.StringNullableFilter<"Booking"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Booking"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Booking"> | Date | string
+  admin?: Prisma.XOR<Prisma.AdminScalarRelationFilter, Prisma.AdminWhereInput>
   client?: Prisma.XOR<Prisma.ClientScalarRelationFilter, Prisma.ClientWhereInput>
   items?: Prisma.BookingItemListRelationFilter
   payments?: Prisma.PaymentListRelationFilter
@@ -361,6 +378,7 @@ export type BookingWhereUniqueInput = Prisma.AtLeast<{
 
 export type BookingOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
+  adminId?: Prisma.SortOrder
   clientId?: Prisma.SortOrder
   startAt?: Prisma.SortOrder
   endAt?: Prisma.SortOrder
@@ -386,6 +404,7 @@ export type BookingScalarWhereWithAggregatesInput = {
   OR?: Prisma.BookingScalarWhereWithAggregatesInput[]
   NOT?: Prisma.BookingScalarWhereWithAggregatesInput | Prisma.BookingScalarWhereWithAggregatesInput[]
   id?: Prisma.IntWithAggregatesFilter<"Booking"> | number
+  adminId?: Prisma.IntWithAggregatesFilter<"Booking"> | number
   clientId?: Prisma.IntWithAggregatesFilter<"Booking"> | number
   startAt?: Prisma.DateTimeWithAggregatesFilter<"Booking"> | Date | string
   endAt?: Prisma.DateTimeWithAggregatesFilter<"Booking"> | Date | string
@@ -414,6 +433,7 @@ export type BookingCreateInput = {
   note?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  admin: Prisma.AdminCreateNestedOneWithoutBookingsInput
   client: Prisma.ClientCreateNestedOneWithoutBookingsInput
   items?: Prisma.BookingItemCreateNestedManyWithoutBookingInput
   payments?: Prisma.PaymentCreateNestedManyWithoutBookingInput
@@ -422,6 +442,7 @@ export type BookingCreateInput = {
 
 export type BookingUncheckedCreateInput = {
   id?: number
+  adminId: number
   clientId: number
   startAt: Date | string
   endAt: Date | string
@@ -453,6 +474,7 @@ export type BookingUpdateInput = {
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  admin?: Prisma.AdminUpdateOneRequiredWithoutBookingsNestedInput
   client?: Prisma.ClientUpdateOneRequiredWithoutBookingsNestedInput
   items?: Prisma.BookingItemUpdateManyWithoutBookingNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutBookingNestedInput
@@ -461,6 +483,7 @@ export type BookingUpdateInput = {
 
 export type BookingUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
+  adminId?: Prisma.IntFieldUpdateOperationsInput | number
   clientId?: Prisma.IntFieldUpdateOperationsInput | number
   startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -481,6 +504,7 @@ export type BookingUncheckedUpdateInput = {
 
 export type BookingCreateManyInput = {
   id?: number
+  adminId: number
   clientId: number
   startAt: Date | string
   endAt: Date | string
@@ -513,6 +537,7 @@ export type BookingUpdateManyMutationInput = {
 
 export type BookingUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
+  adminId?: Prisma.IntFieldUpdateOperationsInput | number
   clientId?: Prisma.IntFieldUpdateOperationsInput | number
   startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -540,6 +565,7 @@ export type BookingOrderByRelationAggregateInput = {
 
 export type BookingCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  adminId?: Prisma.SortOrder
   clientId?: Prisma.SortOrder
   startAt?: Prisma.SortOrder
   endAt?: Prisma.SortOrder
@@ -557,6 +583,7 @@ export type BookingCountOrderByAggregateInput = {
 
 export type BookingAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  adminId?: Prisma.SortOrder
   clientId?: Prisma.SortOrder
   subtotal?: Prisma.SortOrder
   discount?: Prisma.SortOrder
@@ -566,6 +593,7 @@ export type BookingAvgOrderByAggregateInput = {
 
 export type BookingMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  adminId?: Prisma.SortOrder
   clientId?: Prisma.SortOrder
   startAt?: Prisma.SortOrder
   endAt?: Prisma.SortOrder
@@ -583,6 +611,7 @@ export type BookingMaxOrderByAggregateInput = {
 
 export type BookingMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  adminId?: Prisma.SortOrder
   clientId?: Prisma.SortOrder
   startAt?: Prisma.SortOrder
   endAt?: Prisma.SortOrder
@@ -600,6 +629,7 @@ export type BookingMinOrderByAggregateInput = {
 
 export type BookingSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  adminId?: Prisma.SortOrder
   clientId?: Prisma.SortOrder
   subtotal?: Prisma.SortOrder
   discount?: Prisma.SortOrder
@@ -615,6 +645,48 @@ export type BookingScalarRelationFilter = {
 export type BookingNullableScalarRelationFilter = {
   is?: Prisma.BookingWhereInput | null
   isNot?: Prisma.BookingWhereInput | null
+}
+
+export type BookingCreateNestedManyWithoutAdminInput = {
+  create?: Prisma.XOR<Prisma.BookingCreateWithoutAdminInput, Prisma.BookingUncheckedCreateWithoutAdminInput> | Prisma.BookingCreateWithoutAdminInput[] | Prisma.BookingUncheckedCreateWithoutAdminInput[]
+  connectOrCreate?: Prisma.BookingCreateOrConnectWithoutAdminInput | Prisma.BookingCreateOrConnectWithoutAdminInput[]
+  createMany?: Prisma.BookingCreateManyAdminInputEnvelope
+  connect?: Prisma.BookingWhereUniqueInput | Prisma.BookingWhereUniqueInput[]
+}
+
+export type BookingUncheckedCreateNestedManyWithoutAdminInput = {
+  create?: Prisma.XOR<Prisma.BookingCreateWithoutAdminInput, Prisma.BookingUncheckedCreateWithoutAdminInput> | Prisma.BookingCreateWithoutAdminInput[] | Prisma.BookingUncheckedCreateWithoutAdminInput[]
+  connectOrCreate?: Prisma.BookingCreateOrConnectWithoutAdminInput | Prisma.BookingCreateOrConnectWithoutAdminInput[]
+  createMany?: Prisma.BookingCreateManyAdminInputEnvelope
+  connect?: Prisma.BookingWhereUniqueInput | Prisma.BookingWhereUniqueInput[]
+}
+
+export type BookingUpdateManyWithoutAdminNestedInput = {
+  create?: Prisma.XOR<Prisma.BookingCreateWithoutAdminInput, Prisma.BookingUncheckedCreateWithoutAdminInput> | Prisma.BookingCreateWithoutAdminInput[] | Prisma.BookingUncheckedCreateWithoutAdminInput[]
+  connectOrCreate?: Prisma.BookingCreateOrConnectWithoutAdminInput | Prisma.BookingCreateOrConnectWithoutAdminInput[]
+  upsert?: Prisma.BookingUpsertWithWhereUniqueWithoutAdminInput | Prisma.BookingUpsertWithWhereUniqueWithoutAdminInput[]
+  createMany?: Prisma.BookingCreateManyAdminInputEnvelope
+  set?: Prisma.BookingWhereUniqueInput | Prisma.BookingWhereUniqueInput[]
+  disconnect?: Prisma.BookingWhereUniqueInput | Prisma.BookingWhereUniqueInput[]
+  delete?: Prisma.BookingWhereUniqueInput | Prisma.BookingWhereUniqueInput[]
+  connect?: Prisma.BookingWhereUniqueInput | Prisma.BookingWhereUniqueInput[]
+  update?: Prisma.BookingUpdateWithWhereUniqueWithoutAdminInput | Prisma.BookingUpdateWithWhereUniqueWithoutAdminInput[]
+  updateMany?: Prisma.BookingUpdateManyWithWhereWithoutAdminInput | Prisma.BookingUpdateManyWithWhereWithoutAdminInput[]
+  deleteMany?: Prisma.BookingScalarWhereInput | Prisma.BookingScalarWhereInput[]
+}
+
+export type BookingUncheckedUpdateManyWithoutAdminNestedInput = {
+  create?: Prisma.XOR<Prisma.BookingCreateWithoutAdminInput, Prisma.BookingUncheckedCreateWithoutAdminInput> | Prisma.BookingCreateWithoutAdminInput[] | Prisma.BookingUncheckedCreateWithoutAdminInput[]
+  connectOrCreate?: Prisma.BookingCreateOrConnectWithoutAdminInput | Prisma.BookingCreateOrConnectWithoutAdminInput[]
+  upsert?: Prisma.BookingUpsertWithWhereUniqueWithoutAdminInput | Prisma.BookingUpsertWithWhereUniqueWithoutAdminInput[]
+  createMany?: Prisma.BookingCreateManyAdminInputEnvelope
+  set?: Prisma.BookingWhereUniqueInput | Prisma.BookingWhereUniqueInput[]
+  disconnect?: Prisma.BookingWhereUniqueInput | Prisma.BookingWhereUniqueInput[]
+  delete?: Prisma.BookingWhereUniqueInput | Prisma.BookingWhereUniqueInput[]
+  connect?: Prisma.BookingWhereUniqueInput | Prisma.BookingWhereUniqueInput[]
+  update?: Prisma.BookingUpdateWithWhereUniqueWithoutAdminInput | Prisma.BookingUpdateWithWhereUniqueWithoutAdminInput[]
+  updateMany?: Prisma.BookingUpdateManyWithWhereWithoutAdminInput | Prisma.BookingUpdateManyWithWhereWithoutAdminInput[]
+  deleteMany?: Prisma.BookingScalarWhereInput | Prisma.BookingScalarWhereInput[]
 }
 
 export type BookingCreateNestedManyWithoutClientInput = {
@@ -711,6 +783,92 @@ export type BookingUpdateOneWithoutSmsLogsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.BookingUpdateToOneWithWhereWithoutSmsLogsInput, Prisma.BookingUpdateWithoutSmsLogsInput>, Prisma.BookingUncheckedUpdateWithoutSmsLogsInput>
 }
 
+export type BookingCreateWithoutAdminInput = {
+  startAt: Date | string
+  endAt: Date | string
+  status?: $Enums.BookingStatus
+  allowOverlap?: boolean
+  subtotal?: number
+  discount?: number
+  total?: number
+  paidAmount?: number
+  paymentStatus?: $Enums.PaymentStatus
+  note?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  client: Prisma.ClientCreateNestedOneWithoutBookingsInput
+  items?: Prisma.BookingItemCreateNestedManyWithoutBookingInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutBookingInput
+  smsLogs?: Prisma.SmsLogCreateNestedManyWithoutBookingInput
+}
+
+export type BookingUncheckedCreateWithoutAdminInput = {
+  id?: number
+  clientId: number
+  startAt: Date | string
+  endAt: Date | string
+  status?: $Enums.BookingStatus
+  allowOverlap?: boolean
+  subtotal?: number
+  discount?: number
+  total?: number
+  paidAmount?: number
+  paymentStatus?: $Enums.PaymentStatus
+  note?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  items?: Prisma.BookingItemUncheckedCreateNestedManyWithoutBookingInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutBookingInput
+  smsLogs?: Prisma.SmsLogUncheckedCreateNestedManyWithoutBookingInput
+}
+
+export type BookingCreateOrConnectWithoutAdminInput = {
+  where: Prisma.BookingWhereUniqueInput
+  create: Prisma.XOR<Prisma.BookingCreateWithoutAdminInput, Prisma.BookingUncheckedCreateWithoutAdminInput>
+}
+
+export type BookingCreateManyAdminInputEnvelope = {
+  data: Prisma.BookingCreateManyAdminInput | Prisma.BookingCreateManyAdminInput[]
+  skipDuplicates?: boolean
+}
+
+export type BookingUpsertWithWhereUniqueWithoutAdminInput = {
+  where: Prisma.BookingWhereUniqueInput
+  update: Prisma.XOR<Prisma.BookingUpdateWithoutAdminInput, Prisma.BookingUncheckedUpdateWithoutAdminInput>
+  create: Prisma.XOR<Prisma.BookingCreateWithoutAdminInput, Prisma.BookingUncheckedCreateWithoutAdminInput>
+}
+
+export type BookingUpdateWithWhereUniqueWithoutAdminInput = {
+  where: Prisma.BookingWhereUniqueInput
+  data: Prisma.XOR<Prisma.BookingUpdateWithoutAdminInput, Prisma.BookingUncheckedUpdateWithoutAdminInput>
+}
+
+export type BookingUpdateManyWithWhereWithoutAdminInput = {
+  where: Prisma.BookingScalarWhereInput
+  data: Prisma.XOR<Prisma.BookingUpdateManyMutationInput, Prisma.BookingUncheckedUpdateManyWithoutAdminInput>
+}
+
+export type BookingScalarWhereInput = {
+  AND?: Prisma.BookingScalarWhereInput | Prisma.BookingScalarWhereInput[]
+  OR?: Prisma.BookingScalarWhereInput[]
+  NOT?: Prisma.BookingScalarWhereInput | Prisma.BookingScalarWhereInput[]
+  id?: Prisma.IntFilter<"Booking"> | number
+  adminId?: Prisma.IntFilter<"Booking"> | number
+  clientId?: Prisma.IntFilter<"Booking"> | number
+  startAt?: Prisma.DateTimeFilter<"Booking"> | Date | string
+  endAt?: Prisma.DateTimeFilter<"Booking"> | Date | string
+  status?: Prisma.EnumBookingStatusFilter<"Booking"> | $Enums.BookingStatus
+  allowOverlap?: Prisma.BoolFilter<"Booking"> | boolean
+  subtotal?: Prisma.IntFilter<"Booking"> | number
+  discount?: Prisma.IntFilter<"Booking"> | number
+  total?: Prisma.IntFilter<"Booking"> | number
+  paidAmount?: Prisma.IntFilter<"Booking"> | number
+  paymentStatus?: Prisma.EnumPaymentStatusFilter<"Booking"> | $Enums.PaymentStatus
+  note?: Prisma.StringNullableFilter<"Booking"> | string | null
+  createdAt?: Prisma.DateTimeFilter<"Booking"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"Booking"> | Date | string
+}
+
 export type BookingCreateWithoutClientInput = {
   startAt: Date | string
   endAt: Date | string
@@ -724,6 +882,7 @@ export type BookingCreateWithoutClientInput = {
   note?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  admin: Prisma.AdminCreateNestedOneWithoutBookingsInput
   items?: Prisma.BookingItemCreateNestedManyWithoutBookingInput
   payments?: Prisma.PaymentCreateNestedManyWithoutBookingInput
   smsLogs?: Prisma.SmsLogCreateNestedManyWithoutBookingInput
@@ -731,6 +890,7 @@ export type BookingCreateWithoutClientInput = {
 
 export type BookingUncheckedCreateWithoutClientInput = {
   id?: number
+  adminId: number
   startAt: Date | string
   endAt: Date | string
   status?: $Enums.BookingStatus
@@ -774,26 +934,6 @@ export type BookingUpdateManyWithWhereWithoutClientInput = {
   data: Prisma.XOR<Prisma.BookingUpdateManyMutationInput, Prisma.BookingUncheckedUpdateManyWithoutClientInput>
 }
 
-export type BookingScalarWhereInput = {
-  AND?: Prisma.BookingScalarWhereInput | Prisma.BookingScalarWhereInput[]
-  OR?: Prisma.BookingScalarWhereInput[]
-  NOT?: Prisma.BookingScalarWhereInput | Prisma.BookingScalarWhereInput[]
-  id?: Prisma.IntFilter<"Booking"> | number
-  clientId?: Prisma.IntFilter<"Booking"> | number
-  startAt?: Prisma.DateTimeFilter<"Booking"> | Date | string
-  endAt?: Prisma.DateTimeFilter<"Booking"> | Date | string
-  status?: Prisma.EnumBookingStatusFilter<"Booking"> | $Enums.BookingStatus
-  allowOverlap?: Prisma.BoolFilter<"Booking"> | boolean
-  subtotal?: Prisma.IntFilter<"Booking"> | number
-  discount?: Prisma.IntFilter<"Booking"> | number
-  total?: Prisma.IntFilter<"Booking"> | number
-  paidAmount?: Prisma.IntFilter<"Booking"> | number
-  paymentStatus?: Prisma.EnumPaymentStatusFilter<"Booking"> | $Enums.PaymentStatus
-  note?: Prisma.StringNullableFilter<"Booking"> | string | null
-  createdAt?: Prisma.DateTimeFilter<"Booking"> | Date | string
-  updatedAt?: Prisma.DateTimeFilter<"Booking"> | Date | string
-}
-
 export type BookingCreateWithoutItemsInput = {
   startAt: Date | string
   endAt: Date | string
@@ -807,6 +947,7 @@ export type BookingCreateWithoutItemsInput = {
   note?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  admin: Prisma.AdminCreateNestedOneWithoutBookingsInput
   client: Prisma.ClientCreateNestedOneWithoutBookingsInput
   payments?: Prisma.PaymentCreateNestedManyWithoutBookingInput
   smsLogs?: Prisma.SmsLogCreateNestedManyWithoutBookingInput
@@ -814,6 +955,7 @@ export type BookingCreateWithoutItemsInput = {
 
 export type BookingUncheckedCreateWithoutItemsInput = {
   id?: number
+  adminId: number
   clientId: number
   startAt: Date | string
   endAt: Date | string
@@ -860,6 +1002,7 @@ export type BookingUpdateWithoutItemsInput = {
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  admin?: Prisma.AdminUpdateOneRequiredWithoutBookingsNestedInput
   client?: Prisma.ClientUpdateOneRequiredWithoutBookingsNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutBookingNestedInput
   smsLogs?: Prisma.SmsLogUpdateManyWithoutBookingNestedInput
@@ -867,6 +1010,7 @@ export type BookingUpdateWithoutItemsInput = {
 
 export type BookingUncheckedUpdateWithoutItemsInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
+  adminId?: Prisma.IntFieldUpdateOperationsInput | number
   clientId?: Prisma.IntFieldUpdateOperationsInput | number
   startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -897,6 +1041,7 @@ export type BookingCreateWithoutPaymentsInput = {
   note?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  admin: Prisma.AdminCreateNestedOneWithoutBookingsInput
   client: Prisma.ClientCreateNestedOneWithoutBookingsInput
   items?: Prisma.BookingItemCreateNestedManyWithoutBookingInput
   smsLogs?: Prisma.SmsLogCreateNestedManyWithoutBookingInput
@@ -904,6 +1049,7 @@ export type BookingCreateWithoutPaymentsInput = {
 
 export type BookingUncheckedCreateWithoutPaymentsInput = {
   id?: number
+  adminId: number
   clientId: number
   startAt: Date | string
   endAt: Date | string
@@ -950,6 +1096,7 @@ export type BookingUpdateWithoutPaymentsInput = {
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  admin?: Prisma.AdminUpdateOneRequiredWithoutBookingsNestedInput
   client?: Prisma.ClientUpdateOneRequiredWithoutBookingsNestedInput
   items?: Prisma.BookingItemUpdateManyWithoutBookingNestedInput
   smsLogs?: Prisma.SmsLogUpdateManyWithoutBookingNestedInput
@@ -957,6 +1104,7 @@ export type BookingUpdateWithoutPaymentsInput = {
 
 export type BookingUncheckedUpdateWithoutPaymentsInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
+  adminId?: Prisma.IntFieldUpdateOperationsInput | number
   clientId?: Prisma.IntFieldUpdateOperationsInput | number
   startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -987,6 +1135,7 @@ export type BookingCreateWithoutSmsLogsInput = {
   note?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  admin: Prisma.AdminCreateNestedOneWithoutBookingsInput
   client: Prisma.ClientCreateNestedOneWithoutBookingsInput
   items?: Prisma.BookingItemCreateNestedManyWithoutBookingInput
   payments?: Prisma.PaymentCreateNestedManyWithoutBookingInput
@@ -994,6 +1143,7 @@ export type BookingCreateWithoutSmsLogsInput = {
 
 export type BookingUncheckedCreateWithoutSmsLogsInput = {
   id?: number
+  adminId: number
   clientId: number
   startAt: Date | string
   endAt: Date | string
@@ -1040,6 +1190,7 @@ export type BookingUpdateWithoutSmsLogsInput = {
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  admin?: Prisma.AdminUpdateOneRequiredWithoutBookingsNestedInput
   client?: Prisma.ClientUpdateOneRequiredWithoutBookingsNestedInput
   items?: Prisma.BookingItemUpdateManyWithoutBookingNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutBookingNestedInput
@@ -1047,6 +1198,7 @@ export type BookingUpdateWithoutSmsLogsInput = {
 
 export type BookingUncheckedUpdateWithoutSmsLogsInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
+  adminId?: Prisma.IntFieldUpdateOperationsInput | number
   clientId?: Prisma.IntFieldUpdateOperationsInput | number
   startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1064,8 +1216,82 @@ export type BookingUncheckedUpdateWithoutSmsLogsInput = {
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutBookingNestedInput
 }
 
+export type BookingCreateManyAdminInput = {
+  id?: number
+  clientId: number
+  startAt: Date | string
+  endAt: Date | string
+  status?: $Enums.BookingStatus
+  allowOverlap?: boolean
+  subtotal?: number
+  discount?: number
+  total?: number
+  paidAmount?: number
+  paymentStatus?: $Enums.PaymentStatus
+  note?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type BookingUpdateWithoutAdminInput = {
+  startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
+  allowOverlap?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  subtotal?: Prisma.IntFieldUpdateOperationsInput | number
+  discount?: Prisma.IntFieldUpdateOperationsInput | number
+  total?: Prisma.IntFieldUpdateOperationsInput | number
+  paidAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  client?: Prisma.ClientUpdateOneRequiredWithoutBookingsNestedInput
+  items?: Prisma.BookingItemUpdateManyWithoutBookingNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutBookingNestedInput
+  smsLogs?: Prisma.SmsLogUpdateManyWithoutBookingNestedInput
+}
+
+export type BookingUncheckedUpdateWithoutAdminInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  clientId?: Prisma.IntFieldUpdateOperationsInput | number
+  startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
+  allowOverlap?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  subtotal?: Prisma.IntFieldUpdateOperationsInput | number
+  discount?: Prisma.IntFieldUpdateOperationsInput | number
+  total?: Prisma.IntFieldUpdateOperationsInput | number
+  paidAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  items?: Prisma.BookingItemUncheckedUpdateManyWithoutBookingNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutBookingNestedInput
+  smsLogs?: Prisma.SmsLogUncheckedUpdateManyWithoutBookingNestedInput
+}
+
+export type BookingUncheckedUpdateManyWithoutAdminInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  clientId?: Prisma.IntFieldUpdateOperationsInput | number
+  startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
+  allowOverlap?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  subtotal?: Prisma.IntFieldUpdateOperationsInput | number
+  discount?: Prisma.IntFieldUpdateOperationsInput | number
+  total?: Prisma.IntFieldUpdateOperationsInput | number
+  paidAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
 export type BookingCreateManyClientInput = {
   id?: number
+  adminId: number
   startAt: Date | string
   endAt: Date | string
   status?: $Enums.BookingStatus
@@ -1093,6 +1319,7 @@ export type BookingUpdateWithoutClientInput = {
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  admin?: Prisma.AdminUpdateOneRequiredWithoutBookingsNestedInput
   items?: Prisma.BookingItemUpdateManyWithoutBookingNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutBookingNestedInput
   smsLogs?: Prisma.SmsLogUpdateManyWithoutBookingNestedInput
@@ -1100,6 +1327,7 @@ export type BookingUpdateWithoutClientInput = {
 
 export type BookingUncheckedUpdateWithoutClientInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
+  adminId?: Prisma.IntFieldUpdateOperationsInput | number
   startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
@@ -1119,6 +1347,7 @@ export type BookingUncheckedUpdateWithoutClientInput = {
 
 export type BookingUncheckedUpdateManyWithoutClientInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
+  adminId?: Prisma.IntFieldUpdateOperationsInput | number
   startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
@@ -1184,6 +1413,7 @@ export type BookingCountOutputTypeCountSmsLogsArgs<ExtArgs extends runtime.Types
 
 export type BookingSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  adminId?: boolean
   clientId?: boolean
   startAt?: boolean
   endAt?: boolean
@@ -1197,6 +1427,7 @@ export type BookingSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   note?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  admin?: boolean | Prisma.AdminDefaultArgs<ExtArgs>
   client?: boolean | Prisma.ClientDefaultArgs<ExtArgs>
   items?: boolean | Prisma.Booking$itemsArgs<ExtArgs>
   payments?: boolean | Prisma.Booking$paymentsArgs<ExtArgs>
@@ -1206,6 +1437,7 @@ export type BookingSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
 
 export type BookingSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  adminId?: boolean
   clientId?: boolean
   startAt?: boolean
   endAt?: boolean
@@ -1219,11 +1451,13 @@ export type BookingSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   note?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  admin?: boolean | Prisma.AdminDefaultArgs<ExtArgs>
   client?: boolean | Prisma.ClientDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["booking"]>
 
 export type BookingSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  adminId?: boolean
   clientId?: boolean
   startAt?: boolean
   endAt?: boolean
@@ -1237,11 +1471,13 @@ export type BookingSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   note?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  admin?: boolean | Prisma.AdminDefaultArgs<ExtArgs>
   client?: boolean | Prisma.ClientDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["booking"]>
 
 export type BookingSelectScalar = {
   id?: boolean
+  adminId?: boolean
   clientId?: boolean
   startAt?: boolean
   endAt?: boolean
@@ -1257,8 +1493,9 @@ export type BookingSelectScalar = {
   updatedAt?: boolean
 }
 
-export type BookingOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "clientId" | "startAt" | "endAt" | "status" | "allowOverlap" | "subtotal" | "discount" | "total" | "paidAmount" | "paymentStatus" | "note" | "createdAt" | "updatedAt", ExtArgs["result"]["booking"]>
+export type BookingOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "adminId" | "clientId" | "startAt" | "endAt" | "status" | "allowOverlap" | "subtotal" | "discount" | "total" | "paidAmount" | "paymentStatus" | "note" | "createdAt" | "updatedAt", ExtArgs["result"]["booking"]>
 export type BookingInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  admin?: boolean | Prisma.AdminDefaultArgs<ExtArgs>
   client?: boolean | Prisma.ClientDefaultArgs<ExtArgs>
   items?: boolean | Prisma.Booking$itemsArgs<ExtArgs>
   payments?: boolean | Prisma.Booking$paymentsArgs<ExtArgs>
@@ -1266,15 +1503,18 @@ export type BookingInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs
   _count?: boolean | Prisma.BookingCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type BookingIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  admin?: boolean | Prisma.AdminDefaultArgs<ExtArgs>
   client?: boolean | Prisma.ClientDefaultArgs<ExtArgs>
 }
 export type BookingIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  admin?: boolean | Prisma.AdminDefaultArgs<ExtArgs>
   client?: boolean | Prisma.ClientDefaultArgs<ExtArgs>
 }
 
 export type $BookingPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Booking"
   objects: {
+    admin: Prisma.$AdminPayload<ExtArgs>
     client: Prisma.$ClientPayload<ExtArgs>
     items: Prisma.$BookingItemPayload<ExtArgs>[]
     payments: Prisma.$PaymentPayload<ExtArgs>[]
@@ -1282,6 +1522,7 @@ export type $BookingPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
+    adminId: number
     clientId: number
     startAt: Date
     endAt: Date
@@ -1689,6 +1930,7 @@ readonly fields: BookingFieldRefs;
  */
 export interface Prisma__BookingClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  admin<T extends Prisma.AdminDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AdminDefaultArgs<ExtArgs>>): Prisma.Prisma__AdminClient<runtime.Types.Result.GetResult<Prisma.$AdminPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   client<T extends Prisma.ClientDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ClientDefaultArgs<ExtArgs>>): Prisma.Prisma__ClientClient<runtime.Types.Result.GetResult<Prisma.$ClientPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   items<T extends Prisma.Booking$itemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Booking$itemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BookingItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   payments<T extends Prisma.Booking$paymentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Booking$paymentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -1723,6 +1965,7 @@ export interface Prisma__BookingClient<T, Null = never, ExtArgs extends runtime.
  */
 export interface BookingFieldRefs {
   readonly id: Prisma.FieldRef<"Booking", 'Int'>
+  readonly adminId: Prisma.FieldRef<"Booking", 'Int'>
   readonly clientId: Prisma.FieldRef<"Booking", 'Int'>
   readonly startAt: Prisma.FieldRef<"Booking", 'DateTime'>
   readonly endAt: Prisma.FieldRef<"Booking", 'DateTime'>

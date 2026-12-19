@@ -113,6 +113,7 @@ export async function scheduleBookingSms(bookingId: number) {
     await prisma.smsLog.createMany({
       data: rows.map((r) => ({
         ...r,
+        adminId: booking.adminId,
         clientId: booking.clientId,
         bookingId: booking.id,
         phone: booking.client.phone,
@@ -138,6 +139,7 @@ export async function onBookingCancelled(bookingId: number) {
 
     await prisma.smsLog.create({
       data: {
+        adminId: booking.adminId,
         clientId: booking.clientId,
         bookingId: booking.id,
         type: "CANCELLATION",
@@ -190,6 +192,7 @@ export async function onBookingRescheduled(bookingId: number) {
     await prisma.smsLog.createMany({
       data: rows.map((r) => ({
         ...r,
+        adminId: booking.adminId,
         clientId: booking.clientId,
         bookingId: booking.id,
         phone: booking.client.phone,

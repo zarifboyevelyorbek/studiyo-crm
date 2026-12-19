@@ -9,7 +9,7 @@ async function main() {
 
   // Bosh superadmin
   const passwordHash = await bcrypt.hash(env.ADMIN_PASSWORD, 10);
-  await prisma.admin.upsert({
+  const admin = await prisma.admin.upsert({
     where: { login: env.ADMIN_LOGIN },
     update: { role: "SUPERADMIN" },
     create: { login: env.ADMIN_LOGIN, passwordHash, role: "SUPERADMIN" },
@@ -28,9 +28,9 @@ async function main() {
   ];
   for (const s of services) {
     await prisma.service.upsert({
-      where: { name: s.name },
+      where: { adminId_name: { adminId: admin.id, name: s.name } },
       update: {},
-      create: s,
+      create: { ...s, adminId: admin.id },
     });
   }
 
@@ -46,9 +46,9 @@ async function main() {
   ];
   for (const a of accounts) {
     await prisma.account.upsert({
-      where: { name: a.name },
+      where: { adminId_name: { adminId: admin.id, name: a.name } },
       update: {},
-      create: a,
+      create: { ...a, adminId: admin.id },
     });
   }
 
@@ -66,32 +66,35 @@ async function main() {
   ];
   for (const c of categories) {
     await prisma.category.upsert({
-      where: { name_kind: { name: c.name, kind: c.kind } },
+      where: { adminId_name_kind: { adminId: admin.id, name: c.name, kind: c.kind } },
       update: {},
-      create: c,
+      create: { ...c, adminId: admin.id },
     });
   }
 
   // Daftar yuritilishidan oldin kiritilgan to'lovlarni kirim sifatida ko'chirish
-  const incomeCategory = await prisma.category.findUniqueOrThrow({
-    where: { name_kind: { name: "Xizmat tushumi", kind: "INCOME" } },
-  });
   const orphans = await prisma.payment.findMany({
     where: { voidedAt: null, transaction: { is: null } },
     include: { booking: { include: { client: true } } },
   });
   for (const p of orphans) {
-    const account = await prisma.account.findUnique({
-      where: { paymentMethod: p.method },
-    });
+    const [account, incomeCategory] = await Promise.all([
+      prisma.account.findUnique({
+        where: { adminId_paymentMethod: { adminId: p.adminId, paymentMethod: p.method } },
+      }),
+      prisma.category.findUnique({
+        where: { adminId_name_kind: { adminId: p.adminId, name: "Xizmat tushumi", kind: "INCOME" } },
+      }),
+    ]);
     if (!account) continue;
     await prisma.transaction.create({
       data: {
+        adminId: p.adminId,
         type: "INCOME",
         amount: p.amount,
         occurredAt: p.paidAt,
         accountId: account.id,
-        categoryId: incomeCategory.id,
+        categoryId: incomeCategory?.id,
         paymentId: p.id,
         bookingId: p.bookingId,
         counterparty: `${p.booking.client.firstName} ${p.booking.client.lastName}`,
