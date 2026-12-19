@@ -30,4 +30,4 @@ databases:
   - name: studio-crm-db
     plan: free
     databaseName: studio_crm
-    user: postgres
+    user: studio_crm
