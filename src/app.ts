@@ -12,6 +12,7 @@ import { clientsRouter } from "./routes/clients";
 import { financeRouter } from "./routes/finance";
 import { servicesRouter } from "./routes/services";
 import { smsRouter } from "./routes/sms";
+import { telegramRouter, telegramWebhookRouter } from "./routes/telegram";
 
 export const app = express();
 
@@ -31,6 +32,8 @@ app.use("/api/v1/services", requireAuth, servicesRouter);
 app.use("/api/v1/bookings", requireAuth, bookingsRouter);
 app.use("/api/v1/finance", requireAuth, financeRouter);
 app.use("/api/v1/sms", requireAuth, smsRouter);
+app.use("/api/v1/telegram/webhook", telegramWebhookRouter);
+app.use("/api/v1/telegram", requireAuth, telegramRouter);
 
 // Tayyor frontend'ni shu serverning o'zi beradi (telefon ham shu manzildan kiradi)
 const dist = path.resolve(process.cwd(), "frontend/dist");

@@ -42,6 +42,8 @@ export type ClientMinAggregateOutputType = {
   firstName: string | null
   lastName: string | null
   phone: string | null
+  telegramChatId: string | null
+  telegramUsername: string | null
   source: $Enums.ClientSource | null
   note: string | null
   createdAt: Date | null
@@ -54,6 +56,8 @@ export type ClientMaxAggregateOutputType = {
   firstName: string | null
   lastName: string | null
   phone: string | null
+  telegramChatId: string | null
+  telegramUsername: string | null
   source: $Enums.ClientSource | null
   note: string | null
   createdAt: Date | null
@@ -66,6 +70,8 @@ export type ClientCountAggregateOutputType = {
   firstName: number
   lastName: number
   phone: number
+  telegramChatId: number
+  telegramUsername: number
   source: number
   note: number
   createdAt: number
@@ -90,6 +96,8 @@ export type ClientMinAggregateInputType = {
   firstName?: true
   lastName?: true
   phone?: true
+  telegramChatId?: true
+  telegramUsername?: true
   source?: true
   note?: true
   createdAt?: true
@@ -102,6 +110,8 @@ export type ClientMaxAggregateInputType = {
   firstName?: true
   lastName?: true
   phone?: true
+  telegramChatId?: true
+  telegramUsername?: true
   source?: true
   note?: true
   createdAt?: true
@@ -114,6 +124,8 @@ export type ClientCountAggregateInputType = {
   firstName?: true
   lastName?: true
   phone?: true
+  telegramChatId?: true
+  telegramUsername?: true
   source?: true
   note?: true
   createdAt?: true
@@ -213,6 +225,8 @@ export type ClientGroupByOutputType = {
   firstName: string
   lastName: string
   phone: string
+  telegramChatId: string | null
+  telegramUsername: string | null
   source: $Enums.ClientSource | null
   note: string | null
   createdAt: Date
@@ -248,6 +262,8 @@ export type ClientWhereInput = {
   firstName?: Prisma.StringFilter<"Client"> | string
   lastName?: Prisma.StringFilter<"Client"> | string
   phone?: Prisma.StringFilter<"Client"> | string
+  telegramChatId?: Prisma.StringNullableFilter<"Client"> | string | null
+  telegramUsername?: Prisma.StringNullableFilter<"Client"> | string | null
   source?: Prisma.EnumClientSourceNullableFilter<"Client"> | $Enums.ClientSource | null
   note?: Prisma.StringNullableFilter<"Client"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Client"> | Date | string
@@ -263,6 +279,8 @@ export type ClientOrderByWithRelationInput = {
   firstName?: Prisma.SortOrder
   lastName?: Prisma.SortOrder
   phone?: Prisma.SortOrder
+  telegramChatId?: Prisma.SortOrderInput | Prisma.SortOrder
+  telegramUsername?: Prisma.SortOrderInput | Prisma.SortOrder
   source?: Prisma.SortOrderInput | Prisma.SortOrder
   note?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -282,6 +300,8 @@ export type ClientWhereUniqueInput = Prisma.AtLeast<{
   firstName?: Prisma.StringFilter<"Client"> | string
   lastName?: Prisma.StringFilter<"Client"> | string
   phone?: Prisma.StringFilter<"Client"> | string
+  telegramChatId?: Prisma.StringNullableFilter<"Client"> | string | null
+  telegramUsername?: Prisma.StringNullableFilter<"Client"> | string | null
   source?: Prisma.EnumClientSourceNullableFilter<"Client"> | $Enums.ClientSource | null
   note?: Prisma.StringNullableFilter<"Client"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Client"> | Date | string
@@ -297,6 +317,8 @@ export type ClientOrderByWithAggregationInput = {
   firstName?: Prisma.SortOrder
   lastName?: Prisma.SortOrder
   phone?: Prisma.SortOrder
+  telegramChatId?: Prisma.SortOrderInput | Prisma.SortOrder
+  telegramUsername?: Prisma.SortOrderInput | Prisma.SortOrder
   source?: Prisma.SortOrderInput | Prisma.SortOrder
   note?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -317,6 +339,8 @@ export type ClientScalarWhereWithAggregatesInput = {
   firstName?: Prisma.StringWithAggregatesFilter<"Client"> | string
   lastName?: Prisma.StringWithAggregatesFilter<"Client"> | string
   phone?: Prisma.StringWithAggregatesFilter<"Client"> | string
+  telegramChatId?: Prisma.StringNullableWithAggregatesFilter<"Client"> | string | null
+  telegramUsername?: Prisma.StringNullableWithAggregatesFilter<"Client"> | string | null
   source?: Prisma.EnumClientSourceNullableWithAggregatesFilter<"Client"> | $Enums.ClientSource | null
   note?: Prisma.StringNullableWithAggregatesFilter<"Client"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Client"> | Date | string
@@ -327,6 +351,8 @@ export type ClientCreateInput = {
   firstName: string
   lastName: string
   phone: string
+  telegramChatId?: string | null
+  telegramUsername?: string | null
   source?: $Enums.ClientSource | null
   note?: string | null
   createdAt?: Date | string
@@ -342,6 +368,8 @@ export type ClientUncheckedCreateInput = {
   firstName: string
   lastName: string
   phone: string
+  telegramChatId?: string | null
+  telegramUsername?: string | null
   source?: $Enums.ClientSource | null
   note?: string | null
   createdAt?: Date | string
@@ -354,6 +382,8 @@ export type ClientUpdateInput = {
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
+  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   source?: Prisma.NullableEnumClientSourceFieldUpdateOperationsInput | $Enums.ClientSource | null
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -369,6 +399,8 @@ export type ClientUncheckedUpdateInput = {
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
+  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   source?: Prisma.NullableEnumClientSourceFieldUpdateOperationsInput | $Enums.ClientSource | null
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -383,6 +415,8 @@ export type ClientCreateManyInput = {
   firstName: string
   lastName: string
   phone: string
+  telegramChatId?: string | null
+  telegramUsername?: string | null
   source?: $Enums.ClientSource | null
   note?: string | null
   createdAt?: Date | string
@@ -393,6 +427,8 @@ export type ClientUpdateManyMutationInput = {
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
+  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   source?: Prisma.NullableEnumClientSourceFieldUpdateOperationsInput | $Enums.ClientSource | null
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -405,6 +441,8 @@ export type ClientUncheckedUpdateManyInput = {
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
+  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   source?: Prisma.NullableEnumClientSourceFieldUpdateOperationsInput | $Enums.ClientSource | null
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -432,6 +470,8 @@ export type ClientCountOrderByAggregateInput = {
   firstName?: Prisma.SortOrder
   lastName?: Prisma.SortOrder
   phone?: Prisma.SortOrder
+  telegramChatId?: Prisma.SortOrder
+  telegramUsername?: Prisma.SortOrder
   source?: Prisma.SortOrder
   note?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -449,6 +489,8 @@ export type ClientMaxOrderByAggregateInput = {
   firstName?: Prisma.SortOrder
   lastName?: Prisma.SortOrder
   phone?: Prisma.SortOrder
+  telegramChatId?: Prisma.SortOrder
+  telegramUsername?: Prisma.SortOrder
   source?: Prisma.SortOrder
   note?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -461,6 +503,8 @@ export type ClientMinOrderByAggregateInput = {
   firstName?: Prisma.SortOrder
   lastName?: Prisma.SortOrder
   phone?: Prisma.SortOrder
+  telegramChatId?: Prisma.SortOrder
+  telegramUsername?: Prisma.SortOrder
   source?: Prisma.SortOrder
   note?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -555,6 +599,8 @@ export type ClientCreateWithoutAdminInput = {
   firstName: string
   lastName: string
   phone: string
+  telegramChatId?: string | null
+  telegramUsername?: string | null
   source?: $Enums.ClientSource | null
   note?: string | null
   createdAt?: Date | string
@@ -568,6 +614,8 @@ export type ClientUncheckedCreateWithoutAdminInput = {
   firstName: string
   lastName: string
   phone: string
+  telegramChatId?: string | null
+  telegramUsername?: string | null
   source?: $Enums.ClientSource | null
   note?: string | null
   createdAt?: Date | string
@@ -611,6 +659,8 @@ export type ClientScalarWhereInput = {
   firstName?: Prisma.StringFilter<"Client"> | string
   lastName?: Prisma.StringFilter<"Client"> | string
   phone?: Prisma.StringFilter<"Client"> | string
+  telegramChatId?: Prisma.StringNullableFilter<"Client"> | string | null
+  telegramUsername?: Prisma.StringNullableFilter<"Client"> | string | null
   source?: Prisma.EnumClientSourceNullableFilter<"Client"> | $Enums.ClientSource | null
   note?: Prisma.StringNullableFilter<"Client"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Client"> | Date | string
@@ -621,6 +671,8 @@ export type ClientCreateWithoutBookingsInput = {
   firstName: string
   lastName: string
   phone: string
+  telegramChatId?: string | null
+  telegramUsername?: string | null
   source?: $Enums.ClientSource | null
   note?: string | null
   createdAt?: Date | string
@@ -635,6 +687,8 @@ export type ClientUncheckedCreateWithoutBookingsInput = {
   firstName: string
   lastName: string
   phone: string
+  telegramChatId?: string | null
+  telegramUsername?: string | null
   source?: $Enums.ClientSource | null
   note?: string | null
   createdAt?: Date | string
@@ -662,6 +716,8 @@ export type ClientUpdateWithoutBookingsInput = {
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
+  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   source?: Prisma.NullableEnumClientSourceFieldUpdateOperationsInput | $Enums.ClientSource | null
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -676,6 +732,8 @@ export type ClientUncheckedUpdateWithoutBookingsInput = {
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
+  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   source?: Prisma.NullableEnumClientSourceFieldUpdateOperationsInput | $Enums.ClientSource | null
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -687,6 +745,8 @@ export type ClientCreateWithoutSmsLogsInput = {
   firstName: string
   lastName: string
   phone: string
+  telegramChatId?: string | null
+  telegramUsername?: string | null
   source?: $Enums.ClientSource | null
   note?: string | null
   createdAt?: Date | string
@@ -701,6 +761,8 @@ export type ClientUncheckedCreateWithoutSmsLogsInput = {
   firstName: string
   lastName: string
   phone: string
+  telegramChatId?: string | null
+  telegramUsername?: string | null
   source?: $Enums.ClientSource | null
   note?: string | null
   createdAt?: Date | string
@@ -728,6 +790,8 @@ export type ClientUpdateWithoutSmsLogsInput = {
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
+  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   source?: Prisma.NullableEnumClientSourceFieldUpdateOperationsInput | $Enums.ClientSource | null
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -742,6 +806,8 @@ export type ClientUncheckedUpdateWithoutSmsLogsInput = {
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
+  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   source?: Prisma.NullableEnumClientSourceFieldUpdateOperationsInput | $Enums.ClientSource | null
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -754,6 +820,8 @@ export type ClientCreateManyAdminInput = {
   firstName: string
   lastName: string
   phone: string
+  telegramChatId?: string | null
+  telegramUsername?: string | null
   source?: $Enums.ClientSource | null
   note?: string | null
   createdAt?: Date | string
@@ -764,6 +832,8 @@ export type ClientUpdateWithoutAdminInput = {
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
+  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   source?: Prisma.NullableEnumClientSourceFieldUpdateOperationsInput | $Enums.ClientSource | null
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -777,6 +847,8 @@ export type ClientUncheckedUpdateWithoutAdminInput = {
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
+  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   source?: Prisma.NullableEnumClientSourceFieldUpdateOperationsInput | $Enums.ClientSource | null
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -790,6 +862,8 @@ export type ClientUncheckedUpdateManyWithoutAdminInput = {
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
+  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   source?: Prisma.NullableEnumClientSourceFieldUpdateOperationsInput | $Enums.ClientSource | null
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -842,6 +916,8 @@ export type ClientSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   firstName?: boolean
   lastName?: boolean
   phone?: boolean
+  telegramChatId?: boolean
+  telegramUsername?: boolean
   source?: boolean
   note?: boolean
   createdAt?: boolean
@@ -858,6 +934,8 @@ export type ClientSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extens
   firstName?: boolean
   lastName?: boolean
   phone?: boolean
+  telegramChatId?: boolean
+  telegramUsername?: boolean
   source?: boolean
   note?: boolean
   createdAt?: boolean
@@ -871,6 +949,8 @@ export type ClientSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extens
   firstName?: boolean
   lastName?: boolean
   phone?: boolean
+  telegramChatId?: boolean
+  telegramUsername?: boolean
   source?: boolean
   note?: boolean
   createdAt?: boolean
@@ -884,13 +964,15 @@ export type ClientSelectScalar = {
   firstName?: boolean
   lastName?: boolean
   phone?: boolean
+  telegramChatId?: boolean
+  telegramUsername?: boolean
   source?: boolean
   note?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type ClientOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "adminId" | "firstName" | "lastName" | "phone" | "source" | "note" | "createdAt" | "updatedAt", ExtArgs["result"]["client"]>
+export type ClientOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "adminId" | "firstName" | "lastName" | "phone" | "telegramChatId" | "telegramUsername" | "source" | "note" | "createdAt" | "updatedAt", ExtArgs["result"]["client"]>
 export type ClientInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   admin?: boolean | Prisma.AdminDefaultArgs<ExtArgs>
   bookings?: boolean | Prisma.Client$bookingsArgs<ExtArgs>
@@ -917,6 +999,8 @@ export type $ClientPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     firstName: string
     lastName: string
     phone: string
+    telegramChatId: string | null
+    telegramUsername: string | null
     source: $Enums.ClientSource | null
     note: string | null
     createdAt: Date
@@ -1352,6 +1436,8 @@ export interface ClientFieldRefs {
   readonly firstName: Prisma.FieldRef<"Client", 'String'>
   readonly lastName: Prisma.FieldRef<"Client", 'String'>
   readonly phone: Prisma.FieldRef<"Client", 'String'>
+  readonly telegramChatId: Prisma.FieldRef<"Client", 'String'>
+  readonly telegramUsername: Prisma.FieldRef<"Client", 'String'>
   readonly source: Prisma.FieldRef<"Client", 'ClientSource'>
   readonly note: Prisma.FieldRef<"Client", 'String'>
   readonly createdAt: Prisma.FieldRef<"Client", 'DateTime'>

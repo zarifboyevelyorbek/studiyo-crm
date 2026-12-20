@@ -47,6 +47,7 @@ smsRouter.get("/", async (_req, res) => {
     logs.map((l) => ({
       id: l.id,
       type: l.type,
+      channel: l.channel,
       phone: l.phone,
       text: l.text,
       status: l.status,

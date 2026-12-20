@@ -522,10 +522,6 @@ export type UserErrorLogUncheckedUpdateManyWithoutAdminNestedInput = {
   deleteMany?: Prisma.UserErrorLogScalarWhereInput | Prisma.UserErrorLogScalarWhereInput[]
 }
 
-export type NullableStringFieldUpdateOperationsInput = {
-  set?: string | null
-}
-
 export type NullableIntFieldUpdateOperationsInput = {
   set?: number | null
   increment?: number

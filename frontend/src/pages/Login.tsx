@@ -6,6 +6,7 @@ import {
 } from "../api";
 import { useAuth } from "../auth";
 import { LogoMark } from "../components/icons";
+import AppDownloadsCard from "../components/AppDownloadsCard";
 import Waveform from "../components/Waveform";
 
 export default function Login() {
@@ -229,6 +230,10 @@ export default function Login() {
               </p>
             </div>
           )}
+        </div>
+
+        <div className="mt-4 border-t border-line pt-3">
+          <AppDownloadsCard compact />
         </div>
       </form>
     </div>

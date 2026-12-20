@@ -80,6 +80,8 @@ clientsRouter.get("/overview", async (req, res) => {
       firstName: c.firstName,
       lastName: c.lastName,
       phone: c.phone,
+      telegramConnected: Boolean(c.telegramChatId),
+      telegramUsername: c.telegramUsername,
       createdAt: c.createdAt,
       visits: past.length,
       upcoming: c.bookings.length - past.length,

@@ -194,6 +194,8 @@ export interface ClientRow {
   firstName: string;
   lastName: string;
   phone: string;
+  telegramConnected?: boolean;
+  telegramUsername?: string | null;
   createdAt: string;
   visits: number;
   upcoming: number;
@@ -228,6 +230,8 @@ export interface ClientHistory {
     firstName: string;
     lastName: string;
     phone: string;
+    telegramChatId?: string | null;
+    telegramUsername?: string | null;
     source: string | null;
     note: string | null;
     createdAt: string;
@@ -356,6 +360,7 @@ export interface SmsStatusInfo {
 export interface SmsLogItem {
   id: number;
   type: SmsType;
+  channel?: "auto" | "telegram" | "sms";
   phone: string;
   text: string;
   status: SmsStatus;
@@ -365,4 +370,22 @@ export interface SmsLogItem {
   sentAt: string | null;
   bookingId: number | null;
   clientName?: string;
+}
+
+export interface TelegramSettings {
+  studioName: string;
+  studioPhone: string;
+  studioAddress: string;
+  studioHours: string;
+  studioLat: number | null;
+  studioLng: number | null;
+  studioAbout: string;
+  hasBot: boolean;
+  botUsername: string | null;
+  maskedToken: string | null;
+  webhookUrl: string;
+  stats: {
+    totalClients: number;
+    linkedClients: number;
+  };
 }

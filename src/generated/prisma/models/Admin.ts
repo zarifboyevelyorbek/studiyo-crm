@@ -29,11 +29,15 @@ export type AggregateAdmin = {
 export type AdminAvgAggregateOutputType = {
   id: number | null
   loginCount: number | null
+  studioLat: number | null
+  studioLng: number | null
 }
 
 export type AdminSumAggregateOutputType = {
   id: number | null
   loginCount: number | null
+  studioLat: number | null
+  studioLng: number | null
 }
 
 export type AdminMinAggregateOutputType = {
@@ -46,6 +50,16 @@ export type AdminMinAggregateOutputType = {
   lastLoginAt: Date | null
   lastSeenAt: Date | null
   createdAt: Date | null
+  studioName: string | null
+  studioPhone: string | null
+  studioAddress: string | null
+  studioHours: string | null
+  studioLat: number | null
+  studioLng: number | null
+  studioAbout: string | null
+  telegramBotToken: string | null
+  telegramBotUsername: string | null
+  telegramWebhookSecret: string | null
 }
 
 export type AdminMaxAggregateOutputType = {
@@ -58,6 +72,16 @@ export type AdminMaxAggregateOutputType = {
   lastLoginAt: Date | null
   lastSeenAt: Date | null
   createdAt: Date | null
+  studioName: string | null
+  studioPhone: string | null
+  studioAddress: string | null
+  studioHours: string | null
+  studioLat: number | null
+  studioLng: number | null
+  studioAbout: string | null
+  telegramBotToken: string | null
+  telegramBotUsername: string | null
+  telegramWebhookSecret: string | null
 }
 
 export type AdminCountAggregateOutputType = {
@@ -70,6 +94,16 @@ export type AdminCountAggregateOutputType = {
   lastLoginAt: number
   lastSeenAt: number
   createdAt: number
+  studioName: number
+  studioPhone: number
+  studioAddress: number
+  studioHours: number
+  studioLat: number
+  studioLng: number
+  studioAbout: number
+  telegramBotToken: number
+  telegramBotUsername: number
+  telegramWebhookSecret: number
   _all: number
 }
 
@@ -77,11 +111,15 @@ export type AdminCountAggregateOutputType = {
 export type AdminAvgAggregateInputType = {
   id?: true
   loginCount?: true
+  studioLat?: true
+  studioLng?: true
 }
 
 export type AdminSumAggregateInputType = {
   id?: true
   loginCount?: true
+  studioLat?: true
+  studioLng?: true
 }
 
 export type AdminMinAggregateInputType = {
@@ -94,6 +132,16 @@ export type AdminMinAggregateInputType = {
   lastLoginAt?: true
   lastSeenAt?: true
   createdAt?: true
+  studioName?: true
+  studioPhone?: true
+  studioAddress?: true
+  studioHours?: true
+  studioLat?: true
+  studioLng?: true
+  studioAbout?: true
+  telegramBotToken?: true
+  telegramBotUsername?: true
+  telegramWebhookSecret?: true
 }
 
 export type AdminMaxAggregateInputType = {
@@ -106,6 +154,16 @@ export type AdminMaxAggregateInputType = {
   lastLoginAt?: true
   lastSeenAt?: true
   createdAt?: true
+  studioName?: true
+  studioPhone?: true
+  studioAddress?: true
+  studioHours?: true
+  studioLat?: true
+  studioLng?: true
+  studioAbout?: true
+  telegramBotToken?: true
+  telegramBotUsername?: true
+  telegramWebhookSecret?: true
 }
 
 export type AdminCountAggregateInputType = {
@@ -118,6 +176,16 @@ export type AdminCountAggregateInputType = {
   lastLoginAt?: true
   lastSeenAt?: true
   createdAt?: true
+  studioName?: true
+  studioPhone?: true
+  studioAddress?: true
+  studioHours?: true
+  studioLat?: true
+  studioLng?: true
+  studioAbout?: true
+  telegramBotToken?: true
+  telegramBotUsername?: true
+  telegramWebhookSecret?: true
   _all?: true
 }
 
@@ -217,6 +285,16 @@ export type AdminGroupByOutputType = {
   lastLoginAt: Date | null
   lastSeenAt: Date | null
   createdAt: Date
+  studioName: string | null
+  studioPhone: string | null
+  studioAddress: string | null
+  studioHours: string | null
+  studioLat: number | null
+  studioLng: number | null
+  studioAbout: string | null
+  telegramBotToken: string | null
+  telegramBotUsername: string | null
+  telegramWebhookSecret: string | null
   _count: AdminCountAggregateOutputType | null
   _avg: AdminAvgAggregateOutputType | null
   _sum: AdminSumAggregateOutputType | null
@@ -252,6 +330,16 @@ export type AdminWhereInput = {
   lastLoginAt?: Prisma.DateTimeNullableFilter<"Admin"> | Date | string | null
   lastSeenAt?: Prisma.DateTimeNullableFilter<"Admin"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Admin"> | Date | string
+  studioName?: Prisma.StringNullableFilter<"Admin"> | string | null
+  studioPhone?: Prisma.StringNullableFilter<"Admin"> | string | null
+  studioAddress?: Prisma.StringNullableFilter<"Admin"> | string | null
+  studioHours?: Prisma.StringNullableFilter<"Admin"> | string | null
+  studioLat?: Prisma.FloatNullableFilter<"Admin"> | number | null
+  studioLng?: Prisma.FloatNullableFilter<"Admin"> | number | null
+  studioAbout?: Prisma.StringNullableFilter<"Admin"> | string | null
+  telegramBotToken?: Prisma.StringNullableFilter<"Admin"> | string | null
+  telegramBotUsername?: Prisma.StringNullableFilter<"Admin"> | string | null
+  telegramWebhookSecret?: Prisma.StringNullableFilter<"Admin"> | string | null
   errorLogs?: Prisma.UserErrorLogListRelationFilter
   clients?: Prisma.ClientListRelationFilter
   services?: Prisma.ServiceListRelationFilter
@@ -273,6 +361,16 @@ export type AdminOrderByWithRelationInput = {
   lastLoginAt?: Prisma.SortOrderInput | Prisma.SortOrder
   lastSeenAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  studioName?: Prisma.SortOrderInput | Prisma.SortOrder
+  studioPhone?: Prisma.SortOrderInput | Prisma.SortOrder
+  studioAddress?: Prisma.SortOrderInput | Prisma.SortOrder
+  studioHours?: Prisma.SortOrderInput | Prisma.SortOrder
+  studioLat?: Prisma.SortOrderInput | Prisma.SortOrder
+  studioLng?: Prisma.SortOrderInput | Prisma.SortOrder
+  studioAbout?: Prisma.SortOrderInput | Prisma.SortOrder
+  telegramBotToken?: Prisma.SortOrderInput | Prisma.SortOrder
+  telegramBotUsername?: Prisma.SortOrderInput | Prisma.SortOrder
+  telegramWebhookSecret?: Prisma.SortOrderInput | Prisma.SortOrder
   errorLogs?: Prisma.UserErrorLogOrderByRelationAggregateInput
   clients?: Prisma.ClientOrderByRelationAggregateInput
   services?: Prisma.ServiceOrderByRelationAggregateInput
@@ -297,6 +395,16 @@ export type AdminWhereUniqueInput = Prisma.AtLeast<{
   lastLoginAt?: Prisma.DateTimeNullableFilter<"Admin"> | Date | string | null
   lastSeenAt?: Prisma.DateTimeNullableFilter<"Admin"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Admin"> | Date | string
+  studioName?: Prisma.StringNullableFilter<"Admin"> | string | null
+  studioPhone?: Prisma.StringNullableFilter<"Admin"> | string | null
+  studioAddress?: Prisma.StringNullableFilter<"Admin"> | string | null
+  studioHours?: Prisma.StringNullableFilter<"Admin"> | string | null
+  studioLat?: Prisma.FloatNullableFilter<"Admin"> | number | null
+  studioLng?: Prisma.FloatNullableFilter<"Admin"> | number | null
+  studioAbout?: Prisma.StringNullableFilter<"Admin"> | string | null
+  telegramBotToken?: Prisma.StringNullableFilter<"Admin"> | string | null
+  telegramBotUsername?: Prisma.StringNullableFilter<"Admin"> | string | null
+  telegramWebhookSecret?: Prisma.StringNullableFilter<"Admin"> | string | null
   errorLogs?: Prisma.UserErrorLogListRelationFilter
   clients?: Prisma.ClientListRelationFilter
   services?: Prisma.ServiceListRelationFilter
@@ -318,6 +426,16 @@ export type AdminOrderByWithAggregationInput = {
   lastLoginAt?: Prisma.SortOrderInput | Prisma.SortOrder
   lastSeenAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  studioName?: Prisma.SortOrderInput | Prisma.SortOrder
+  studioPhone?: Prisma.SortOrderInput | Prisma.SortOrder
+  studioAddress?: Prisma.SortOrderInput | Prisma.SortOrder
+  studioHours?: Prisma.SortOrderInput | Prisma.SortOrder
+  studioLat?: Prisma.SortOrderInput | Prisma.SortOrder
+  studioLng?: Prisma.SortOrderInput | Prisma.SortOrder
+  studioAbout?: Prisma.SortOrderInput | Prisma.SortOrder
+  telegramBotToken?: Prisma.SortOrderInput | Prisma.SortOrder
+  telegramBotUsername?: Prisma.SortOrderInput | Prisma.SortOrder
+  telegramWebhookSecret?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.AdminCountOrderByAggregateInput
   _avg?: Prisma.AdminAvgOrderByAggregateInput
   _max?: Prisma.AdminMaxOrderByAggregateInput
@@ -338,6 +456,16 @@ export type AdminScalarWhereWithAggregatesInput = {
   lastLoginAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Admin"> | Date | string | null
   lastSeenAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Admin"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Admin"> | Date | string
+  studioName?: Prisma.StringNullableWithAggregatesFilter<"Admin"> | string | null
+  studioPhone?: Prisma.StringNullableWithAggregatesFilter<"Admin"> | string | null
+  studioAddress?: Prisma.StringNullableWithAggregatesFilter<"Admin"> | string | null
+  studioHours?: Prisma.StringNullableWithAggregatesFilter<"Admin"> | string | null
+  studioLat?: Prisma.FloatNullableWithAggregatesFilter<"Admin"> | number | null
+  studioLng?: Prisma.FloatNullableWithAggregatesFilter<"Admin"> | number | null
+  studioAbout?: Prisma.StringNullableWithAggregatesFilter<"Admin"> | string | null
+  telegramBotToken?: Prisma.StringNullableWithAggregatesFilter<"Admin"> | string | null
+  telegramBotUsername?: Prisma.StringNullableWithAggregatesFilter<"Admin"> | string | null
+  telegramWebhookSecret?: Prisma.StringNullableWithAggregatesFilter<"Admin"> | string | null
 }
 
 export type AdminCreateInput = {
@@ -349,6 +477,16 @@ export type AdminCreateInput = {
   lastLoginAt?: Date | string | null
   lastSeenAt?: Date | string | null
   createdAt?: Date | string
+  studioName?: string | null
+  studioPhone?: string | null
+  studioAddress?: string | null
+  studioHours?: string | null
+  studioLat?: number | null
+  studioLng?: number | null
+  studioAbout?: string | null
+  telegramBotToken?: string | null
+  telegramBotUsername?: string | null
+  telegramWebhookSecret?: string | null
   errorLogs?: Prisma.UserErrorLogCreateNestedManyWithoutAdminInput
   clients?: Prisma.ClientCreateNestedManyWithoutAdminInput
   services?: Prisma.ServiceCreateNestedManyWithoutAdminInput
@@ -370,6 +508,16 @@ export type AdminUncheckedCreateInput = {
   lastLoginAt?: Date | string | null
   lastSeenAt?: Date | string | null
   createdAt?: Date | string
+  studioName?: string | null
+  studioPhone?: string | null
+  studioAddress?: string | null
+  studioHours?: string | null
+  studioLat?: number | null
+  studioLng?: number | null
+  studioAbout?: string | null
+  telegramBotToken?: string | null
+  telegramBotUsername?: string | null
+  telegramWebhookSecret?: string | null
   errorLogs?: Prisma.UserErrorLogUncheckedCreateNestedManyWithoutAdminInput
   clients?: Prisma.ClientUncheckedCreateNestedManyWithoutAdminInput
   services?: Prisma.ServiceUncheckedCreateNestedManyWithoutAdminInput
@@ -390,6 +538,16 @@ export type AdminUpdateInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  studioName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  studioPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  studioAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  studioHours?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  studioLat?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  studioLng?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  studioAbout?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramBotToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramBotUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramWebhookSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   errorLogs?: Prisma.UserErrorLogUpdateManyWithoutAdminNestedInput
   clients?: Prisma.ClientUpdateManyWithoutAdminNestedInput
   services?: Prisma.ServiceUpdateManyWithoutAdminNestedInput
@@ -411,6 +569,16 @@ export type AdminUncheckedUpdateInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  studioName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  studioPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  studioAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  studioHours?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  studioLat?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  studioLng?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  studioAbout?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramBotToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramBotUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramWebhookSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   errorLogs?: Prisma.UserErrorLogUncheckedUpdateManyWithoutAdminNestedInput
   clients?: Prisma.ClientUncheckedUpdateManyWithoutAdminNestedInput
   services?: Prisma.ServiceUncheckedUpdateManyWithoutAdminNestedInput
@@ -432,6 +600,16 @@ export type AdminCreateManyInput = {
   lastLoginAt?: Date | string | null
   lastSeenAt?: Date | string | null
   createdAt?: Date | string
+  studioName?: string | null
+  studioPhone?: string | null
+  studioAddress?: string | null
+  studioHours?: string | null
+  studioLat?: number | null
+  studioLng?: number | null
+  studioAbout?: string | null
+  telegramBotToken?: string | null
+  telegramBotUsername?: string | null
+  telegramWebhookSecret?: string | null
 }
 
 export type AdminUpdateManyMutationInput = {
@@ -443,6 +621,16 @@ export type AdminUpdateManyMutationInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  studioName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  studioPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  studioAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  studioHours?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  studioLat?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  studioLng?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  studioAbout?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramBotToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramBotUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramWebhookSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type AdminUncheckedUpdateManyInput = {
@@ -455,6 +643,16 @@ export type AdminUncheckedUpdateManyInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  studioName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  studioPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  studioAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  studioHours?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  studioLat?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  studioLng?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  studioAbout?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramBotToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramBotUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramWebhookSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type AdminCountOrderByAggregateInput = {
@@ -467,11 +665,23 @@ export type AdminCountOrderByAggregateInput = {
   lastLoginAt?: Prisma.SortOrder
   lastSeenAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  studioName?: Prisma.SortOrder
+  studioPhone?: Prisma.SortOrder
+  studioAddress?: Prisma.SortOrder
+  studioHours?: Prisma.SortOrder
+  studioLat?: Prisma.SortOrder
+  studioLng?: Prisma.SortOrder
+  studioAbout?: Prisma.SortOrder
+  telegramBotToken?: Prisma.SortOrder
+  telegramBotUsername?: Prisma.SortOrder
+  telegramWebhookSecret?: Prisma.SortOrder
 }
 
 export type AdminAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
   loginCount?: Prisma.SortOrder
+  studioLat?: Prisma.SortOrder
+  studioLng?: Prisma.SortOrder
 }
 
 export type AdminMaxOrderByAggregateInput = {
@@ -484,6 +694,16 @@ export type AdminMaxOrderByAggregateInput = {
   lastLoginAt?: Prisma.SortOrder
   lastSeenAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  studioName?: Prisma.SortOrder
+  studioPhone?: Prisma.SortOrder
+  studioAddress?: Prisma.SortOrder
+  studioHours?: Prisma.SortOrder
+  studioLat?: Prisma.SortOrder
+  studioLng?: Prisma.SortOrder
+  studioAbout?: Prisma.SortOrder
+  telegramBotToken?: Prisma.SortOrder
+  telegramBotUsername?: Prisma.SortOrder
+  telegramWebhookSecret?: Prisma.SortOrder
 }
 
 export type AdminMinOrderByAggregateInput = {
@@ -496,11 +716,23 @@ export type AdminMinOrderByAggregateInput = {
   lastLoginAt?: Prisma.SortOrder
   lastSeenAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  studioName?: Prisma.SortOrder
+  studioPhone?: Prisma.SortOrder
+  studioAddress?: Prisma.SortOrder
+  studioHours?: Prisma.SortOrder
+  studioLat?: Prisma.SortOrder
+  studioLng?: Prisma.SortOrder
+  studioAbout?: Prisma.SortOrder
+  telegramBotToken?: Prisma.SortOrder
+  telegramBotUsername?: Prisma.SortOrder
+  telegramWebhookSecret?: Prisma.SortOrder
 }
 
 export type AdminSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
   loginCount?: Prisma.SortOrder
+  studioLat?: Prisma.SortOrder
+  studioLng?: Prisma.SortOrder
 }
 
 export type AdminNullableScalarRelationFilter = {
@@ -539,6 +771,18 @@ export type NullableDateTimeFieldUpdateOperationsInput = {
 
 export type DateTimeFieldUpdateOperationsInput = {
   set?: Date | string
+}
+
+export type NullableStringFieldUpdateOperationsInput = {
+  set?: string | null
+}
+
+export type NullableFloatFieldUpdateOperationsInput = {
+  set?: number | null
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
 }
 
 export type AdminCreateNestedOneWithoutErrorLogsInput = {
@@ -678,6 +922,16 @@ export type AdminCreateWithoutErrorLogsInput = {
   lastLoginAt?: Date | string | null
   lastSeenAt?: Date | string | null
   createdAt?: Date | string
+  studioName?: string | null
+  studioPhone?: string | null
+  studioAddress?: string | null
+  studioHours?: string | null
+  studioLat?: number | null
+  studioLng?: number | null
+  studioAbout?: string | null
+  telegramBotToken?: string | null
+  telegramBotUsername?: string | null
+  telegramWebhookSecret?: string | null
   clients?: Prisma.ClientCreateNestedManyWithoutAdminInput
   services?: Prisma.ServiceCreateNestedManyWithoutAdminInput
   bookings?: Prisma.BookingCreateNestedManyWithoutAdminInput
@@ -698,6 +952,16 @@ export type AdminUncheckedCreateWithoutErrorLogsInput = {
   lastLoginAt?: Date | string | null
   lastSeenAt?: Date | string | null
   createdAt?: Date | string
+  studioName?: string | null
+  studioPhone?: string | null
+  studioAddress?: string | null
+  studioHours?: string | null
+  studioLat?: number | null
+  studioLng?: number | null
+  studioAbout?: string | null
+  telegramBotToken?: string | null
+  telegramBotUsername?: string | null
+  telegramWebhookSecret?: string | null
   clients?: Prisma.ClientUncheckedCreateNestedManyWithoutAdminInput
   services?: Prisma.ServiceUncheckedCreateNestedManyWithoutAdminInput
   bookings?: Prisma.BookingUncheckedCreateNestedManyWithoutAdminInput
@@ -733,6 +997,16 @@ export type AdminUpdateWithoutErrorLogsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  studioName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  studioPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  studioAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  studioHours?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  studioLat?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  studioLng?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  studioAbout?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramBotToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramBotUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramWebhookSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clients?: Prisma.ClientUpdateManyWithoutAdminNestedInput
   services?: Prisma.ServiceUpdateManyWithoutAdminNestedInput
   bookings?: Prisma.BookingUpdateManyWithoutAdminNestedInput
@@ -753,6 +1027,16 @@ export type AdminUncheckedUpdateWithoutErrorLogsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  studioName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  studioPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  studioAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  studioHours?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  studioLat?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  studioLng?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  studioAbout?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramBotToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramBotUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramWebhookSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clients?: Prisma.ClientUncheckedUpdateManyWithoutAdminNestedInput
   services?: Prisma.ServiceUncheckedUpdateManyWithoutAdminNestedInput
   bookings?: Prisma.BookingUncheckedUpdateManyWithoutAdminNestedInput
@@ -772,6 +1056,16 @@ export type AdminCreateWithoutClientsInput = {
   lastLoginAt?: Date | string | null
   lastSeenAt?: Date | string | null
   createdAt?: Date | string
+  studioName?: string | null
+  studioPhone?: string | null
+  studioAddress?: string | null
+  studioHours?: string | null
+  studioLat?: number | null
+  studioLng?: number | null
+  studioAbout?: string | null
+  telegramBotToken?: string | null
+  telegramBotUsername?: string | null
+  telegramWebhookSecret?: string | null
   errorLogs?: Prisma.UserErrorLogCreateNestedManyWithoutAdminInput
   services?: Prisma.ServiceCreateNestedManyWithoutAdminInput
   bookings?: Prisma.BookingCreateNestedManyWithoutAdminInput
@@ -792,6 +1086,16 @@ export type AdminUncheckedCreateWithoutClientsInput = {
   lastLoginAt?: Date | string | null
   lastSeenAt?: Date | string | null
   createdAt?: Date | string
+  studioName?: string | null
+  studioPhone?: string | null
+  studioAddress?: string | null
+  studioHours?: string | null
+  studioLat?: number | null
+  studioLng?: number | null
+  studioAbout?: string | null
+  telegramBotToken?: string | null
+  telegramBotUsername?: string | null
+  telegramWebhookSecret?: string | null
   errorLogs?: Prisma.UserErrorLogUncheckedCreateNestedManyWithoutAdminInput
   services?: Prisma.ServiceUncheckedCreateNestedManyWithoutAdminInput
   bookings?: Prisma.BookingUncheckedCreateNestedManyWithoutAdminInput
@@ -827,6 +1131,16 @@ export type AdminUpdateWithoutClientsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  studioName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  studioPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  studioAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  studioHours?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  studioLat?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  studioLng?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  studioAbout?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramBotToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramBotUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramWebhookSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   errorLogs?: Prisma.UserErrorLogUpdateManyWithoutAdminNestedInput
   services?: Prisma.ServiceUpdateManyWithoutAdminNestedInput
   bookings?: Prisma.BookingUpdateManyWithoutAdminNestedInput
@@ -847,6 +1161,16 @@ export type AdminUncheckedUpdateWithoutClientsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  studioName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  studioPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  studioAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  studioHours?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  studioLat?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  studioLng?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  studioAbout?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramBotToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramBotUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramWebhookSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   errorLogs?: Prisma.UserErrorLogUncheckedUpdateManyWithoutAdminNestedInput
   services?: Prisma.ServiceUncheckedUpdateManyWithoutAdminNestedInput
   bookings?: Prisma.BookingUncheckedUpdateManyWithoutAdminNestedInput
@@ -866,6 +1190,16 @@ export type AdminCreateWithoutServicesInput = {
   lastLoginAt?: Date | string | null
   lastSeenAt?: Date | string | null
   createdAt?: Date | string
+  studioName?: string | null
+  studioPhone?: string | null
+  studioAddress?: string | null
+  studioHours?: string | null
+  studioLat?: number | null
+  studioLng?: number | null
+  studioAbout?: string | null
+  telegramBotToken?: string | null
+  telegramBotUsername?: string | null
+  telegramWebhookSecret?: string | null
   errorLogs?: Prisma.UserErrorLogCreateNestedManyWithoutAdminInput
   clients?: Prisma.ClientCreateNestedManyWithoutAdminInput
   bookings?: Prisma.BookingCreateNestedManyWithoutAdminInput
@@ -886,6 +1220,16 @@ export type AdminUncheckedCreateWithoutServicesInput = {
   lastLoginAt?: Date | string | null
   lastSeenAt?: Date | string | null
   createdAt?: Date | string
+  studioName?: string | null
+  studioPhone?: string | null
+  studioAddress?: string | null
+  studioHours?: string | null
+  studioLat?: number | null
+  studioLng?: number | null
+  studioAbout?: string | null
+  telegramBotToken?: string | null
+  telegramBotUsername?: string | null
+  telegramWebhookSecret?: string | null
   errorLogs?: Prisma.UserErrorLogUncheckedCreateNestedManyWithoutAdminInput
   clients?: Prisma.ClientUncheckedCreateNestedManyWithoutAdminInput
   bookings?: Prisma.BookingUncheckedCreateNestedManyWithoutAdminInput
@@ -921,6 +1265,16 @@ export type AdminUpdateWithoutServicesInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  studioName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  studioPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  studioAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  studioHours?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  studioLat?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  studioLng?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  studioAbout?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramBotToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramBotUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramWebhookSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   errorLogs?: Prisma.UserErrorLogUpdateManyWithoutAdminNestedInput
   clients?: Prisma.ClientUpdateManyWithoutAdminNestedInput
   bookings?: Prisma.BookingUpdateManyWithoutAdminNestedInput
@@ -941,6 +1295,16 @@ export type AdminUncheckedUpdateWithoutServicesInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  studioName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  studioPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  studioAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  studioHours?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  studioLat?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  studioLng?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  studioAbout?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramBotToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramBotUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramWebhookSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   errorLogs?: Prisma.UserErrorLogUncheckedUpdateManyWithoutAdminNestedInput
   clients?: Prisma.ClientUncheckedUpdateManyWithoutAdminNestedInput
   bookings?: Prisma.BookingUncheckedUpdateManyWithoutAdminNestedInput
@@ -960,6 +1324,16 @@ export type AdminCreateWithoutBookingsInput = {
   lastLoginAt?: Date | string | null
   lastSeenAt?: Date | string | null
   createdAt?: Date | string
+  studioName?: string | null
+  studioPhone?: string | null
+  studioAddress?: string | null
+  studioHours?: string | null
+  studioLat?: number | null
+  studioLng?: number | null
+  studioAbout?: string | null
+  telegramBotToken?: string | null
+  telegramBotUsername?: string | null
+  telegramWebhookSecret?: string | null
   errorLogs?: Prisma.UserErrorLogCreateNestedManyWithoutAdminInput
   clients?: Prisma.ClientCreateNestedManyWithoutAdminInput
   services?: Prisma.ServiceCreateNestedManyWithoutAdminInput
@@ -980,6 +1354,16 @@ export type AdminUncheckedCreateWithoutBookingsInput = {
   lastLoginAt?: Date | string | null
   lastSeenAt?: Date | string | null
   createdAt?: Date | string
+  studioName?: string | null
+  studioPhone?: string | null
+  studioAddress?: string | null
+  studioHours?: string | null
+  studioLat?: number | null
+  studioLng?: number | null
+  studioAbout?: string | null
+  telegramBotToken?: string | null
+  telegramBotUsername?: string | null
+  telegramWebhookSecret?: string | null
   errorLogs?: Prisma.UserErrorLogUncheckedCreateNestedManyWithoutAdminInput
   clients?: Prisma.ClientUncheckedCreateNestedManyWithoutAdminInput
   services?: Prisma.ServiceUncheckedCreateNestedManyWithoutAdminInput
@@ -1015,6 +1399,16 @@ export type AdminUpdateWithoutBookingsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  studioName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  studioPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  studioAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  studioHours?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  studioLat?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  studioLng?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  studioAbout?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramBotToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramBotUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramWebhookSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   errorLogs?: Prisma.UserErrorLogUpdateManyWithoutAdminNestedInput
   clients?: Prisma.ClientUpdateManyWithoutAdminNestedInput
   services?: Prisma.ServiceUpdateManyWithoutAdminNestedInput
@@ -1035,6 +1429,16 @@ export type AdminUncheckedUpdateWithoutBookingsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  studioName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  studioPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  studioAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  studioHours?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  studioLat?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  studioLng?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  studioAbout?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramBotToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramBotUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramWebhookSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   errorLogs?: Prisma.UserErrorLogUncheckedUpdateManyWithoutAdminNestedInput
   clients?: Prisma.ClientUncheckedUpdateManyWithoutAdminNestedInput
   services?: Prisma.ServiceUncheckedUpdateManyWithoutAdminNestedInput
@@ -1054,6 +1458,16 @@ export type AdminCreateWithoutPaymentsInput = {
   lastLoginAt?: Date | string | null
   lastSeenAt?: Date | string | null
   createdAt?: Date | string
+  studioName?: string | null
+  studioPhone?: string | null
+  studioAddress?: string | null
+  studioHours?: string | null
+  studioLat?: number | null
+  studioLng?: number | null
+  studioAbout?: string | null
+  telegramBotToken?: string | null
+  telegramBotUsername?: string | null
+  telegramWebhookSecret?: string | null
   errorLogs?: Prisma.UserErrorLogCreateNestedManyWithoutAdminInput
   clients?: Prisma.ClientCreateNestedManyWithoutAdminInput
   services?: Prisma.ServiceCreateNestedManyWithoutAdminInput
@@ -1074,6 +1488,16 @@ export type AdminUncheckedCreateWithoutPaymentsInput = {
   lastLoginAt?: Date | string | null
   lastSeenAt?: Date | string | null
   createdAt?: Date | string
+  studioName?: string | null
+  studioPhone?: string | null
+  studioAddress?: string | null
+  studioHours?: string | null
+  studioLat?: number | null
+  studioLng?: number | null
+  studioAbout?: string | null
+  telegramBotToken?: string | null
+  telegramBotUsername?: string | null
+  telegramWebhookSecret?: string | null
   errorLogs?: Prisma.UserErrorLogUncheckedCreateNestedManyWithoutAdminInput
   clients?: Prisma.ClientUncheckedCreateNestedManyWithoutAdminInput
   services?: Prisma.ServiceUncheckedCreateNestedManyWithoutAdminInput
@@ -1109,6 +1533,16 @@ export type AdminUpdateWithoutPaymentsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  studioName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  studioPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  studioAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  studioHours?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  studioLat?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  studioLng?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  studioAbout?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramBotToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramBotUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramWebhookSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   errorLogs?: Prisma.UserErrorLogUpdateManyWithoutAdminNestedInput
   clients?: Prisma.ClientUpdateManyWithoutAdminNestedInput
   services?: Prisma.ServiceUpdateManyWithoutAdminNestedInput
@@ -1129,6 +1563,16 @@ export type AdminUncheckedUpdateWithoutPaymentsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  studioName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  studioPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  studioAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  studioHours?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  studioLat?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  studioLng?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  studioAbout?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramBotToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramBotUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramWebhookSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   errorLogs?: Prisma.UserErrorLogUncheckedUpdateManyWithoutAdminNestedInput
   clients?: Prisma.ClientUncheckedUpdateManyWithoutAdminNestedInput
   services?: Prisma.ServiceUncheckedUpdateManyWithoutAdminNestedInput
@@ -1148,6 +1592,16 @@ export type AdminCreateWithoutSmsLogsInput = {
   lastLoginAt?: Date | string | null
   lastSeenAt?: Date | string | null
   createdAt?: Date | string
+  studioName?: string | null
+  studioPhone?: string | null
+  studioAddress?: string | null
+  studioHours?: string | null
+  studioLat?: number | null
+  studioLng?: number | null
+  studioAbout?: string | null
+  telegramBotToken?: string | null
+  telegramBotUsername?: string | null
+  telegramWebhookSecret?: string | null
   errorLogs?: Prisma.UserErrorLogCreateNestedManyWithoutAdminInput
   clients?: Prisma.ClientCreateNestedManyWithoutAdminInput
   services?: Prisma.ServiceCreateNestedManyWithoutAdminInput
@@ -1168,6 +1622,16 @@ export type AdminUncheckedCreateWithoutSmsLogsInput = {
   lastLoginAt?: Date | string | null
   lastSeenAt?: Date | string | null
   createdAt?: Date | string
+  studioName?: string | null
+  studioPhone?: string | null
+  studioAddress?: string | null
+  studioHours?: string | null
+  studioLat?: number | null
+  studioLng?: number | null
+  studioAbout?: string | null
+  telegramBotToken?: string | null
+  telegramBotUsername?: string | null
+  telegramWebhookSecret?: string | null
   errorLogs?: Prisma.UserErrorLogUncheckedCreateNestedManyWithoutAdminInput
   clients?: Prisma.ClientUncheckedCreateNestedManyWithoutAdminInput
   services?: Prisma.ServiceUncheckedCreateNestedManyWithoutAdminInput
@@ -1203,6 +1667,16 @@ export type AdminUpdateWithoutSmsLogsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  studioName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  studioPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  studioAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  studioHours?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  studioLat?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  studioLng?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  studioAbout?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramBotToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramBotUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramWebhookSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   errorLogs?: Prisma.UserErrorLogUpdateManyWithoutAdminNestedInput
   clients?: Prisma.ClientUpdateManyWithoutAdminNestedInput
   services?: Prisma.ServiceUpdateManyWithoutAdminNestedInput
@@ -1223,6 +1697,16 @@ export type AdminUncheckedUpdateWithoutSmsLogsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  studioName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  studioPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  studioAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  studioHours?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  studioLat?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  studioLng?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  studioAbout?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramBotToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramBotUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramWebhookSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   errorLogs?: Prisma.UserErrorLogUncheckedUpdateManyWithoutAdminNestedInput
   clients?: Prisma.ClientUncheckedUpdateManyWithoutAdminNestedInput
   services?: Prisma.ServiceUncheckedUpdateManyWithoutAdminNestedInput
@@ -1242,6 +1726,16 @@ export type AdminCreateWithoutAccountsInput = {
   lastLoginAt?: Date | string | null
   lastSeenAt?: Date | string | null
   createdAt?: Date | string
+  studioName?: string | null
+  studioPhone?: string | null
+  studioAddress?: string | null
+  studioHours?: string | null
+  studioLat?: number | null
+  studioLng?: number | null
+  studioAbout?: string | null
+  telegramBotToken?: string | null
+  telegramBotUsername?: string | null
+  telegramWebhookSecret?: string | null
   errorLogs?: Prisma.UserErrorLogCreateNestedManyWithoutAdminInput
   clients?: Prisma.ClientCreateNestedManyWithoutAdminInput
   services?: Prisma.ServiceCreateNestedManyWithoutAdminInput
@@ -1262,6 +1756,16 @@ export type AdminUncheckedCreateWithoutAccountsInput = {
   lastLoginAt?: Date | string | null
   lastSeenAt?: Date | string | null
   createdAt?: Date | string
+  studioName?: string | null
+  studioPhone?: string | null
+  studioAddress?: string | null
+  studioHours?: string | null
+  studioLat?: number | null
+  studioLng?: number | null
+  studioAbout?: string | null
+  telegramBotToken?: string | null
+  telegramBotUsername?: string | null
+  telegramWebhookSecret?: string | null
   errorLogs?: Prisma.UserErrorLogUncheckedCreateNestedManyWithoutAdminInput
   clients?: Prisma.ClientUncheckedCreateNestedManyWithoutAdminInput
   services?: Prisma.ServiceUncheckedCreateNestedManyWithoutAdminInput
@@ -1297,6 +1801,16 @@ export type AdminUpdateWithoutAccountsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  studioName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  studioPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  studioAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  studioHours?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  studioLat?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  studioLng?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  studioAbout?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramBotToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramBotUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramWebhookSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   errorLogs?: Prisma.UserErrorLogUpdateManyWithoutAdminNestedInput
   clients?: Prisma.ClientUpdateManyWithoutAdminNestedInput
   services?: Prisma.ServiceUpdateManyWithoutAdminNestedInput
@@ -1317,6 +1831,16 @@ export type AdminUncheckedUpdateWithoutAccountsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  studioName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  studioPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  studioAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  studioHours?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  studioLat?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  studioLng?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  studioAbout?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramBotToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramBotUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramWebhookSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   errorLogs?: Prisma.UserErrorLogUncheckedUpdateManyWithoutAdminNestedInput
   clients?: Prisma.ClientUncheckedUpdateManyWithoutAdminNestedInput
   services?: Prisma.ServiceUncheckedUpdateManyWithoutAdminNestedInput
@@ -1336,6 +1860,16 @@ export type AdminCreateWithoutCategoriesInput = {
   lastLoginAt?: Date | string | null
   lastSeenAt?: Date | string | null
   createdAt?: Date | string
+  studioName?: string | null
+  studioPhone?: string | null
+  studioAddress?: string | null
+  studioHours?: string | null
+  studioLat?: number | null
+  studioLng?: number | null
+  studioAbout?: string | null
+  telegramBotToken?: string | null
+  telegramBotUsername?: string | null
+  telegramWebhookSecret?: string | null
   errorLogs?: Prisma.UserErrorLogCreateNestedManyWithoutAdminInput
   clients?: Prisma.ClientCreateNestedManyWithoutAdminInput
   services?: Prisma.ServiceCreateNestedManyWithoutAdminInput
@@ -1356,6 +1890,16 @@ export type AdminUncheckedCreateWithoutCategoriesInput = {
   lastLoginAt?: Date | string | null
   lastSeenAt?: Date | string | null
   createdAt?: Date | string
+  studioName?: string | null
+  studioPhone?: string | null
+  studioAddress?: string | null
+  studioHours?: string | null
+  studioLat?: number | null
+  studioLng?: number | null
+  studioAbout?: string | null
+  telegramBotToken?: string | null
+  telegramBotUsername?: string | null
+  telegramWebhookSecret?: string | null
   errorLogs?: Prisma.UserErrorLogUncheckedCreateNestedManyWithoutAdminInput
   clients?: Prisma.ClientUncheckedCreateNestedManyWithoutAdminInput
   services?: Prisma.ServiceUncheckedCreateNestedManyWithoutAdminInput
@@ -1391,6 +1935,16 @@ export type AdminUpdateWithoutCategoriesInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  studioName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  studioPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  studioAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  studioHours?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  studioLat?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  studioLng?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  studioAbout?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramBotToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramBotUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramWebhookSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   errorLogs?: Prisma.UserErrorLogUpdateManyWithoutAdminNestedInput
   clients?: Prisma.ClientUpdateManyWithoutAdminNestedInput
   services?: Prisma.ServiceUpdateManyWithoutAdminNestedInput
@@ -1411,6 +1965,16 @@ export type AdminUncheckedUpdateWithoutCategoriesInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  studioName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  studioPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  studioAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  studioHours?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  studioLat?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  studioLng?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  studioAbout?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramBotToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramBotUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramWebhookSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   errorLogs?: Prisma.UserErrorLogUncheckedUpdateManyWithoutAdminNestedInput
   clients?: Prisma.ClientUncheckedUpdateManyWithoutAdminNestedInput
   services?: Prisma.ServiceUncheckedUpdateManyWithoutAdminNestedInput
@@ -1430,6 +1994,16 @@ export type AdminCreateWithoutTransactionsInput = {
   lastLoginAt?: Date | string | null
   lastSeenAt?: Date | string | null
   createdAt?: Date | string
+  studioName?: string | null
+  studioPhone?: string | null
+  studioAddress?: string | null
+  studioHours?: string | null
+  studioLat?: number | null
+  studioLng?: number | null
+  studioAbout?: string | null
+  telegramBotToken?: string | null
+  telegramBotUsername?: string | null
+  telegramWebhookSecret?: string | null
   errorLogs?: Prisma.UserErrorLogCreateNestedManyWithoutAdminInput
   clients?: Prisma.ClientCreateNestedManyWithoutAdminInput
   services?: Prisma.ServiceCreateNestedManyWithoutAdminInput
@@ -1450,6 +2024,16 @@ export type AdminUncheckedCreateWithoutTransactionsInput = {
   lastLoginAt?: Date | string | null
   lastSeenAt?: Date | string | null
   createdAt?: Date | string
+  studioName?: string | null
+  studioPhone?: string | null
+  studioAddress?: string | null
+  studioHours?: string | null
+  studioLat?: number | null
+  studioLng?: number | null
+  studioAbout?: string | null
+  telegramBotToken?: string | null
+  telegramBotUsername?: string | null
+  telegramWebhookSecret?: string | null
   errorLogs?: Prisma.UserErrorLogUncheckedCreateNestedManyWithoutAdminInput
   clients?: Prisma.ClientUncheckedCreateNestedManyWithoutAdminInput
   services?: Prisma.ServiceUncheckedCreateNestedManyWithoutAdminInput
@@ -1485,6 +2069,16 @@ export type AdminUpdateWithoutTransactionsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  studioName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  studioPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  studioAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  studioHours?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  studioLat?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  studioLng?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  studioAbout?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramBotToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramBotUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramWebhookSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   errorLogs?: Prisma.UserErrorLogUpdateManyWithoutAdminNestedInput
   clients?: Prisma.ClientUpdateManyWithoutAdminNestedInput
   services?: Prisma.ServiceUpdateManyWithoutAdminNestedInput
@@ -1505,6 +2099,16 @@ export type AdminUncheckedUpdateWithoutTransactionsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  studioName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  studioPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  studioAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  studioHours?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  studioLat?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  studioLng?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  studioAbout?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramBotToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramBotUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramWebhookSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   errorLogs?: Prisma.UserErrorLogUncheckedUpdateManyWithoutAdminNestedInput
   clients?: Prisma.ClientUncheckedUpdateManyWithoutAdminNestedInput
   services?: Prisma.ServiceUncheckedUpdateManyWithoutAdminNestedInput
@@ -1628,6 +2232,16 @@ export type AdminSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   lastLoginAt?: boolean
   lastSeenAt?: boolean
   createdAt?: boolean
+  studioName?: boolean
+  studioPhone?: boolean
+  studioAddress?: boolean
+  studioHours?: boolean
+  studioLat?: boolean
+  studioLng?: boolean
+  studioAbout?: boolean
+  telegramBotToken?: boolean
+  telegramBotUsername?: boolean
+  telegramWebhookSecret?: boolean
   errorLogs?: boolean | Prisma.Admin$errorLogsArgs<ExtArgs>
   clients?: boolean | Prisma.Admin$clientsArgs<ExtArgs>
   services?: boolean | Prisma.Admin$servicesArgs<ExtArgs>
@@ -1650,6 +2264,16 @@ export type AdminSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   lastLoginAt?: boolean
   lastSeenAt?: boolean
   createdAt?: boolean
+  studioName?: boolean
+  studioPhone?: boolean
+  studioAddress?: boolean
+  studioHours?: boolean
+  studioLat?: boolean
+  studioLng?: boolean
+  studioAbout?: boolean
+  telegramBotToken?: boolean
+  telegramBotUsername?: boolean
+  telegramWebhookSecret?: boolean
 }, ExtArgs["result"]["admin"]>
 
 export type AdminSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1662,6 +2286,16 @@ export type AdminSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   lastLoginAt?: boolean
   lastSeenAt?: boolean
   createdAt?: boolean
+  studioName?: boolean
+  studioPhone?: boolean
+  studioAddress?: boolean
+  studioHours?: boolean
+  studioLat?: boolean
+  studioLng?: boolean
+  studioAbout?: boolean
+  telegramBotToken?: boolean
+  telegramBotUsername?: boolean
+  telegramWebhookSecret?: boolean
 }, ExtArgs["result"]["admin"]>
 
 export type AdminSelectScalar = {
@@ -1674,9 +2308,19 @@ export type AdminSelectScalar = {
   lastLoginAt?: boolean
   lastSeenAt?: boolean
   createdAt?: boolean
+  studioName?: boolean
+  studioPhone?: boolean
+  studioAddress?: boolean
+  studioHours?: boolean
+  studioLat?: boolean
+  studioLng?: boolean
+  studioAbout?: boolean
+  telegramBotToken?: boolean
+  telegramBotUsername?: boolean
+  telegramWebhookSecret?: boolean
 }
 
-export type AdminOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "login" | "passwordHash" | "role" | "isActive" | "loginCount" | "lastLoginAt" | "lastSeenAt" | "createdAt", ExtArgs["result"]["admin"]>
+export type AdminOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "login" | "passwordHash" | "role" | "isActive" | "loginCount" | "lastLoginAt" | "lastSeenAt" | "createdAt" | "studioName" | "studioPhone" | "studioAddress" | "studioHours" | "studioLat" | "studioLng" | "studioAbout" | "telegramBotToken" | "telegramBotUsername" | "telegramWebhookSecret", ExtArgs["result"]["admin"]>
 export type AdminInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   errorLogs?: boolean | Prisma.Admin$errorLogsArgs<ExtArgs>
   clients?: boolean | Prisma.Admin$clientsArgs<ExtArgs>
@@ -1715,6 +2359,16 @@ export type $AdminPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     lastLoginAt: Date | null
     lastSeenAt: Date | null
     createdAt: Date
+    studioName: string | null
+    studioPhone: string | null
+    studioAddress: string | null
+    studioHours: string | null
+    studioLat: number | null
+    studioLng: number | null
+    studioAbout: string | null
+    telegramBotToken: string | null
+    telegramBotUsername: string | null
+    telegramWebhookSecret: string | null
   }, ExtArgs["result"]["admin"]>
   composites: {}
 }
@@ -2156,6 +2810,16 @@ export interface AdminFieldRefs {
   readonly lastLoginAt: Prisma.FieldRef<"Admin", 'DateTime'>
   readonly lastSeenAt: Prisma.FieldRef<"Admin", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"Admin", 'DateTime'>
+  readonly studioName: Prisma.FieldRef<"Admin", 'String'>
+  readonly studioPhone: Prisma.FieldRef<"Admin", 'String'>
+  readonly studioAddress: Prisma.FieldRef<"Admin", 'String'>
+  readonly studioHours: Prisma.FieldRef<"Admin", 'String'>
+  readonly studioLat: Prisma.FieldRef<"Admin", 'Float'>
+  readonly studioLng: Prisma.FieldRef<"Admin", 'Float'>
+  readonly studioAbout: Prisma.FieldRef<"Admin", 'String'>
+  readonly telegramBotToken: Prisma.FieldRef<"Admin", 'String'>
+  readonly telegramBotUsername: Prisma.FieldRef<"Admin", 'String'>
+  readonly telegramWebhookSecret: Prisma.FieldRef<"Admin", 'String'>
 }
     
 

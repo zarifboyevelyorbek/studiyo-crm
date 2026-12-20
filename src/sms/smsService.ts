@@ -1,5 +1,6 @@
 import { prisma } from "../lib/prisma";
-import { getSmsProvider } from "./provider";
+import { sendTelegramMessage } from "../telegram/telegramService";
+import { activeSmsProviderName, getSmsProvider } from "./provider";
 import { rescheduledText, templates } from "./templates";
 
 const HOUR = 3_600_000;
@@ -15,9 +16,14 @@ async function runDueSmsLoop() {
         where: { status: "PENDING", scheduledAt: { lte: new Date() } },
         orderBy: { scheduledAt: "asc" },
         take: 20,
-        include: { booking: { select: { status: true } } },
+        include: {
+          booking: { select: { status: true } },
+          admin: { select: { telegramBotToken: true, studioName: true } },
+          client: { select: { telegramChatId: true } },
+        },
       });
       const provider = getSmsProvider();
+      const smsProviderName = activeSmsProviderName();
 
       for (const sms of due) {
         const isReminder = sms.type === "REMINDER_DAY" || sms.type === "REMINDER_HOUR";
@@ -31,11 +37,36 @@ async function runDueSmsLoop() {
         }
 
         try {
-          await provider.send(sms.phone, sms.text);
-          await prisma.smsLog.update({
-            where: { id: sms.id },
-            data: { status: "SENT", sentAt: new Date(), error: null },
-          });
+          if (sms.admin?.telegramBotToken && sms.client?.telegramChatId) {
+            const studioHeader = sms.admin.studioName?.trim()
+              ? `🎙 <b>${sms.admin.studioName.trim()}</b>\n\n`
+              : "";
+            await sendTelegramMessage(
+              sms.admin.telegramBotToken,
+              sms.client.telegramChatId,
+              `${studioHeader}${sms.text}`,
+            );
+            await prisma.smsLog.update({
+              where: { id: sms.id },
+              data: { status: "SENT", channel: "telegram", sentAt: new Date(), error: null },
+            });
+          } else if (sms.admin?.telegramBotToken && smsProviderName === "console") {
+            await prisma.smsLog.update({
+              where: { id: sms.id },
+              data: {
+                status: "FAILED",
+                channel: "telegram",
+                attempts: MAX_ATTEMPTS,
+                error: "Mijoz Telegram botga ulanmagan (taklif havolasini yuboring)",
+              },
+            });
+          } else {
+            await provider.send(sms.phone, sms.text);
+            await prisma.smsLog.update({
+              where: { id: sms.id },
+              data: { status: "SENT", channel: "sms", sentAt: new Date(), error: null },
+            });
+          }
         } catch (err) {
           const attempts = sms.attempts + 1;
           const message = err instanceof Error ? err.message : String(err);

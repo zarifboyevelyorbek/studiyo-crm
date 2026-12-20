@@ -8,6 +8,9 @@ on:
       - "frontend/**"
       - ".github/workflows/build-apk.yml"
 
+permissions:
+  contents: write
+
 jobs:
   build-apk:
     runs-on: ubuntu-latest
@@ -56,3 +59,11 @@ jobs:
           name: studiya-crm-apk
           path: studiya-crm.apk
           retention-days: 30
+
+      - name: Publish APK to Latest Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: Studiya CRM — Oxirgi versiya
+          make_latest: true
+          files: studiya-crm.apk

@@ -1289,7 +1289,17 @@ export const AdminScalarFieldEnum = {
   loginCount: 'loginCount',
   lastLoginAt: 'lastLoginAt',
   lastSeenAt: 'lastSeenAt',
-  createdAt: 'createdAt'
+  createdAt: 'createdAt',
+  studioName: 'studioName',
+  studioPhone: 'studioPhone',
+  studioAddress: 'studioAddress',
+  studioHours: 'studioHours',
+  studioLat: 'studioLat',
+  studioLng: 'studioLng',
+  studioAbout: 'studioAbout',
+  telegramBotToken: 'telegramBotToken',
+  telegramBotUsername: 'telegramBotUsername',
+  telegramWebhookSecret: 'telegramWebhookSecret'
 } as const
 
 export type AdminScalarFieldEnum = (typeof AdminScalarFieldEnum)[keyof typeof AdminScalarFieldEnum]
@@ -1317,6 +1327,8 @@ export const ClientScalarFieldEnum = {
   firstName: 'firstName',
   lastName: 'lastName',
   phone: 'phone',
+  telegramChatId: 'telegramChatId',
+  telegramUsername: 'telegramUsername',
   source: 'source',
   note: 'note',
   createdAt: 'createdAt',
@@ -1393,6 +1405,7 @@ export const SmsLogScalarFieldEnum = {
   clientId: 'clientId',
   bookingId: 'bookingId',
   type: 'type',
+  channel: 'channel',
   phone: 'phone',
   text: 'text',
   status: 'status',
@@ -1545,6 +1558,20 @@ export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaM
 
 
 /**
+ * Reference to a field of type 'Float'
+ */
+export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
+    
+
+
+/**
+ * Reference to a field of type 'Float[]'
+ */
+export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float[]'>
+    
+
+
+/**
  * Reference to a field of type 'ClientSource'
  */
 export type EnumClientSourceFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ClientSource'>
@@ -1681,20 +1708,6 @@ export type EnumTransactionTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$
  * Reference to a field of type 'TransactionType[]'
  */
 export type ListEnumTransactionTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TransactionType[]'>
-    
-
-
-/**
- * Reference to a field of type 'Float'
- */
-export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
-    
-
-
-/**
- * Reference to a field of type 'Float[]'
- */
-export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float[]'>
     
 
 /**

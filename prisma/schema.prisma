@@ -19,15 +19,27 @@ enum AdminRole {
 }
 
 model Admin {
-  id           Int            @id @default(autoincrement())
-  login        String         @unique
-  passwordHash String
-  role         AdminRole      @default(ADMIN)
-  isActive     Boolean        @default(true)
-  loginCount   Int            @default(0)
-  lastLoginAt  DateTime?
-  lastSeenAt   DateTime?
-  createdAt    DateTime       @default(now())
+  id                    Int            @id @default(autoincrement())
+  login                 String         @unique
+  passwordHash          String
+  role                  AdminRole      @default(ADMIN)
+  isActive              Boolean        @default(true)
+  loginCount            Int            @default(0)
+  lastLoginAt           DateTime?
+  lastSeenAt            DateTime?
+  createdAt             DateTime       @default(now())
+
+  // Studiya profili va white-label Telegram bot sozlamalari
+  studioName            String?
+  studioPhone           String?
+  studioAddress         String?
+  studioHours           String?
+  studioLat             Float?
+  studioLng             Float?
+  studioAbout           String?
+  telegramBotToken      String?
+  telegramBotUsername   String?
+  telegramWebhookSecret String?
 
   errorLogs    UserErrorLog[]
   clients      Client[]
@@ -70,15 +82,17 @@ enum ClientSource {
 }
 
 model Client {
-  id        Int           @id @default(autoincrement())
-  adminId   Int
-  firstName String
-  lastName  String
-  phone     String        // +998901234567 ko'rinishida saqlang
-  source    ClientSource?
-  note      String?
-  createdAt DateTime      @default(now())
-  updatedAt DateTime      @updatedAt
+  id               Int           @id @default(autoincrement())
+  adminId          Int
+  firstName        String
+  lastName         String
+  phone            String        // +998901234567 ko'rinishida saqlang
+  telegramChatId   String?
+  telegramUsername String?
+  source           ClientSource?
+  note             String?
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
 
   admin    Admin     @relation(fields: [adminId], references: [id], onDelete: Cascade)
   bookings Booking[]
@@ -86,6 +100,7 @@ model Client {
 
   @@unique([adminId, phone])
   @@index([adminId, lastName, firstName])
+  @@index([adminId, telegramChatId])
 }
 
 // ---------- Xizmatlar ----------
@@ -226,6 +241,7 @@ model SmsLog {
   clientId    Int
   bookingId   Int?
   type        SmsType
+  channel     String    @default("auto") // auto | telegram | sms
   phone       String
   text        String
   status      SmsStatus @default(PENDING)

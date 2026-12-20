@@ -89,7 +89,17 @@ export const AdminScalarFieldEnum = {
   loginCount: 'loginCount',
   lastLoginAt: 'lastLoginAt',
   lastSeenAt: 'lastSeenAt',
-  createdAt: 'createdAt'
+  createdAt: 'createdAt',
+  studioName: 'studioName',
+  studioPhone: 'studioPhone',
+  studioAddress: 'studioAddress',
+  studioHours: 'studioHours',
+  studioLat: 'studioLat',
+  studioLng: 'studioLng',
+  studioAbout: 'studioAbout',
+  telegramBotToken: 'telegramBotToken',
+  telegramBotUsername: 'telegramBotUsername',
+  telegramWebhookSecret: 'telegramWebhookSecret'
 } as const
 
 export type AdminScalarFieldEnum = (typeof AdminScalarFieldEnum)[keyof typeof AdminScalarFieldEnum]
@@ -117,6 +127,8 @@ export const ClientScalarFieldEnum = {
   firstName: 'firstName',
   lastName: 'lastName',
   phone: 'phone',
+  telegramChatId: 'telegramChatId',
+  telegramUsername: 'telegramUsername',
   source: 'source',
   note: 'note',
   createdAt: 'createdAt',
@@ -193,6 +205,7 @@ export const SmsLogScalarFieldEnum = {
   clientId: 'clientId',
   bookingId: 'bookingId',
   type: 'type',
+  channel: 'channel',
   phone: 'phone',
   text: 'text',
   status: 'status',

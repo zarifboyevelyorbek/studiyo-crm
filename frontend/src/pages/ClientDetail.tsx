@@ -4,7 +4,7 @@ import { api, errorMessage } from "../api";
 import AppHeader from "../components/AppHeader";
 import BookingDetails from "../components/BookingDetails";
 import { formatDateFull, formatMoney, formatTime } from "../time";
-import { paymentLabel, sourceLabel, statusLabel, type ClientHistory } from "../types";
+import { paymentLabel, sourceLabel, statusLabel, type ClientHistory, type TelegramSettings } from "../types";
 import { payDot, tone } from "../ui";
 
 function Line({ label, value, alert }: { label: string; value: string; alert?: boolean }) {
@@ -19,12 +19,19 @@ function Line({ label, value, alert }: { label: string; value: string; alert?: b
 export default function ClientDetail() {
   const { id } = useParams();
   const [data, setData] = useState<ClientHistory | null>(null);
+  const [botUsername, setBotUsername] = useState<string | null>(null);
+  const [copiedInvite, setCopiedInvite] = useState(false);
   const [error, setError] = useState("");
   const [openId, setOpenId] = useState<number | null>(null);
 
   const load = useCallback(async () => {
     try {
-      setData(await api<ClientHistory>(`/clients/${id}/history`));
+      const [history, tg] = await Promise.all([
+        api<ClientHistory>(`/clients/${id}/history`),
+        api<TelegramSettings>("/telegram/settings").catch(() => null),
+      ]);
+      setData(history);
+      setBotUsername(tg?.hasBot ? tg.botUsername : null);
       setError("");
     } catch (e) {
       setError(errorMessage(e));
@@ -58,12 +65,37 @@ export default function ClientDetail() {
           <>
             <div className="mb-5 mt-3">
               <h1 className="font-display text-3xl font-bold leading-none tracking-tight sm:text-4xl">{name}</h1>
-              <a
-                href={`tel:${c.phone}`}
-                className="mt-2 inline-flex items-center rounded-full bg-accent/10 px-3.5 py-1.5 text-sm font-medium text-accent hover:bg-accent/15"
-              >
-                {c.phone}
-              </a>
+              <div className="mt-2 flex flex-wrap items-center gap-2">
+                <a
+                  href={`tel:${c.phone}`}
+                  className="inline-flex items-center rounded-full bg-accent/10 px-3.5 py-1.5 text-sm font-medium text-accent hover:bg-accent/15"
+                >
+                  {c.phone}
+                </a>
+                {c.telegramChatId ? (
+                  <span className="inline-flex items-center rounded-full bg-ok-wash px-3 py-1.5 text-xs font-medium text-ok-ink">
+                    Telegram ulangan {c.telegramUsername ? `(${c.telegramUsername})` : ""}
+                  </span>
+                ) : (
+                  <span className="inline-flex items-center rounded-full bg-white/10 px-3 py-1.5 text-xs font-medium text-ink-soft">
+                    Telegram ulanmagan
+                  </span>
+                )}
+                {botUsername && !c.telegramChatId && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const url = `https://t.me/${botUsername}?start=client_${c.id}`;
+                      void navigator.clipboard?.writeText(url);
+                      setCopiedInvite(true);
+                      setTimeout(() => setCopiedInvite(false), 2500);
+                    }}
+                    className="btn btn-quiet h-8 px-3 text-xs"
+                  >
+                    {copiedInvite ? "Nusxalandi ✓" : "Telegram taklif havolasi"}
+                  </button>
+                )}
+              </div>
             </div>
 
             <p className="max-w-3xl font-display text-2xl font-semibold leading-snug tracking-tight sm:text-3xl">

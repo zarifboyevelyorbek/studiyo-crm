@@ -1,0 +1,73 @@
+name: Build Desktop Apps (Windows & macOS)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+    paths:
+      - "desktop/**"
+      - ".github/workflows/build-desktop.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install desktop dependencies & build Windows .exe
+        working-directory: desktop
+        run: |
+          npm install
+          npm run dist:win
+
+      - name: Upload Windows installer artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: studiya-crm-windows
+          path: desktop/dist/Studiya-CRM-Setup.exe
+          retention-days: 30
+
+      - name: Publish Windows installer to Latest Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: Studiya CRM — Oxirgi versiya
+          make_latest: true
+          files: desktop/dist/Studiya-CRM-Setup.exe
+
+  build-macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install desktop dependencies & build macOS .dmg
+        working-directory: desktop
+        run: |
+          npm install
+          npm run dist:mac
+
+      - name: Upload macOS DMG artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: studiya-crm-macos
+          path: desktop/dist/Studiya-CRM.dmg
+          retention-days: 30
+
+      - name: Publish macOS DMG to Latest Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: Studiya CRM — Oxirgi versiya
+          make_latest: true
+          files: desktop/dist/Studiya-CRM.dmg
