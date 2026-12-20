@@ -202,8 +202,15 @@ export default function Clients() {
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
-                      <div className="truncate font-medium">
-                        {c.firstName} {c.lastName}
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="truncate font-medium">
+                          {c.firstName} {c.lastName}
+                        </span>
+                        {c.telegramConnected && (
+                          <span className="rounded-full bg-accent/15 px-2 py-0.5 text-[11px] font-medium text-accent">
+                            Telegram ✓
+                          </span>
+                        )}
                       </div>
                       <div className="text-sm text-ink-soft">{c.phone}</div>
                     </div>

@@ -232,7 +232,9 @@ export default function SuperAdmin() {
                 >
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2 font-medium">
-                      <span className="truncate">{u.login}</span>
+                      <span className="truncate">
+                        {u.studioName ? `${u.studioName} (${u.login})` : u.login}
+                      </span>
                       <span
                         className={`rounded-full px-2 py-0.5 text-xs font-medium ${
                           u.role === "SUPERADMIN"
@@ -479,20 +481,44 @@ export default function SuperAdmin() {
         >
           <div className="space-y-3">
             {tgInfo && (
-              <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-line bg-white/5 px-3 py-2 text-sm">
-                <div>
-                  <span className="font-medium">Holat: </span>
-                  {tgInfo.hasBot ? (
-                    <span className="font-medium text-ok-ink">
-                      Ulangan ({tgInfo.botUsername ? `@${tgInfo.botUsername}` : tgInfo.maskedToken})
-                    </span>
-                  ) : (
-                    <span className="text-ink-soft">Ulanmagan</span>
-                  )}
+              <div className="space-y-2 rounded-xl border border-line bg-white/5 px-3 py-2.5 text-sm">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <span className="font-medium">Holat: </span>
+                    {tgInfo.hasBot ? (
+                      <span className="font-medium text-ok-ink">
+                        Ulangan ({tgInfo.botUsername ? `@${tgInfo.botUsername}` : tgInfo.maskedToken})
+                      </span>
+                    ) : (
+                      <span className="text-ink-soft">Ulanmagan</span>
+                    )}
+                  </div>
+                  <div className="text-xs text-ink-soft">
+                    Ulangan mijozlar: <b>{tgInfo.stats.linkedClients}</b> / {tgInfo.stats.totalClients}
+                  </div>
                 </div>
-                <div className="text-xs text-ink-soft">
-                  Ulangan mijozlar: <b>{tgInfo.stats.linkedClients}</b> / {tgInfo.stats.totalClients}
-                </div>
+                {tgInfo.hasBot && tgInfo.botUsername && (
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line pt-2 text-xs">
+                    <a
+                      href={`https://t.me/${tgInfo.botUsername}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-accent hover:underline"
+                    >
+                      https://t.me/{tgInfo.botUsername} ↗
+                    </a>
+                    <button
+                      type="button"
+                      className="text-ink-soft hover:text-ink underline"
+                      onClick={() => {
+                        void navigator.clipboard?.writeText(`https://t.me/${tgInfo.botUsername}`);
+                        setTgNotice({ ok: true, text: "Bot havolasi nusxalandi" });
+                      }}
+                    >
+                      Havolani nusxalash
+                    </button>
+                  </div>
+                )}
               </div>
             )}
 
@@ -529,6 +555,28 @@ export default function SuperAdmin() {
               onChange={(e) => setTgForm({ ...tgForm, studioAbout: e.target.value })}
               placeholder="Studiya haqida qisqacha ma'lumot (ixtiyoriy)"
               className="field w-full py-2"
+            />
+
+            <input
+              placeholder="Google/Yandex Maps havolasi yoki koordinata (41.311, 69.240) tashlang..."
+              className="field w-full text-xs"
+              onChange={(e) => {
+                const val = e.target.value.trim();
+                if (!val) return;
+                // Yandex: ll=lng,lat yoki pt=lng,lat
+                const yMatch = val.match(/(?:ll|pt)=(-?\d+\.\d+)[,%2C]+(-?\d+\.\d+)/);
+                if (yMatch) {
+                  setTgForm((f) => ({ ...f, studioLng: yMatch[1], studioLat: yMatch[2] }));
+                  setTgNotice({ ok: true, text: "Yandex Maps koordinatalari ajratib olindi" });
+                  return;
+                }
+                // Google Maps: @lat,lng yoki q=lat,lng yoki oddiy "lat, lng"
+                const gMatch = val.match(/(-?\d{1,2}\.\d{3,})[,\s]+(-?\d{1,3}\.\d{3,})/);
+                if (gMatch) {
+                  setTgForm((f) => ({ ...f, studioLat: gMatch[1], studioLng: gMatch[2] }));
+                  setTgNotice({ ok: true, text: "Koordinatalar ajratib olindi" });
+                }
+              }}
             />
 
             <div className="grid gap-2 sm:grid-cols-[1fr_1fr_auto]">

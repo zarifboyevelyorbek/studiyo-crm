@@ -11,6 +11,7 @@ import {
   type Service,
   type SmsLogItem,
   type SmsStatusInfo,
+  type TelegramSettings,
 } from "../types";
 
 function Card({ title, hint, children }: { title: string; hint?: string; children: ReactNode }) {
@@ -119,6 +120,8 @@ export default function Settings() {
   const [categories, setCategories] = useState<Category[]>([]);
   const [smsStatus, setSmsStatus] = useState<SmsStatusInfo | null>(null);
   const [smsLogs, setSmsLogs] = useState<SmsLogItem[]>([]);
+  const [tgStatus, setTgStatus] = useState<TelegramSettings | null>(null);
+  const [copiedBot, setCopiedBot] = useState(false);
   const [testSms, setTestSms] = useState({ phone: "", text: "" });
   const [smsNotice, setSmsNotice] = useState<{ ok: boolean; text: string } | null>(null);
   const [notice, setNotice] = useState<{ ok: boolean; text: string } | null>(null);
@@ -130,19 +133,21 @@ export default function Settings() {
 
   const load = useCallback(async () => {
     try {
-      const [s, a, i, e, st, logs] = await Promise.all([
+      const [s, a, i, e, st, logs, tg] = await Promise.all([
         api<Service[]>("/services"),
         api<Account[]>("/finance/accounts"),
         api<Category[]>("/finance/categories?kind=INCOME"),
         api<Category[]>("/finance/categories?kind=EXPENSE"),
         api<SmsStatusInfo>("/sms/status"),
         api<SmsLogItem[]>("/sms"),
+        api<TelegramSettings>("/telegram/settings").catch(() => null),
       ]);
       setServices(s);
       setAccounts(a);
       setCategories([...i, ...e]);
       setSmsStatus(st);
       setSmsLogs(logs);
+      setTgStatus(tg);
     } catch (err) {
       setNotice({ ok: false, text: errorMessage(err) });
     }
@@ -339,9 +344,39 @@ export default function Settings() {
         </Card>
 
         <Card
-          title="SMS xabarnomalar"
-          hint="Bron yaratilganda, ko'chirilganda va bekor qilinganda mijozlarga avtomatik SMS ketadi."
+          title="Xabarnomalar (Telegram va SMS)"
+          hint="Bron yaratilganda, ko'chirilganda va bekor qilinganda mijozlarga avtomatik xabar ketadi."
         >
+          {tgStatus && (
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-line bg-white/5 px-3.5 py-2.5 text-sm">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="font-medium">Telegram Bot:</span>
+                {tgStatus.hasBot && tgStatus.botUsername ? (
+                  <span className="rounded-full bg-ok-wash px-2 py-0.5 text-xs font-medium text-ok-ink">
+                    @{tgStatus.botUsername} · Faol ({tgStatus.stats.linkedClients}/{tgStatus.stats.totalClients} mijoz)
+                  </span>
+                ) : (
+                  <span className="rounded-full bg-white/10 px-2 py-0.5 text-xs text-ink-soft">
+                    Ulanmagan (superadmin ulaydi)
+                  </span>
+                )}
+              </div>
+              {tgStatus.hasBot && tgStatus.botUsername && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    void navigator.clipboard?.writeText(`https://t.me/${tgStatus.botUsername}`);
+                    setCopiedBot(true);
+                    setTimeout(() => setCopiedBot(false), 2000);
+                  }}
+                  className="text-xs font-medium text-accent hover:underline"
+                >
+                  {copiedBot ? "Nusxalandi ✓" : "Bot havolasini nusxalash"}
+                </button>
+              )}
+            </div>
+          )}
+
           {smsStatus && (
             <div className="mb-4 space-y-2">
               <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-panel px-3.5 py-2.5 text-sm">
