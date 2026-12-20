@@ -2,8 +2,9 @@ import { useCallback, useEffect, useState } from "react";
 import { api, errorMessage } from "../api";
 import { useAuth } from "../auth";
 import { LogoMark, LogoutIcon } from "../components/icons";
+import Modal from "../components/Modal";
 import { formatDateFull, formatDateTime } from "../time";
-import type { UsersOverview } from "../types";
+import type { TelegramSettings, UsersOverview } from "../types";
 
 export default function SuperAdmin() {
   const { user, logout } = useAuth();
@@ -11,6 +12,46 @@ export default function SuperAdmin() {
   const [notice, setNotice] = useState<{ ok: boolean; text: string } | null>(null);
   const [newUser, setNewUser] = useState({ login: "", password: "" });
   const [pw, setPw] = useState({ current: "", next: "", again: "" });
+
+  const [botTarget, setBotTarget] = useState<{ id: number; login: string } | null>(null);
+  const [tgInfo, setTgInfo] = useState<TelegramSettings | null>(null);
+  const [tgForm, setTgForm] = useState({
+    studioName: "",
+    studioPhone: "",
+    studioAddress: "",
+    studioHours: "",
+    studioLat: "",
+    studioLng: "",
+    studioAbout: "",
+    telegramBotToken: "",
+  });
+  const [tgBusy, setTgBusy] = useState(false);
+  const [tgNotice, setTgNotice] = useState<{ ok: boolean; text: string } | null>(null);
+
+  async function openBotModal(target: { id: number; login: string }) {
+    setBotTarget(target);
+    setTgInfo(null);
+    setTgNotice(null);
+    setTgBusy(true);
+    try {
+      const info = await api<TelegramSettings>(`/telegram/admin/${target.id}`);
+      setTgInfo(info);
+      setTgForm({
+        studioName: info.studioName || "",
+        studioPhone: info.studioPhone || "",
+        studioAddress: info.studioAddress || "",
+        studioHours: info.studioHours || "",
+        studioLat: info.studioLat !== null ? String(info.studioLat) : "",
+        studioLng: info.studioLng !== null ? String(info.studioLng) : "",
+        studioAbout: info.studioAbout || "",
+        telegramBotToken: "",
+      });
+    } catch (err) {
+      setTgNotice({ ok: false, text: errorMessage(err) });
+    } finally {
+      setTgBusy(false);
+    }
+  }
 
   const load = useCallback(async () => {
     try {
@@ -211,6 +252,15 @@ export default function SuperAdmin() {
                           {u.errorCount} ta xato
                         </span>
                       )}
+                      {u.telegramBotUsername ? (
+                        <span className="rounded-full bg-accent/15 px-2 py-0.5 text-xs font-medium text-accent">
+                          @{u.telegramBotUsername}
+                        </span>
+                      ) : (
+                        <span className="rounded-full bg-white/5 px-2 py-0.5 text-xs text-ink-soft">
+                          Bot ulanmagan
+                        </span>
+                      )}
                       {u.id === user?.id && (
                         <span className="rounded-full bg-ok-wash px-2 py-0.5 text-xs font-medium text-ok-ink">
                           siz
@@ -226,6 +276,12 @@ export default function SuperAdmin() {
                     </div>
                   </div>
                   <div className="grid grid-cols-2 gap-2 sm:flex sm:shrink-0">
+                    <button
+                      className="btn btn-quiet h-9 px-3 text-xs sm:text-sm"
+                      onClick={() => void openBotModal({ id: u.id, login: u.login })}
+                    >
+                      Telegram Bot
+                    </button>
                     {u.id !== user?.id && (
                       <button
                         className={`btn h-9 px-3 text-xs sm:text-sm ${
@@ -415,6 +471,214 @@ export default function SuperAdmin() {
           </button>
         </section>
       </main>
+
+      {botTarget && (
+        <Modal
+          title={`${botTarget.login} — Studiya va Telegram Bot`}
+          onClose={() => setBotTarget(null)}
+        >
+          <div className="space-y-3">
+            {tgInfo && (
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-line bg-white/5 px-3 py-2 text-sm">
+                <div>
+                  <span className="font-medium">Holat: </span>
+                  {tgInfo.hasBot ? (
+                    <span className="font-medium text-ok-ink">
+                      Ulangan ({tgInfo.botUsername ? `@${tgInfo.botUsername}` : tgInfo.maskedToken})
+                    </span>
+                  ) : (
+                    <span className="text-ink-soft">Ulanmagan</span>
+                  )}
+                </div>
+                <div className="text-xs text-ink-soft">
+                  Ulangan mijozlar: <b>{tgInfo.stats.linkedClients}</b> / {tgInfo.stats.totalClients}
+                </div>
+              </div>
+            )}
+
+            <div className="grid gap-2.5 sm:grid-cols-2">
+              <input
+                value={tgForm.studioName}
+                onChange={(e) => setTgForm({ ...tgForm, studioName: e.target.value })}
+                placeholder="Studiya nomi (masalan: SoundLab Studio)"
+                className="field"
+              />
+              <input
+                value={tgForm.studioPhone}
+                onChange={(e) => setTgForm({ ...tgForm, studioPhone: e.target.value })}
+                placeholder="Studiya telefoni (+998901234567)"
+                className="field"
+              />
+              <input
+                value={tgForm.studioHours}
+                onChange={(e) => setTgForm({ ...tgForm, studioHours: e.target.value })}
+                placeholder="Ish vaqti (09:00 - 22:00)"
+                className="field"
+              />
+              <input
+                value={tgForm.studioAddress}
+                onChange={(e) => setTgForm({ ...tgForm, studioAddress: e.target.value })}
+                placeholder="Manzil (ko'cha, mo'ljal)"
+                className="field"
+              />
+            </div>
+
+            <textarea
+              rows={2}
+              value={tgForm.studioAbout}
+              onChange={(e) => setTgForm({ ...tgForm, studioAbout: e.target.value })}
+              placeholder="Studiya haqida qisqacha ma'lumot (ixtiyoriy)"
+              className="field w-full py-2"
+            />
+
+            <div className="grid gap-2 sm:grid-cols-[1fr_1fr_auto]">
+              <input
+                value={tgForm.studioLat}
+                onChange={(e) => setTgForm({ ...tgForm, studioLat: e.target.value })}
+                placeholder="Latitude (41.311081)"
+                className="field"
+              />
+              <input
+                value={tgForm.studioLng}
+                onChange={(e) => setTgForm({ ...tgForm, studioLng: e.target.value })}
+                placeholder="Longitude (69.240562)"
+                className="field"
+              />
+              <button
+                type="button"
+                className="btn btn-quiet h-10 px-3 text-xs whitespace-nowrap"
+                onClick={() => {
+                  if (!navigator.geolocation) {
+                    setTgNotice({ ok: false, text: "Brauzer joylashuvni qo'llab-quvvatlamaydi" });
+                    return;
+                  }
+                  navigator.geolocation.getCurrentPosition(
+                    (pos) => {
+                      setTgForm((f) => ({
+                        ...f,
+                        studioLat: pos.coords.latitude.toFixed(6),
+                        studioLng: pos.coords.longitude.toFixed(6),
+                      }));
+                      setTgNotice({ ok: true, text: "Joriy lokatsiya olindi. Saqlashni bosing." });
+                    },
+                    () => setTgNotice({ ok: false, text: "Lokatsiyaga ruxsat berilmadi" }),
+                  );
+                }}
+              >
+                📍 Joriy joylashuv
+              </button>
+            </div>
+
+            <div className="rounded-xl border border-line bg-white/5 p-3">
+              <label className="mb-1 block text-xs font-medium text-ink-soft">
+                Telegram Bot Token (@BotFather dan)
+              </label>
+              <input
+                type="password"
+                value={tgForm.telegramBotToken}
+                onChange={(e) => setTgForm({ ...tgForm, telegramBotToken: e.target.value })}
+                placeholder={
+                  tgInfo?.hasBot
+                    ? `Saqlangan: ${tgInfo.maskedToken} (almashtirish uchun yangisini yozing)`
+                    : "1234567890:AAH..."
+                }
+                className="field w-full"
+              />
+            </div>
+
+            {tgNotice && (
+              <div
+                className={`rounded-xl p-3 text-sm ${
+                  tgNotice.ok ? "bg-ok-wash text-ok-ink" : "bg-miss-wash text-miss-ink"
+                }`}
+              >
+                {tgNotice.text}
+              </div>
+            )}
+
+            <div className="flex flex-wrap gap-2 pt-1">
+              <button
+                type="button"
+                disabled={tgBusy}
+                className="btn btn-primary h-10"
+                onClick={() => {
+                  setTgNotice(null);
+                  const lat = tgForm.studioLat.trim() ? Number(tgForm.studioLat.trim()) : null;
+                  const lng = tgForm.studioLng.trim() ? Number(tgForm.studioLng.trim()) : null;
+                  if ((lat !== null && Number.isNaN(lat)) || (lng !== null && Number.isNaN(lng))) {
+                    setTgNotice({ ok: false, text: "Lokatsiya koordinatalari noto'g'ri" });
+                    return;
+                  }
+                  setTgBusy(true);
+                  void (async () => {
+                    try {
+                      const res = await api<{ ok: boolean; hasBot: boolean; botUsername: string | null }>(
+                        `/telegram/admin/${botTarget.id}`,
+                        {
+                          method: "PUT",
+                          body: {
+                            studioName: tgForm.studioName,
+                            studioPhone: tgForm.studioPhone,
+                            studioAddress: tgForm.studioAddress,
+                            studioHours: tgForm.studioHours,
+                            studioLat: lat,
+                            studioLng: lng,
+                            studioAbout: tgForm.studioAbout,
+                            ...(tgForm.telegramBotToken.trim()
+                              ? { telegramBotToken: tgForm.telegramBotToken.trim() }
+                              : {}),
+                          },
+                        },
+                      );
+                      setTgForm((f) => ({ ...f, telegramBotToken: "" }));
+                      setTgNotice({
+                        ok: true,
+                        text: res.hasBot
+                          ? `Saqlandi va @${res.botUsername} boti ulandi!`
+                          : "Studiya ma'lumotlari saqlandi",
+                      });
+                      await load();
+                    } catch (err) {
+                      setTgNotice({ ok: false, text: errorMessage(err) });
+                    } finally {
+                      setTgBusy(false);
+                    }
+                  })();
+                }}
+              >
+                {tgBusy ? "Saqlanmoqda..." : "Saqlash va Botni ulash"}
+              </button>
+
+              {tgInfo?.hasBot && (
+                <button
+                  type="button"
+                  disabled={tgBusy}
+                  className="btn btn-quiet h-10 text-miss-ink"
+                  onClick={() => {
+                    setTgBusy(true);
+                    setTgNotice(null);
+                    void (async () => {
+                      try {
+                        await api(`/telegram/admin/${botTarget.id}/bot`, { method: "DELETE" });
+                        setTgNotice({ ok: true, text: "Telegram bot uzildi" });
+                        const refreshed = await api<TelegramSettings>(`/telegram/admin/${botTarget.id}`);
+                        setTgInfo(refreshed);
+                        await load();
+                      } catch (err) {
+                        setTgNotice({ ok: false, text: errorMessage(err) });
+                      } finally {
+                        setTgBusy(false);
+                      }
+                    })();
+                  }}
+                >
+                  Botni uzish
+                </button>
+              )}
+            </div>
+          </div>
+        </Modal>
+      )}
     </div>
   );
 }

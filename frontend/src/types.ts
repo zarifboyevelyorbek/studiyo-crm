@@ -278,6 +278,8 @@ export interface AdminUser {
   lastLoginAt: string | null;
   lastSeenAt: string | null;
   createdAt: string;
+  studioName?: string | null;
+  telegramBotUsername?: string | null;
   errorCount: number;
 }
 

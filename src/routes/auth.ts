@@ -198,6 +198,8 @@ authRouter.get("/users", requireAuth, requireSuperAdmin, async (_req, res) => {
         lastLoginAt: true,
         lastSeenAt: true,
         createdAt: true,
+        studioName: true,
+        telegramBotUsername: true,
         _count: { select: { errorLogs: { where: { resolved: false } } } },
       },
     }),
